@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divine &amp; Demoniac, Varna &amp; Ashrama (Gita Lectures 26–27)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: indigo ink on cool paper, saffron for verses, peacock teal for Hinglish explanations.
+   Layout: sticky contents rail on the left, one ~70ch reading column on the right. */
+:root{
+  --paper:#f5f6fa; --panel:#ffffff; --ink:#1b1f3a; --muted:#565c76; --rule:#dcdfeb;
+  --saffron:#a9520a; --saffron-fill:#e8892d; --saffron-tint:#fcf1e5;
+  --peacock:#0d6a70; --peacock-tint:#e4f2f2;
+  --punya:#8a6500; --punya-tint:#fbf3d9;
+  --papa:#9b2c2c; --papa-tint:#fbe9e7;
+  --font-display:"Alegreya", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --measure:70ch; --radius:10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+    --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+    --peacock:#6fcfd2; --peacock-tint:#122d30;
+    --punya:#e8c35a; --punya-tint:#2b2614;
+    --papa:#f19a92; --papa-tint:#331c1f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+  --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+  --peacock:#6fcfd2; --peacock-tint:#122d30;
+  --punya:#e8c35a; --punya-tint:#2b2614;
+  --papa:#f19a92; --papa-tint:#331c1f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.62}
+a{color:var(--peacock)}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--saffron-fill); outline-offset:2px; border-radius:4px}
+h1,h2,h3,h4{font-family:var(--font-display); line-height:1.2; text-wrap:balance; margin:0}
+h2{font-size:1.75rem; margin-top:2.6rem; padding-top:.4rem}
+h3{font-size:1.32rem; margin-top:2rem}
+h4{font-size:1.08rem; margin-top:1.2rem; font-family:var(--font-body); font-weight:700}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem; margin:.6rem 0}
+li{margin:.25rem 0}
+strong{font-weight:700}
+.sk{font-family:var(--font-display); font-style:italic}
+
+/* ---------- page frame ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--panel)}
+.masthead-inner{max-width:1180px; margin:0 auto; padding:28px 20px 24px}
+.eyebrow{font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--saffron); font-weight:700}
+.masthead h1{font-size:clamp(2.2rem, 5vw, 3.2rem); margin:.3rem 0 .4rem}
+.masthead .lede{max-width:var(--measure); color:var(--muted); margin:0}
+.lecture-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:.92rem; color:var(--muted)}
+.lecture-meta b{color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{display:inline-block; font-size:.86rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--saffron); color:var(--saffron); text-decoration:none; background:var(--panel); font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--saffron-tint)}
+
+.frame{max-width:1180px; margin:0 auto; padding:0 20px 80px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:44px}
+.rail{position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; padding:24px 0 24px}
+.rail summary{font-weight:700; cursor:pointer; list-style:none; font-size:.9rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.rail summary::-webkit-details-marker{display:none}
+.toc{list-style:none; padding:0; margin:10px 0 0; font-size:.93rem}
+.toc li{margin:0}
+.toc a{display:block; padding:4px 10px; border-left:2px solid var(--rule); color:var(--muted); text-decoration:none; line-height:1.35}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink); border-left-color:var(--saffron-fill); font-weight:600}
+.toc .lvl2>a{font-weight:700; color:var(--ink); margin-top:10px}
+.toc .lvl3>a{padding-left:20px; font-size:.88rem}
+main{min-width:0; padding-top:8px}
+main > section, main > .flow{max-width:var(--measure)}
+.wide{max-width:none}
+
+@media (max-width: 980px){
+  .frame{grid-template-columns:1fr; gap:0}
+  .rail{position:static; max-height:none; padding:14px 0 0; border-bottom:1px solid var(--rule)}
+  .rail:not([open]) .toc{display:none}
+}
+
+/* ---------- lecture band ---------- */
+.lecture-band{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2.8rem; padding:14px 18px; background:var(--ink); color:var(--paper); border-radius:var(--radius)}
+.lecture-band h2{margin:0; padding:0; font-size:1.55rem; color:inherit}
+.lecture-band .when{font-size:.9rem; opacity:.85}
+
+/* ---------- verse card ---------- */
+.verse{background:var(--panel); border:1px solid var(--rule); border-left:5px solid var(--saffron-fill); border-radius:var(--radius); padding:16px 20px; margin:1.1rem 0}
+.verse .ref{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; color:var(--saffron); font-size:.92rem; letter-spacing:.03em}
+.verse .ref span{font-weight:600; color:var(--muted); letter-spacing:0}
+.verse .tr{font-family:var(--font-display); font-style:italic; font-size:1.12rem; line-height:1.5; margin:.6rem 0; color:var(--ink)}
+.verse .tr span{display:block}
+.verse .meaning{margin:.5rem 0 .2rem}
+.verse .meaning::before{content:"Meaning  "; font-weight:700; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.words{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:.86rem}
+.words span{background:var(--saffron-tint); border-radius:6px; padding:2px 8px}
+.words i{font-family:var(--font-display)}
+
+/* ---------- callouts ---------- */
+.hing, .eg, .key, .purport{border-radius:var(--radius); padding:12px 16px; margin:1rem 0}
+.hing{background:var(--peacock-tint); border:1px solid color-mix(in srgb, var(--peacock) 30%, transparent)}
+.label{display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px}
+.hing .label{color:var(--peacock)}
+.eg{background:var(--panel); border:1px dashed var(--rule)}
+.eg .label{color:var(--muted)}
+.key{background:var(--saffron-tint); border-left:4px solid var(--saffron-fill)}
+.key .label{color:var(--saffron)}
+.purport{background:var(--panel); border:1px solid var(--rule)}
+.purport .label{color:var(--muted)}
+.hing p:first-of-type, .eg p:first-of-type, .key p:first-of-type, .purport p:first-of-type{margin-top:0}
+.hing p:last-child, .eg p:last-child, .key p:last-child, .purport p:last-child{margin-bottom:0}
+.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:1px 7px; border-radius:4px; margin-left:6px; vertical-align:middle; letter-spacing:.03em}
+.tag.class{background:var(--ink); color:var(--paper)}
+.tag.extra{border:1px solid var(--muted); color:var(--muted)}
+
+/* ---------- cards & tables ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:1rem 0}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:14px 16px}
+.card h4{margin:0 0 .3rem}
+.card p{margin:.35rem 0; font-size:.96rem}
+.card.punya{border-top:4px solid var(--punya)} .card.punya h4{color:var(--punya)}
+.card.papa{border-top:4px solid var(--papa)} .card.papa h4{color:var(--papa)}
+.card.akarma{border-top:4px solid var(--peacock)} .card.akarma h4{color:var(--peacock)}
+.card .num{font-family:var(--font-display); font-size:1.5rem; color:var(--saffron); line-height:1}
+.tbl{overflow-x:auto; margin:1rem 0; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--rule)}
+th{font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:color-mix(in srgb, var(--paper) 60%, var(--panel))}
+tr:last-child td{border-bottom:0}
+td.v{white-space:nowrap; font-weight:700; color:var(--saffron); font-variant-numeric:tabular-nums}
+
+/* ---------- diagrams ---------- */
+figure{margin:1.2rem 0}
+.diagram{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px; overflow-x:auto}
+.diagram svg{display:block; width:100%; height:auto; min-width:520px}
+figcaption{font-size:.88rem; color:var(--muted); margin-top:6px}
+svg text{font-family:var(--font-body); fill:var(--ink)}
+svg .t-muted{fill:var(--muted)}
+svg .t-sk{font-family:var(--font-display); font-style:italic}
+svg .box{fill:var(--panel); stroke:var(--rule); stroke-width:1.5}
+svg .box-s{fill:var(--saffron-tint); stroke:var(--saffron-fill); stroke-width:1.5}
+svg .box-p{fill:var(--peacock-tint); stroke:var(--peacock); stroke-width:1.5}
+svg .box-r{fill:var(--papa-tint); stroke:var(--papa); stroke-width:1.5}
+svg .box-g{fill:var(--punya-tint); stroke:var(--punya); stroke-width:1.5}
+svg .box-ink{fill:var(--ink)}
+svg .t-inv{fill:var(--paper)}
+svg .ln{stroke:var(--muted); stroke-width:1.6; fill:none}
+svg .ln-s{stroke:var(--saffron-fill); stroke-width:2; fill:none}
+svg .ln-p{stroke:var(--peacock); stroke-width:2; fill:none}
+svg .ah{fill:var(--muted)} svg .ah-s{fill:var(--saffron-fill)} svg .ah-p{fill:var(--peacock)}
+
+/* ladder */
+.ladder{list-style:none; padding:0; margin:1rem 0; display:grid; gap:6px}
+.ladder li{display:flex; align-items:center; gap:12px; margin:0; background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:7px 12px}
+.ladder li b{min-width:9.5rem}
+.ladder li span{color:var(--muted); font-size:.93rem}
+.ladder li.top{border-color:var(--peacock); background:var(--peacock-tint)}
+
+/* ---------- exam corner ---------- */
+.exam{border-top:3px double var(--rule); margin-top:3rem}
+.exam-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:1rem 0}
+button.toggle{font:inherit; font-weight:600; font-size:.92rem; padding:7px 14px; border-radius:999px; border:1px solid var(--peacock); background:var(--panel); color:var(--peacock); cursor:pointer}
+button.toggle[aria-pressed="true"]{background:var(--peacock); color:var(--panel)}
+.qa{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px 16px; margin:.8rem 0}
+.qa .q{font-weight:700}
+.qa .q small{font-weight:600; color:var(--saffron); margin-right:6px}
+.qa .a{margin-top:.5rem; padding-top:.5rem; border-top:1px solid var(--rule)}
+.qa .a p:first-child{margin-top:0}
+.qa .reveal{display:none; font:inherit; font-size:.88rem; margin-top:.5rem; border:0; background:none; color:var(--peacock); cursor:pointer; padding:0; font-weight:600}
+body.quiz .qa .a{display:none}
+body.quiz .qa .reveal{display:inline-block}
+body.quiz .qa.open .a{display:block}
+.mix{display:grid; grid-template-columns:1fr; gap:10px}
+.mix div{background:var(--panel); border:1px solid var(--rule); border-left:4px solid var(--papa); border-radius:8px; padding:10px 14px}
+.footer-note{margin-top:3rem; font-size:.88rem; color:var(--muted); max-width:var(--measure)}
+@media print{
+  .rail, .exam-tools, .qa .reveal{display:none !important}
+  .frame{display:block}
+  body{background:#fff}
+  .verse, .card, .qa, .diagram{break-inside:avoid}
+  body.quiz .qa .a{display:block}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Bhagavad-gītā As It Is · Lectures 26–27 · Page 3 of 6</div>
+    <h1>Divine &amp; Demoniac Nature · Varṇa &amp; Āśrama</h1>
+    <p class="lede">The 26 divine qualities and the 6 demoniac ones (Chapter 16), and then the same idea applied to society: varṇa is decided by quality and work, never by birth, and every āśrama is a place to take shelter of the Lord.</p>
+    <div class="lecture-meta">
+      <span><b>Lecture 26</b> · notes of 28 Mar · divine and demoniac nature</span>
+      <span><b>Lecture 27</b> · notes of 1 Apr · varṇa and āśrama</span>
+    </div>
+    <nav class="chips" aria-label="Verses in these lectures">
+      <a class="chip" href="#v16-1">16.1–3</a>
+      <a class="chip" href="#v16-4">16.4–5</a>
+      <a class="chip" href="#mindset">16.6–20</a>
+      <a class="chip" href="#v16-21">16.21–24</a>
+      <a class="chip" href="#v4-13">4.13</a>
+      <a class="chip" href="#v18-42">18.42–46</a>
+    </nav>
+
+  </div>
+</header>
+<div class="frame">
+  <details class="rail" id="rail" open>
+    <summary>Contents</summary>
+    <ul class="toc" id="toc">
+      <li class="lvl2"><a href="#l26">Lecture 26 · Divine &amp; demoniac</a></li>
+      <li class="lvl3"><a href="#structure">How Chapter 16 is built</a></li>
+      <li class="lvl3"><a href="#v16-1">Bg 16.1–3 · The 26 divine qualities</a></li>
+      <li class="lvl3"><a href="#v16-4">Bg 16.4 · The 6 demoniac qualities</a></li>
+      <li class="lvl3"><a href="#v16-5">Bg 16.5 · Liberation or bondage</a></li>
+      <li class="lvl3"><a href="#mindset">Bg 16.6–20 · The demoniac mindset</a></li>
+      <li class="lvl3"><a href="#v16-21">Bg 16.21–24 · Three gates of hell</a></li>
+      <li class="lvl2"><a href="#l27">Lecture 27 · Varṇa &amp; āśrama</a></li>
+      <li class="lvl3"><a href="#v4-13">Bg 4.13 · By guṇa and karma</a></li>
+      <li class="lvl3"><a href="#v18-42">Bg 18.42–44 · Qualities of each varṇa</a></li>
+      <li class="lvl3"><a href="#dharma">4 legs of dharma, 4 of adharma</a></li>
+      <li class="lvl3"><a href="#v18-45">Bg 18.45–46 · Perfection through your own work</a></li>
+      <li class="lvl3"><a href="#ashrama">The 4 āśramas</a></li>
+      <li class="lvl2"><a href="#exam">Exam corner</a></li>
+      <li class="lvl3"><a href="#ex-defs">Definitions</a></li>
+      <li class="lvl3"><a href="#ex-lists">Lists to memorise</a></li>
+      <li class="lvl3"><a href="#ex-recall">Verse quick-recall</a></li>
+      <li class="lvl3"><a href="#ex-qa">Practice questions</a></li>
+      <li class="lvl3"><a href="#ex-mix">Common mix-ups</a></li>
+    </ul>
+  </details>
+  <main id="top">
+
+<section class="flow">
+  <div class="key"><span class="label">Both lectures in one line</span>
+    <p>What makes someone divine or demoniac is their <b>qualities</b>, not their looks (16.1–5) → the demoniac mindset ends in the three gates of hell: lust, anger, greed (16.21) → society is divided the same way, by <b>guṇa and karma</b>, not birth (4.13, 18.42–44) → and in every varṇa and āśrama one reaches perfection by worshipping the Lord through one's own work (18.45–46).</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 26 ======================= -->
+<div class="lecture-band"><h2 id="l26" data-toc="Lecture 26 · Divine & demoniac">Lecture 26: Divine and demoniac nature (Chapter 16)</h2><span class="when">Notes dated 28 Mar</span></div>
+
+<section>
+  <h3 id="structure" data-toc="How Chapter 16 is built">How Chapter 16 is built</h3>
+  <div class="cards">
+    <div class="card akarma"><h4>16.1–16.3 · 3 verses</h4><p>The divine nature: 26 qualities.</p></div>
+    <div class="card papa"><h4>16.4–16.24 · 21 verses</h4><p>The demoniac nature, its mindset and its end.</p></div>
+  </div>
+  <p><b>Why only 3 verses on the divine?</b> Because throughout the rest of the Gītā Kṛṣṇa has already spoken a lot about the divine nature. Chapter 16 spends most of its time describing the demoniac, so we can recognise it in ourselves and avoid it.</p>
+</section>
+
+<section>
+  <h3 id="v16-1" data-toc="Bg 16.1–3 · The 26 divine qualities">Bg 16.1–3: the 26 divine qualities</h3>
+  <div class="verse">
+    <div class="ref">BG 16.1–3 <span>in your list (Ch 16)</span></div>
+    <p class="tr"><span>abhayaṁ sattva-saṁśuddhir · jñāna-yoga-vyavasthitiḥ</span><span>dānaṁ damaś ca yajñaś ca · svādhyāyas tapa ārjavam</span><span>ahiṁsā satyam akrodhas · tyāgaḥ śāntir apaiśunam</span><span>dayā bhūteṣv aloluptvaṁ · mārdavaṁ hrīr acāpalam</span><span>tejaḥ kṣamā dhṛtiḥ śaucam · adroho nāti-mānitā</span><span>bhavanti sampadaṁ daivīm · abhijātasya bhārata</span></p>
+    <p class="meaning">Fearlessness, purity of existence, being fixed in spiritual knowledge, charity, self-control, sacrifice, study of scripture, austerity, simplicity; non-violence, truthfulness, freedom from anger, renunciation, peace, not finding fault, compassion for all beings, freedom from greed, gentleness, modesty, steadiness; vigour, forgiveness, fortitude, cleanliness, freedom from envy and from the desire for honour: these, O Bhārata, belong to one born with the divine nature.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Quality</th><th>Sanskrit</th><th>Class explanation</th></tr></thead>
+    <tbody>
+      <tr><td class="v">1</td><td><b>Fearlessness</b></td><td class="sk">abhayam</td><td>See the box below. Impossible until one is self-realised.</td></tr>
+      <tr><td class="v">2</td><td><b>Purification of one's existence</b></td><td class="sk">sattva-saṁśuddhiḥ</td><td>Like studying the Gītā: cleaning up one's consciousness.</td></tr>
+      <tr><td class="v">3</td><td><b>Cultivation of spiritual knowledge</b></td><td class="sk">jñāna-yoga-vyavasthitiḥ</td><td>Knowledge of the 5 topics, <b>jīva, Īśvara, prakṛti, kāla, karma</b>, and of yoga.</td></tr>
+      <tr><td class="v">4</td><td><b>Charity</b></td><td class="sk">dānam</td><td>Giving some part of one's earnings to a good cause.</td></tr>
+      <tr><td class="v">5</td><td><b>Self-control</b></td><td class="sk">damaḥ</td><td>Can't come artificially; needs knowledge (3) and charity (4) etc. first.</td></tr>
+      <tr><td class="v">6</td><td><b>Performance of sacrifice</b></td><td class="sk">yajñaḥ</td><td>Work done for Viṣṇu (see Karma page).</td></tr>
+      <tr><td class="v">7</td><td><b>Study of the Vedas</b></td><td class="sk">svādhyāyaḥ</td><td>Establishes you more firmly in the concepts.</td></tr>
+      <tr><td class="v">8</td><td><b>Austerity</b></td><td class="sk">tapaḥ</td><td>Voluntary inconvenience for a higher cause (see 17.14–16).</td></tr>
+      <tr><td class="v">9</td><td><b>Simplicity</b></td><td class="sk">ārjavam</td><td>Simple living; collect fewer things.</td></tr>
+      <tr><td class="v">10</td><td><b>Non-violence</b></td><td class="sk">ahiṁsā</td><td>Not harming other living beings unnecessarily.</td></tr>
+      <tr><td class="v">11</td><td><b>Truthfulness</b></td><td class="sk">satyam</td><td>Ultimately, the absolute truth (see the four legs of dharma below).</td></tr>
+      <tr><td class="v">12</td><td><b>Freedom from anger</b></td><td class="sk">akrodhaḥ</td><td>Anger is one of the 3 gates of hell (16.21).</td></tr>
+      <tr><td class="v">13</td><td><b>Renunciation</b></td><td class="sk">tyāgaḥ</td><td>"Why should I be madly attached to these things? Let me do my prescribed duty."</td></tr>
+      <tr><td class="v">14</td><td><b>Tranquillity</b></td><td class="sk">śāntiḥ</td><td>Sukh and dukh are equal to me.</td></tr>
+      <tr><td class="v">15</td><td><b>Aversion to fault-finding</b></td><td class="sk">apaiśunam</td><td>Not looking for others' faults.</td></tr>
+      <tr><td class="v">16</td><td><b>Compassion for all beings</b></td><td class="sk">dayā bhūteṣu</td><td>Starts with yourself: "I'm in ignorance, suffering so much", then extends to others.</td></tr>
+      <tr><td class="v">17</td><td><b>Freedom from covetousness</b></td><td class="sk">aloluptvam</td><td>Not greedy for more than one needs.</td></tr>
+      <tr><td class="v">18</td><td><b>Gentleness</b></td><td class="sk">mārdavam</td><td>Soft, kind in dealings.</td></tr>
+      <tr><td class="v">19</td><td><b>Modesty</b></td><td class="sk">hrīḥ</td><td>Ashamed to do wrong; not showing off.</td></tr>
+      <tr><td class="v">20</td><td><b>Steady determination</b></td><td class="sk">acāpalam</td><td>Not fickle.</td></tr>
+      <tr><td class="v">21</td><td><b>Vigour</b></td><td class="sk">tejaḥ</td><td>Enthusiasm in your work.</td></tr>
+      <tr><td class="v">22</td><td><b>Forgiveness</b></td><td class="sk">kṣamā</td><td>Letting go of others' offences.</td></tr>
+      <tr><td class="v">23</td><td><b>Fortitude</b></td><td class="sk">dhṛtiḥ</td><td>Patience and steadiness in difficulty.</td></tr>
+      <tr><td class="v">24</td><td><b>Cleanliness</b></td><td class="sk">śaucam</td><td>Of the mind and also of the body.</td></tr>
+      <tr><td class="v">25</td><td><b>Freedom from envy</b></td><td class="sk">adrohaḥ</td><td>Not envious of others or of the Lord.</td></tr>
+      <tr><td class="v">26</td><td><b>Freedom from the passion for honour</b></td><td class="sk">na atimānitā</td><td>Not hungry for respect and recognition.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="label">Quality 1 in depth · fearlessness (from your notes)</span>
+    <ul>
+      <li>Fearlessness is <b>not possible until you are self-realised</b>. The biggest fear is death, and only a self-realised person truly knows "I am not the body, I am the eternal soul."</li>
+      <li>Such a person understands that the Lord is always with him in the heart, and in everyone's heart, as a well-wisher always there to give the right direction.</li>
+      <li>And he knows the law of karma: "I can't get any negative reaction beyond my karma, nor enjoy more than my karma." So there is nothing to fear.</li>
+    </ul>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>26 qualities ratne ka shortcut: pehle 9 (fearlessness se simplicity tak) <b>spiritual practice</b> wale hain, beech ke 9 (non-violence se freedom from covetousness tak) <b>doosron ke saath behaviour</b> wale, aur last 8 (gentleness se honour tak) <b>character</b> wale. Teen groups mein yaad karo: 9 + 9 + 8 = 26.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v16-4" data-toc="Bg 16.4 · The 6 demoniac qualities">Bg 16.4: the six demoniac qualities</h3>
+  <div class="verse">
+    <div class="ref">BG 16.4 <span>in your list (Ch 16)</span></div>
+    <p class="tr"><span>dambho darpo ’bhimānaś ca</span><span>krodhaḥ pāruṣyam eva ca</span><span>ajñānaṁ cābhijātasya</span><span>pārtha sampadam āsurīm</span></p>
+    <p class="meaning">Hypocrisy and arrogance, pride and conceit, anger, harshness and ignorance: these, son of Pṛthā, belong to one born with the demoniac nature.</p>
+    <div class="words"><span><i>dambhaḥ</i> · hypocrisy, arrogance</span><span><i>darpaḥ</i> · pride</span><span><i>abhimānaḥ</i> · conceit</span><span><i>krodhaḥ</i> · anger</span><span><i>pāruṣyam</i> · harshness</span><span><i>ajñānam</i> · ignorance</span></div>
+  </div>
+  <div class="cards">
+    <div class="card papa"><div class="num">1</div><h4>Pride</h4><p>"I know everything." The opposite of humility.</p></div>
+    <div class="card papa"><div class="num">2</div><h4>Arrogance</h4><p>"Who cares?" "Why should I follow scripture?" "Mind your own business."</p></div>
+    <div class="card papa"><div class="num">3</div><h4>Conceit</h4><p>Something inside, something else shown outside.</p></div>
+    <div class="card papa"><div class="num">4</div><h4>Anger</h4><p>You want things to happen your way, and they don't. Underneath is the tendency to be God, the controller. It harms you and others; an angry person can do anything.</p></div>
+    <div class="card papa"><div class="num">5</div><h4>Harshness</h4><p>Rough, hurtful speech and behaviour.</p></div>
+    <div class="card papa"><div class="num">6</div><h4>Ignorance</h4><p>Not knowing the self, the Lord, or what should be done.</p></div>
+  </div>
+  <ul>
+    <li><b>We only have independence to desire.</b> We don't control how things turn out, so insisting on it breeds anger.</li>
+    <li><b>The antidote (class):</b> be humble, surrender to scripture, avoid anger, become introspective.</li>
+    <li><b>A demon is not recognised by horns.</b> Your notes have a drawing of a horned demon, crossed out. Divine and demoniac are decided by <b>qualities, not externals</b>. (This point comes back in Lecture 27: varṇa is not by birth.)</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="v16-5" data-toc="Bg 16.5 · Liberation or bondage">Bg 16.5: divine qualities free, demoniac qualities bind</h3>
+  <div class="verse">
+    <div class="ref">BG 16.5</div>
+    <p class="tr"><span>daivī sampad vimokṣāya</span><span>nibandhāyāsurī matā</span><span>mā śucaḥ sampadaṁ daivīm</span><span>abhijāto ’si pāṇḍava</span></p>
+    <p class="meaning">The divine qualities lead to liberation and the demoniac to bondage. Don't worry, son of Pāṇḍu: you are born with the divine qualities.</p>
+  </div>
+  <div class="eg"><span class="label">Class story · find the worst person, find the best person <span class="tag class">from your notes</span></span>
+    <p>One day Kṛṣṇa sent Arjuna to find the <b>worst</b> person, and Duryodhana to find the <b>best</b> person. Both came back and presented <b>themselves</b>: Arjuna couldn't find anyone worse than himself, and Duryodhana couldn't find anyone better than himself. That is why, after hearing 16.4, the humble Arjuna worried that he had demoniac qualities, and Kṛṣṇa reassures him in 16.5. (This popular story is also often told with Yudhiṣṭhira.)</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Jo insaan sach mein humble hai, woh 16.4 sunke dar jaata hai ki "kahin main toh aisa nahi?". Jo sach mein demoniac hai, usse lagta hai "main toh perfect hoon". Isliye Arjuna ki chinta hi proof thi ki woh divine hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="mindset" data-toc="Bg 16.6–20 · The demoniac mindset">Bg 16.6–20: inside the demoniac mindset</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>What it says</th><th>Class notes</th></tr></thead>
+    <tbody>
+      <tr><td class="v">16.6</td><td>There are two kinds of beings in this world, divine and demoniac. The divine has been explained at length; now hear about the demoniac.</td><td></td></tr>
+      <tr><td class="v">16.7</td><td>They don't know what should be done and what shouldn't. No cleanliness, no proper behaviour, no truth.</td><td>Why don't they know? They don't study scripture and have no faith in it. "Truth" = understanding "I am not the body". Neither external nor internal cleanliness.</td></tr>
+      <tr><td class="v">16.8</td><td>They say the world is unreal, has no foundation and no God in control; it comes from sex desire and has no cause but lust.</td><td>Actually this world is like a <b>jail meant to purify</b>, to rectify the "criminals" so they can get free.</td></tr>
+      <tr><td class="v">16.9</td><td>Holding such views, lost and unintelligent, they do horrible, harmful work meant to destroy the world.</td><td>Countries fighting each other; building nuclear weapons. From the world scale down to the personal scale: wanting more and more power and land. "In a jail, this is what you'll find."</td></tr>
+      <tr><td class="v">16.10</td><td>Sheltered in insatiable lust, pride and false prestige, they are sworn to unclean work, attracted to the impermanent.</td><td></td></tr>
+      <tr><td class="v">16.11–12</td><td>They think gratifying the senses to the end of life is the prime necessity; endless anxiety; bound by countless desires, lust and anger, they get money by illegal means.</td><td></td></tr>
+      <tr><td class="v">16.13–15</td><td>The demon's inner monologue: "Today I have this much wealth and will get more by my plans. I killed this enemy and will kill the next. I am the lord, the enjoyer, perfect, powerful, happy. I'll do some sacrifice, give some charity, and enjoy." Deluded by ignorance.</td><td><b>Dark room analogy:</b> in a completely dark, dirty room, everything seems "fine". Only when sunlight (the Gītā) comes in do you see the dirt.</td></tr>
+      <tr><td class="v">16.16</td><td>Perplexed by anxieties and caught in a net of illusion, too attached to sense pleasure, they fall into hell.</td><td></td></tr>
+      <tr><td class="v">16.17</td><td>Self-satisfied, impudent, deluded by wealth and prestige, they perform sacrifices in name only, without rules.</td><td></td></tr>
+      <tr><td class="v">16.18</td><td>Bewildered by false ego, strength, pride, lust and anger, they envy the Lord who lives in their own and others' bodies, and blaspheme real religion.</td><td></td></tr>
+      <tr><td class="v">16.19–20</td><td>The envious and mischievous, lowest of men, are cast again and again into demoniac species; they can't approach Kṛṣṇa and sink lower.</td><td>Demoniac species: snakes (they even try to eat their own young), scorpions (harm you for no reason).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h3 id="v16-21" data-toc="Bg 16.21–24 · Three gates of hell">Bg 16.21–24: the three gates of hell, and the way out</h3>
+  <div class="verse">
+    <div class="ref">BG 16.21</div>
+    <p class="tr"><span>tri-vidhaṁ narakasyedaṁ</span><span>dvāraṁ nāśanam ātmanaḥ</span><span>kāmaḥ krodhas tathā lobhas</span><span>tasmād etat trayaṁ tyajet</span></p>
+    <p class="meaning">Lust, anger and greed are the three gates to hell that destroy the self. So every sane person should give up all three.</p>
+  </div>
+  <div class="cards">
+    <div class="card punya"><h4>Lust (kāma) &amp; greed (lobha)</h4><p>Products of the mode of <b>passion</b>.</p></div>
+    <div class="card papa"><h4>Anger (krodha)</h4><p>A product of the mode of <b>ignorance</b>.</p></div>
+  </div>
+  <p>Class point: <b>you can't live in passion and also avoid these.</b> If you stay in that mode, they will influence you. (Link to the Modes page: change your mode through association.)</p>
+  <div class="eg"><span class="label">Class example · feeling light <span class="tag class">from your notes</span></span>
+    <p>After passing stool you feel light and can focus on your work. In the same way, a heart full of lust, anger and greed is full of dirt. Once it's cleaned, you feel light.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">16.22</td><td>One who has escaped these three gates does what helps self-realisation and gradually reaches the supreme destination.</td></tr>
+      <tr><td class="v">16.23</td><td>One who discards scripture and acts on whims gets neither perfection, nor happiness, nor the supreme goal. (Also on the Karma page, condition 1.)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verse">
+    <div class="ref">BG 16.24 <span>the last verse of Ch 16</span></div>
+    <p class="tr"><span>tasmāc chāstraṁ pramāṇaṁ te</span><span>kāryākārya-vyavasthitau</span><span>jñātvā śāstra-vidhānoktaṁ</span><span>karma kartum ihārhasi</span></p>
+    <p class="meaning">So let scripture be your authority in deciding what to do and what not to do. Knowing what the scriptural rules say, act accordingly here, and gradually rise.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Chapter 16 ka pura message 16.24 mein hai: <b>śāstra ko authority maano</b>. Demoniac ki problem yahi thi (16.7): unhe pata hi nahi kya karna hai, kyunki woh scripture ko maante hi nahi. Divine ka raasta: scripture se duty samjho, aur kaam, krodh, lobh ke darwaze band karo.</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 27 ======================= -->
+<div class="lecture-band"><h2 id="l27" data-toc="Lecture 27 · Varṇa & āśrama">Lecture 27: Varṇa and āśrama</h2><span class="when">Notes dated 1 Apr</span></div>
+
+<section>
+  <div class="cards">
+    <div class="card"><h4>4 varṇas (social divisions)</h4><p>Brāhmaṇa · Kṣatriya · Vaiśya · Śūdra</p></div>
+    <div class="card"><h4>4 āśramas (spiritual stages of life)</h4><p>Brahmacarya · Gṛhastha · Vānaprastha · Sannyāsa</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="v4-13" data-toc="Bg 4.13 · By guṇa and karma">Bg 4.13: divided by quality and work, not birth</h3>
+  <div class="verse">
+    <div class="ref">BG 4.13 <span>in your list for L26</span></div>
+    <p class="tr"><span>cātur-varṇyaṁ mayā sṛṣṭaṁ</span><span>guṇa-karma-vibhāgaśaḥ</span><span>tasya kartāram api māṁ</span><span>viddhy akartāram avyayam</span></p>
+    <p class="meaning">I created the four divisions of society according to quality (guṇa) and work (karma). Though I am the creator of this system, know Me to be the non-doer, the unchanging one.</p>
+    <div class="words"><span><i>cātuḥ-varṇyam</i> · four divisions</span><span><i>guṇa</i> · quality (modes)</span><span><i>karma</i> · work</span><span><i>vibhāgaśaḥ</i> · by division</span><span><i>akartāram</i> · non-doer</span></div>
+  </div>
+  <ul>
+    <li><b>The division is based on guṇa and karma</b>: qualities (modes) and work.</li>
+    <li><b>Kṛṣṇa is the creator but the non-doer.</b> He doesn't decide that this person will be in passion and that one in goodness, or that one is a brāhmaṇa and another a śūdra. Our own qualities do.</li>
+    <li><b>Varṇa is not by birth.</b> A doctor's son doesn't become a doctor automatically; it takes work and effort to get that qualification.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Varṇa</th><th>Mode(s), as taught in class</th></tr></thead>
+    <tbody>
+      <tr><td><b>Brāhmaṇa</b></td><td>Goodness</td></tr>
+      <tr><td><b>Kṣatriya</b></td><td>Goodness + passion</td></tr>
+      <tr><td><b>Vaiśya</b></td><td>Passion + ignorance</td></tr>
+      <tr><td><b>Śūdra</b></td><td>Ignorance</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Lecture 26 ne bataaya ki demon horns se nahi, qualities se pehchaana jaata hai. 4.13 wahi baat society pe laagu karta hai: brāhmaṇa janm se nahi, <b>guṇa aur karma</b> se hota hai. Isliye 4.13 dono lectures ki list mein hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v18-42" data-toc="Bg 18.42–44 · Qualities of each varṇa">Bg 18.42–44: the natural qualities of each varṇa</h3>
+  <div class="verse">
+    <div class="ref">BG 18.42 <span>in your list for L27</span></div>
+    <p class="tr"><span>śamo damas tapaḥ śaucaṁ</span><span>kṣāntir ārjavam eva ca</span><span>jñānaṁ vijñānam āstikyaṁ</span><span>brahma-karma svabhāva-jam</span></p>
+    <p class="meaning">Peacefulness, self-control, austerity, purity, tolerance, honesty, knowledge, wisdom and faith in God: these are the natural qualities of a brāhmaṇa's work.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Varṇa</th><th>Natural qualities / work</th><th>Verse</th></tr></thead>
+    <tbody>
+      <tr><td><b>Brāhmaṇa</b></td><td>Peacefulness, self-control, austerity, purity, tolerance, honesty, knowledge, wisdom, religiousness</td><td class="v">18.42</td></tr>
+      <tr><td><b>Kṣatriya</b></td><td>Heroism, power, determination, resourcefulness, courage in battle, generosity, leadership</td><td class="v">18.43</td></tr>
+      <tr><td><b>Vaiśya</b></td><td>Farming, cow protection, business</td><td class="v">18.44</td></tr>
+      <tr><td><b>Śūdra</b></td><td>Labour and service to others</td><td class="v">18.44</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>No mention of external appearance, and nothing about Hindu, Muslim or any label.</b> Only qualities and work. (your notes, under 18.42 and again under 18.43: "no external appearance, not by birth")</li>
+    <li><b>These four classes can never be removed from society</b>: there will always be people with brāhmaṇa, kṣatriya, vaiśya and śūdra qualities.</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="dharma" data-toc="4 legs of dharma, 4 of adharma">The four legs of dharma, and the four activities against them</h3>
+  <p>Your notes call these the <b>four limbs of dharma</b>, "the essence of all religion":</p>
+  <div class="cards">
+    <div class="card akarma"><h4>Satya · truthfulness</h4><p>Not only everyday truthfulness (no unnecessary lies, of course) but the <b>absolute truth</b>. "I am Vinay Chamola, this is my flat" is only a relative truth, valid for 50–60 years. Absolute truth = the 5 subject matters (jīva, Īśvara, prakṛti, kāla, karma), and yoga.</p></div>
+    <div class="card akarma"><h4>Dayā · compassion</h4><p>Compassion towards other living beings; causing them no unnecessary pain.</p></div>
+    <div class="card akarma"><h4>Tapa · austerity</h4><p>Not just working hard: <b>voluntary inconvenience for a higher cause</b>, like cultivating knowledge of scripture. Waking up early, sleeping on time, making time to study scripture.</p></div>
+    <div class="card akarma"><h4>Śauca · cleanliness</h4><p>External: bathing regularly, etc. Internal: cleansing the heart of lust, anger and greed, which happens through good association.</p></div>
+  </div>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 250" role="img" aria-labelledby="d3a">
+        <title id="d3a">Each sinful activity directly attacks one leg of dharma</title>
+        <defs><marker id="d3m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <text x="20" y="24" font-weight="700" font-size="14">Activity of adharma</text>
+        <text x="440" y="24" font-weight="700" font-size="14">Leg of dharma it attacks</text>
+        <rect class="box-r" x="20" y="38" width="220" height="40" rx="8"/><text x="36" y="63" font-size="15" font-weight="700">Meat-eating</text>
+        <rect class="box-r" x="20" y="90" width="220" height="40" rx="8"/><text x="36" y="115" font-size="15" font-weight="700">Gambling</text>
+        <rect class="box-r" x="20" y="142" width="220" height="40" rx="8"/><text x="36" y="167" font-size="15" font-weight="700">Intoxication</text>
+        <rect class="box-r" x="20" y="194" width="220" height="40" rx="8"/><text x="36" y="219" font-size="15" font-weight="700">Illicit sex</text>
+        <line class="ln" x1="240" y1="58" x2="436" y2="58" marker-end="url(#d3m)"/>
+        <line class="ln" x1="240" y1="110" x2="436" y2="110" marker-end="url(#d3m)"/>
+        <line class="ln" x1="240" y1="162" x2="436" y2="162" marker-end="url(#d3m)"/>
+        <line class="ln" x1="240" y1="214" x2="436" y2="214" marker-end="url(#d3m)"/>
+        <rect class="box-p" x="440" y="38" width="220" height="40" rx="8"/><text x="456" y="63" font-size="15"><tspan font-weight="700">Dayā</tspan> · compassion</text>
+        <rect class="box-p" x="440" y="90" width="220" height="40" rx="8"/><text x="456" y="115" font-size="15"><tspan font-weight="700">Satya</tspan> · truthfulness</text>
+        <rect class="box-p" x="440" y="142" width="220" height="40" rx="8"/><text x="456" y="167" font-size="15"><tspan font-weight="700">Tapa</tspan> · austerity</text>
+        <rect class="box-p" x="440" y="194" width="220" height="40" rx="8"/><text x="456" y="219" font-size="15"><tspan font-weight="700">Śauca</tspan> · cleanliness</text>
+      </svg>
+    </div>
+    <figcaption>From your notes: the four activities that go directly against dharma. Illicit sex attacks both external and internal cleanliness.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h3 id="v18-45" data-toc="Bg 18.45–46 · Perfection through your own work">Bg 18.45–46: perfection through your own work</h3>
+  <div class="verse">
+    <div class="ref">BG 18.46 <span>in your list for L27 (18.42–46)</span></div>
+    <p class="tr"><span>yataḥ pravṛttir bhūtānāṁ</span><span>yena sarvam idaṁ tatam</span><span>sva-karmaṇā tam abhyarcya</span><span>siddhiṁ vindati mānavaḥ</span></p>
+    <p class="meaning">By worshipping, through his own work, the Lord from whom all beings come and who pervades everything, a person attains perfection.</p>
+  </div>
+  <ul>
+    <li><b>18.45:</b> each person, devoted to his own work, can reach perfection. "Now hear from Me how." (Your notes label these 14.45 and 14.46; they are <b>18.45–46</b>.)</li>
+    <li><b>18.46</b> answers how: <b>worship the Lord through your own duty</b>. This is the same "work as yajña" idea as on the Karma page.</li>
+    <li><b>18.47</b> (next verse): better to do your own duty imperfectly than someone else's perfectly; duty done according to one's nature is not touched by sin.</li>
+    <li>Your notes then link back to <b>7.14</b> (the modes are hard to cross, but the surrendered cross easily) and <b>14.26</b> (bhakti takes one above the modes to the Brahman level). The drawing: a child can't lift a bucket alone, but with an elder's help ("try now") it can. Varṇa duty alone is not enough; the Lord's help lifts us.</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="ashrama" data-toc="The 4 āśramas">The four āśramas: a scientific division of life</h3>
+  <p>Each stage is called an <b>āśrama</b>, a place of shelter, because <b>in every one of them you can take shelter of the Supreme Lord</b>. None is superior or inferior.</p>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 120" role="img" aria-labelledby="d3b">
+        <title id="d3b">The four āśramas across a lifetime</title>
+        <rect class="box-s" x="20" y="30" width="150" height="46" rx="6"/><text x="95" y="58" text-anchor="middle" font-weight="700" font-size="14">Brahmacarya</text>
+        <rect class="box-p" x="170" y="30" width="200" height="46" rx="6"/><text x="270" y="58" text-anchor="middle" font-weight="700" font-size="14">Gṛhastha</text>
+        <rect class="box-g" x="370" y="30" width="160" height="46" rx="6"/><text x="450" y="58" text-anchor="middle" font-weight="700" font-size="14">Vānaprastha</text>
+        <rect class="box" x="530" y="30" width="130" height="46" rx="6"/><text x="595" y="58" text-anchor="middle" font-weight="700" font-size="14">Sannyāsa</text>
+        <text x="20" y="98" font-size="12.5" class="t-muted">birth</text>
+        <text x="160" y="98" font-size="12.5" class="t-muted">~25</text>
+        <text x="360" y="98" font-size="12.5" class="t-muted">~50</text>
+        <text x="520" y="98" font-size="12.5" class="t-muted">~75</text>
+      </svg>
+    </div>
+    <figcaption>Approximate ages as taught in class.</figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card"><h4>Brahmacarya · student (till ~25)</h4>
+      <p>Gains education, <b>both spiritual and material</b>, and is trained in good qualities.</p>
+      <p>Education without qualities is <b>deadly</b>, like a snake with a jewel on its head: still a snake. A ₹4-lakh-a-month package with gambling, intoxication and prostitution means the knowledge becomes destructive.</p></div>
+    <div class="card"><h4>Gṛhastha · householder</h4>
+      <p>Husband and wife come together to serve the Lord while doing their duties (according to varṇa). They raise children properly ("not like cats and dogs"), with austerity even before conceiving, so the child has good qualities.</p>
+      <p>Gṛhasthas do the work of society and <b>support the other three āśramas</b>: a very important role.</p></div>
+    <div class="card"><h4>Vānaprastha · retired (~50)</h4>
+      <p>Around 50 the body starts ageing; death sends advance notices (white hair). Time for <b>intense effort</b>, like studying harder just before the compre after studying all semester.</p>
+      <p>Husband and wife go to holy, quiet places, study scripture deeply, chant and serve the Lord, preparing to perfect this life. One may continue as vānaprastha till death.</p></div>
+    <div class="card"><h4>Sannyāsa · renounced (~75)</h4>
+      <p>As taught in class: a man takes sannyāsa, and the wife returns home where the sons care for her. The sannyāsī travels the world fully dependent on the Lord, <b>educating people</b>. Your notes call it "a kind of social suicide": giving up all social identity.</p></div>
+  </div>
+  <div class="purport"><span class="label">Who teaches society? (your notes)</span>
+    <p>Gṛhasthas who are brāhmaṇas, brāhmaṇas who continue into vānaprastha, and sannyāsīs. In today's age, brāhmaṇas are often brāhmaṇas in name only.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Varṇa batata hai <b>kya kaam</b> karna hai (quality ke hisaab se), āśrama batata hai <b>life ke kis stage</b> mein ho. Dono ka goal ek hi hai: apne kaam aur stage mein rehte hue Bhagavān ki sharan lena. Isliye "āśrama" ka matlab hi shelter hai.</p>
+  </div>
+</section>
+
+<!-- ======================= EXAM CORNER ======================= -->
+<section class="exam wide">
+  <h2 id="exam" data-toc="Exam corner">Exam corner</h2>
+
+  <h3 id="ex-defs" data-toc="Definitions">Definitions</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><b>Daivī sampad</b></td><td>The divine qualities (16.1–3); conducive to liberation (16.5).</td></tr>
+      <tr><td><b>Āsurī sampad</b></td><td>The demoniac qualities (16.4); lead to bondage (16.5).</td></tr>
+      <tr><td><b>Varṇa</b></td><td>One of four social divisions, created by the Lord according to guṇa (quality) and karma (work) (4.13).</td></tr>
+      <tr><td><b>Āśrama</b></td><td>One of four spiritual stages of life; a place where one takes shelter of the Lord.</td></tr>
+      <tr><td><b>Four legs of dharma</b></td><td>Satya (truthfulness), dayā (compassion), tapa (austerity), śauca (cleanliness).</td></tr>
+      <tr><td><b>Three gates of hell</b></td><td>Kāma (lust), krodha (anger), lobha (greed) (16.21).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-lists" data-toc="Lists to memorise">Lists to memorise</h3>
+  <div class="cards">
+    <div class="card"><h4>26 divine qualities (16.1–3)</h4><p>Fearlessness, purification, spiritual knowledge, charity, self-control, sacrifice, study of Vedas, austerity, simplicity · non-violence, truthfulness, freedom from anger, renunciation, tranquillity, no fault-finding, compassion, no covetousness · gentleness, modesty, determination, vigour, forgiveness, fortitude, cleanliness, no envy, no passion for honour</p></div>
+    <div class="card"><h4>6 demoniac qualities (16.4)</h4><p>Pride · Arrogance · Conceit · Anger · Harshness · Ignorance</p></div>
+    <div class="card"><h4>3 gates of hell (16.21)</h4><p>Lust · Anger · Greed</p></div>
+    <div class="card"><h4>4 adharma activities</h4><p>Meat-eating (vs dayā) · Gambling (vs satya) · Intoxication (vs tapa) · Illicit sex (vs śauca)</p></div>
+    <div class="card"><h4>Brāhmaṇa qualities (18.42)</h4><p>Peacefulness, self-control, austerity, purity, tolerance, honesty, knowledge, wisdom, religiousness</p></div>
+    <div class="card"><h4>Kṣatriya qualities (18.43)</h4><p>Heroism, power, determination, resourcefulness, courage in battle, generosity, leadership</p></div>
+  </div>
+
+  <h3 id="ex-recall" data-toc="Verse quick-recall">Verse quick-recall</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Opening words</th><th>Gist</th></tr></thead>
+    <tbody>
+      <tr><td class="v">16.1–3</td><td class="sk">abhayaṁ sattva-saṁśuddhir</td><td>26 divine qualities.</td></tr>
+      <tr><td class="v">16.4</td><td class="sk">dambho darpo ’bhimānaś ca</td><td>6 demoniac qualities.</td></tr>
+      <tr><td class="v">16.5</td><td class="sk">daivī sampad vimokṣāya</td><td>Divine qualities free, demoniac bind; Arjuna is divine.</td></tr>
+      <tr><td class="v">16.8</td><td class="sk">asatyam apratiṣṭhaṁ te</td><td>The demoniac say the world has no God and comes from lust.</td></tr>
+      <tr><td class="v">16.21</td><td class="sk">tri-vidhaṁ narakasyedaṁ</td><td>Three gates of hell: lust, anger, greed.</td></tr>
+      <tr><td class="v">16.24</td><td class="sk">tasmāc chāstraṁ pramāṇaṁ te</td><td>Scripture is the authority for what to do.</td></tr>
+      <tr><td class="v">4.13</td><td class="sk">cātur-varṇyaṁ mayā sṛṣṭaṁ</td><td>Four varṇas by guṇa and karma; the Lord the non-doer.</td></tr>
+      <tr><td class="v">18.42</td><td class="sk">śamo damas tapaḥ śaucaṁ</td><td>Brāhmaṇa qualities.</td></tr>
+      <tr><td class="v">18.46</td><td class="sk">yataḥ pravṛttir bhūtānāṁ</td><td>Worship the Lord through your own work to attain perfection.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-qa" data-toc="Practice questions">Practice questions with model answers</h3>
+  <div class="exam-tools"><button class="toggle" id="quizToggle" type="button" aria-pressed="false">Hide answers (self-test)</button><span style="color:var(--muted);font-size:.9rem">Hide the answers, try each question, then reveal one at a time.</span></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Why does Chapter 16 give only three verses to the divine nature but twenty-one to the demoniac?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Kṛṣṇa has already described the divine nature at length throughout the Gītā (16.6 says so). Chapter 16 therefore lists the 26 divine qualities briefly (16.1–3) and spends 16.4–24 on the demoniac nature, its mindset and its destination, so one can recognise and avoid it.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Why can't a person in passion avoid lust, anger and greed?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Lust and greed are products of passion, and anger of ignorance. As long as one lives in these modes, one will be influenced by these three gates of hell (16.21). The solution is to change one's mode through association and practice, and finally to rise above the modes by bhakti (14.26).</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Explain "fearlessness" as a divine quality.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Fearlessness (abhayam) is impossible until one is self-realised. The greatest fear is death; only one who knows "I am the eternal soul, not the body" is free from it. He also knows the Lord is always in his heart as a well-wisher guiding him, and that he cannot suffer or enjoy beyond his karma. So he has nothing to fear.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Name the four legs of dharma and the activity that attacks each.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Satya (truthfulness), attacked by gambling; dayā (compassion), by meat-eating; tapa (austerity), by intoxication; śauca (cleanliness, external and internal), by illicit sex.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>"Varṇa is by quality and work, not by birth." Explain with verses.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>4.13: the Lord created the four varṇas according to guṇa (quality) and karma (work). He is the creator but the non-doer; He doesn't assign anyone a mode or a varṇa. 18.42–44 define each varṇa only by qualities and work: brāhmaṇa by peacefulness, self-control, austerity, purity, tolerance, honesty, knowledge, wisdom, religiousness; kṣatriya by heroism, power, determination, resourcefulness, courage, generosity, leadership; vaiśya by farming, cow protection, business; śūdra by labour and service. Nothing is said about appearance, birth or religious label. Just as a doctor's son must study to become a doctor, one must develop the qualities. In terms of modes: brāhmaṇa = goodness, kṣatriya = goodness + passion, vaiśya = passion + ignorance, śūdra = ignorance. These four types will always exist in any society. 18.45–46: whatever one's varṇa, perfection comes by worshipping the Lord through one's own work.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Describe the demoniac mentality from Chapter 16 and its result.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>16.4: arrogance, pride, conceit, anger, harshness, ignorance. 16.7: the demoniac don't know what to do and what not (they don't accept scripture); no cleanliness, behaviour or truth. 16.8: they say the world is unreal, without God, born of lust. 16.9: so they engage in destructive works (wars, weapons, grabbing power from the global to the personal level). 16.10–12: insatiable lust, pride, endless anxiety, money by illegal means. 16.13–15: "I am the lord, the enjoyer, perfect and powerful", like someone in a dark dirty room who thinks all is fine until sunlight (the Gītā) shows the dirt. 16.16–18: entangled in illusion, they envy the Lord in every heart. Result 16.19–20: they are cast into demoniac species again and again and sink lower. 16.21: the gates are lust, anger and greed. The way out (16.22–24): give these up and take scripture as the authority.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain the four āśramas and their purpose.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Āśrama means shelter: in every stage one can take shelter of the Lord, and none is superior. Brahmacarya (till ~25): spiritual and material education with training in good qualities; knowledge without qualities is destructive, like a snake with a jewel. Gṛhastha: husband and wife serve the Lord through their duties, raise good children and support the other three āśramas. Vānaprastha (~50): as the body ages, one intensifies spiritual effort, goes to holy places with one's spouse, studies scripture and chants. Sannyāsa (~75): complete renunciation; the sannyāsī travels, depending fully on the Lord, educating people. Together with varṇa, this system aims to help everyone reach Viṣṇu.</p></div></div>
+
+  <h3 id="ex-mix" data-toc="Common mix-ups">Common mix-ups</h3>
+  <div class="mix">
+    <div><b>16.1–3 has 26 qualities; 16.4 has only 6.</b></div>
+    <div><b>Lust and greed = passion; anger = ignorance.</b></div>
+    <div><b>Varṇa is not by birth.</b> 4.13 says guṇa and karma.</div>
+    <div><b>Your notes say 14.45–46; it's 18.45–46.</b> Chapter 14 has only 27 verses.</div>
+    <div><b>The Lord is the creator of varṇa but the non-doer</b> (4.13): He doesn't place anyone in a mode.</div>
+    <div><b>Āśrama ≠ varṇa.</b> Varṇa = social role by quality; āśrama = stage of life.</div>
+  </div>
+
+  <p class="footer-note">Built from your handwritten notes (Chapter 16, 28 Mar; Varṇa &amp; āśrama, 1 Apr) and <i>Bhagavad-gītā As It Is</i>. There was no slide deck for these two lectures. Verse meanings are in simple words for study; check the book for Prabhupāda's exact translation before quoting it. Previous: <b>Modes of Material Nature</b> · Next: <b>Universal Form &amp; Time</b>.</p>
+</section>
+
+  </main>
+</div>
+<script>
+(function(){
+  // Collapse the contents rail by default on narrow screens.
+  var rail = document.getElementById('rail');
+  if (window.matchMedia('(max-width: 980px)').matches) rail.removeAttribute('open');
+  // Highlight the section being read.
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    for (var i=0;i<targets.length;i++){ if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  // Self-test mode: hide model answers until revealed.
+  var btn = document.getElementById('quizToggle');
+  if (btn){
+    btn.addEventListener('click', function(){
+      var on = document.body.classList.toggle('quiz');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Show all answers' : 'Hide answers (self-test)';
+      document.querySelectorAll('.qa.open').forEach(function(q){ q.classList.remove('open'); });
+    });
+  }
+  document.querySelectorAll('.qa .reveal').forEach(function(b){
+    b.addEventListener('click', function(){ b.closest('.qa').classList.add('open'); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modes of Material Nature (Gita Lectures 23–25)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: indigo ink on cool paper, saffron for verses, peacock teal for Hinglish explanations.
+   Layout: sticky contents rail on the left, one ~70ch reading column on the right. */
+:root{
+  --paper:#f5f6fa; --panel:#ffffff; --ink:#1b1f3a; --muted:#565c76; --rule:#dcdfeb;
+  --saffron:#a9520a; --saffron-fill:#e8892d; --saffron-tint:#fcf1e5;
+  --peacock:#0d6a70; --peacock-tint:#e4f2f2;
+  --punya:#8a6500; --punya-tint:#fbf3d9;
+  --papa:#9b2c2c; --papa-tint:#fbe9e7;
+  --font-display:"Alegreya", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --measure:70ch; --radius:10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+    --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+    --peacock:#6fcfd2; --peacock-tint:#122d30;
+    --punya:#e8c35a; --punya-tint:#2b2614;
+    --papa:#f19a92; --papa-tint:#331c1f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+  --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+  --peacock:#6fcfd2; --peacock-tint:#122d30;
+  --punya:#e8c35a; --punya-tint:#2b2614;
+  --papa:#f19a92; --papa-tint:#331c1f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.62}
+a{color:var(--peacock)}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--saffron-fill); outline-offset:2px; border-radius:4px}
+h1,h2,h3,h4{font-family:var(--font-display); line-height:1.2; text-wrap:balance; margin:0}
+h2{font-size:1.75rem; margin-top:2.6rem; padding-top:.4rem}
+h3{font-size:1.32rem; margin-top:2rem}
+h4{font-size:1.08rem; margin-top:1.2rem; font-family:var(--font-body); font-weight:700}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem; margin:.6rem 0}
+li{margin:.25rem 0}
+strong{font-weight:700}
+.sk{font-family:var(--font-display); font-style:italic}
+
+/* ---------- page frame ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--panel)}
+.masthead-inner{max-width:1180px; margin:0 auto; padding:28px 20px 24px}
+.eyebrow{font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--saffron); font-weight:700}
+.masthead h1{font-size:clamp(2.2rem, 5vw, 3.2rem); margin:.3rem 0 .4rem}
+.masthead .lede{max-width:var(--measure); color:var(--muted); margin:0}
+.lecture-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:.92rem; color:var(--muted)}
+.lecture-meta b{color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{display:inline-block; font-size:.86rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--saffron); color:var(--saffron); text-decoration:none; background:var(--panel); font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--saffron-tint)}
+
+.frame{max-width:1180px; margin:0 auto; padding:0 20px 80px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:44px}
+.rail{position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; padding:24px 0 24px}
+.rail summary{font-weight:700; cursor:pointer; list-style:none; font-size:.9rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.rail summary::-webkit-details-marker{display:none}
+.toc{list-style:none; padding:0; margin:10px 0 0; font-size:.93rem}
+.toc li{margin:0}
+.toc a{display:block; padding:4px 10px; border-left:2px solid var(--rule); color:var(--muted); text-decoration:none; line-height:1.35}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink); border-left-color:var(--saffron-fill); font-weight:600}
+.toc .lvl2>a{font-weight:700; color:var(--ink); margin-top:10px}
+.toc .lvl3>a{padding-left:20px; font-size:.88rem}
+main{min-width:0; padding-top:8px}
+main > section, main > .flow{max-width:var(--measure)}
+.wide{max-width:none}
+
+@media (max-width: 980px){
+  .frame{grid-template-columns:1fr; gap:0}
+  .rail{position:static; max-height:none; padding:14px 0 0; border-bottom:1px solid var(--rule)}
+  .rail:not([open]) .toc{display:none}
+}
+
+/* ---------- lecture band ---------- */
+.lecture-band{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2.8rem; padding:14px 18px; background:var(--ink); color:var(--paper); border-radius:var(--radius)}
+.lecture-band h2{margin:0; padding:0; font-size:1.55rem; color:inherit}
+.lecture-band .when{font-size:.9rem; opacity:.85}
+
+/* ---------- verse card ---------- */
+.verse{background:var(--panel); border:1px solid var(--rule); border-left:5px solid var(--saffron-fill); border-radius:var(--radius); padding:16px 20px; margin:1.1rem 0}
+.verse .ref{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; color:var(--saffron); font-size:.92rem; letter-spacing:.03em}
+.verse .ref span{font-weight:600; color:var(--muted); letter-spacing:0}
+.verse .tr{font-family:var(--font-display); font-style:italic; font-size:1.12rem; line-height:1.5; margin:.6rem 0; color:var(--ink)}
+.verse .tr span{display:block}
+.verse .meaning{margin:.5rem 0 .2rem}
+.verse .meaning::before{content:"Meaning  "; font-weight:700; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.words{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:.86rem}
+.words span{background:var(--saffron-tint); border-radius:6px; padding:2px 8px}
+.words i{font-family:var(--font-display)}
+
+/* ---------- callouts ---------- */
+.hing, .eg, .key, .purport{border-radius:var(--radius); padding:12px 16px; margin:1rem 0}
+.hing{background:var(--peacock-tint); border:1px solid color-mix(in srgb, var(--peacock) 30%, transparent)}
+.label{display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px}
+.hing .label{color:var(--peacock)}
+.eg{background:var(--panel); border:1px dashed var(--rule)}
+.eg .label{color:var(--muted)}
+.key{background:var(--saffron-tint); border-left:4px solid var(--saffron-fill)}
+.key .label{color:var(--saffron)}
+.purport{background:var(--panel); border:1px solid var(--rule)}
+.purport .label{color:var(--muted)}
+.hing p:first-of-type, .eg p:first-of-type, .key p:first-of-type, .purport p:first-of-type{margin-top:0}
+.hing p:last-child, .eg p:last-child, .key p:last-child, .purport p:last-child{margin-bottom:0}
+.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:1px 7px; border-radius:4px; margin-left:6px; vertical-align:middle; letter-spacing:.03em}
+.tag.class{background:var(--ink); color:var(--paper)}
+.tag.extra{border:1px solid var(--muted); color:var(--muted)}
+
+/* ---------- cards & tables ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:1rem 0}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:14px 16px}
+.card h4{margin:0 0 .3rem}
+.card p{margin:.35rem 0; font-size:.96rem}
+.card.punya{border-top:4px solid var(--punya)} .card.punya h4{color:var(--punya)}
+.card.papa{border-top:4px solid var(--papa)} .card.papa h4{color:var(--papa)}
+.card.akarma{border-top:4px solid var(--peacock)} .card.akarma h4{color:var(--peacock)}
+.card .num{font-family:var(--font-display); font-size:1.5rem; color:var(--saffron); line-height:1}
+.tbl{overflow-x:auto; margin:1rem 0; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--rule)}
+th{font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:color-mix(in srgb, var(--paper) 60%, var(--panel))}
+tr:last-child td{border-bottom:0}
+td.v{white-space:nowrap; font-weight:700; color:var(--saffron); font-variant-numeric:tabular-nums}
+
+/* ---------- diagrams ---------- */
+figure{margin:1.2rem 0}
+.diagram{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px; overflow-x:auto}
+.diagram svg{display:block; width:100%; height:auto; min-width:520px}
+figcaption{font-size:.88rem; color:var(--muted); margin-top:6px}
+svg text{font-family:var(--font-body); fill:var(--ink)}
+svg .t-muted{fill:var(--muted)}
+svg .t-sk{font-family:var(--font-display); font-style:italic}
+svg .box{fill:var(--panel); stroke:var(--rule); stroke-width:1.5}
+svg .box-s{fill:var(--saffron-tint); stroke:var(--saffron-fill); stroke-width:1.5}
+svg .box-p{fill:var(--peacock-tint); stroke:var(--peacock); stroke-width:1.5}
+svg .box-r{fill:var(--papa-tint); stroke:var(--papa); stroke-width:1.5}
+svg .box-g{fill:var(--punya-tint); stroke:var(--punya); stroke-width:1.5}
+svg .box-ink{fill:var(--ink)}
+svg .t-inv{fill:var(--paper)}
+svg .ln{stroke:var(--muted); stroke-width:1.6; fill:none}
+svg .ln-s{stroke:var(--saffron-fill); stroke-width:2; fill:none}
+svg .ln-p{stroke:var(--peacock); stroke-width:2; fill:none}
+svg .ah{fill:var(--muted)} svg .ah-s{fill:var(--saffron-fill)} svg .ah-p{fill:var(--peacock)}
+
+/* ladder */
+.ladder{list-style:none; padding:0; margin:1rem 0; display:grid; gap:6px}
+.ladder li{display:flex; align-items:center; gap:12px; margin:0; background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:7px 12px}
+.ladder li b{min-width:9.5rem}
+.ladder li span{color:var(--muted); font-size:.93rem}
+.ladder li.top{border-color:var(--peacock); background:var(--peacock-tint)}
+
+/* ---------- exam corner ---------- */
+.exam{border-top:3px double var(--rule); margin-top:3rem}
+.exam-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:1rem 0}
+button.toggle{font:inherit; font-weight:600; font-size:.92rem; padding:7px 14px; border-radius:999px; border:1px solid var(--peacock); background:var(--panel); color:var(--peacock); cursor:pointer}
+button.toggle[aria-pressed="true"]{background:var(--peacock); color:var(--panel)}
+.qa{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px 16px; margin:.8rem 0}
+.qa .q{font-weight:700}
+.qa .q small{font-weight:600; color:var(--saffron); margin-right:6px}
+.qa .a{margin-top:.5rem; padding-top:.5rem; border-top:1px solid var(--rule)}
+.qa .a p:first-child{margin-top:0}
+.qa .reveal{display:none; font:inherit; font-size:.88rem; margin-top:.5rem; border:0; background:none; color:var(--peacock); cursor:pointer; padding:0; font-weight:600}
+body.quiz .qa .a{display:none}
+body.quiz .qa .reveal{display:inline-block}
+body.quiz .qa.open .a{display:block}
+.mix{display:grid; grid-template-columns:1fr; gap:10px}
+.mix div{background:var(--panel); border:1px solid var(--rule); border-left:4px solid var(--papa); border-radius:8px; padding:10px 14px}
+.footer-note{margin-top:3rem; font-size:.88rem; color:var(--muted); max-width:var(--measure)}
+@media print{
+  .rail, .exam-tools, .qa .reveal{display:none !important}
+  .frame{display:block}
+  body{background:#fff}
+  .verse, .card, .qa, .diagram{break-inside:avoid}
+  body.quiz .qa .a{display:block}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Bhagavad-gītā As It Is · Lectures 23–25 · Page 2 of 6</div>
+    <h1>Modes of Material Nature</h1>
+    <p class="lede">What prakṛti is made of, how the three guṇas tie the soul down, how they colour everything from food to happiness, and the one way to rise above them.</p>
+    <div class="lecture-meta">
+      <span><b>Lecture 23</b> · notes of 22 Mar · prakṛti and how the modes bind</span>
+      <span><b>Lecture 24</b> · notes of 25 Mar · everything we do is in the modes</span>
+      <span><b>Lecture 25</b> · notes of 27 Mar · happiness, impressions, association</span>
+    </div>
+    <nav class="chips" aria-label="Verses in these lectures">
+      <a class="chip" href="#v13-22">13.22</a>
+      <a class="chip" href="#ch14">14.1–20</a>
+      <a class="chip" href="#v14-26">14.26</a>
+      <a class="chip" href="#food">17.8–22</a>
+      <a class="chip" href="#v7-14">7.14</a>
+      <a class="chip" href="#renounce">18.7–9</a>
+      <a class="chip" href="#ch18">18.20–39</a>
+      <a class="chip" href="#v6-17">6.17</a>
+    </nav>
+
+  </div>
+</header>
+<div class="frame">
+  <details class="rail" id="rail" open>
+    <summary>Contents</summary>
+    <ul class="toc" id="toc">
+      <li class="lvl2"><a href="#l23">Lecture 23 · Prakṛti &amp; the modes</a></li>
+      <li class="lvl3"><a href="#prakriti">What is prakṛti?</a></li>
+      <li class="lvl3"><a href="#v7-4">Bg 7.4 · The 8 material elements</a></li>
+      <li class="lvl3"><a href="#v7-5">Bg 7.5 · The superior energy (jīva)</a></li>
+      <li class="lvl3"><a href="#mind-intel">Mind, intelligence, the chariot</a></li>
+      <li class="lvl3"><a href="#ch14">Bg 14.1–4 · Creation</a></li>
+      <li class="lvl3"><a href="#v13-22">Bg 13.22 · The soul &#x27;enjoys&#x27; the modes</a></li>
+      <li class="lvl3"><a href="#v14-5">Bg 14.5 · The three guṇas</a></li>
+      <li class="lvl3"><a href="#goodness">Goodness (14.6, 14.11)</a></li>
+      <li class="lvl3"><a href="#passion">Passion (14.7, 14.12)</a></li>
+      <li class="lvl3"><a href="#ignorance">Ignorance (14.8, 14.13)</a></li>
+      <li class="lvl3"><a href="#compete">Modes compete · summary table</a></li>
+      <li class="lvl3"><a href="#v6-17">Bg 6.17 · Regulation</a></li>
+      <li class="lvl3"><a href="#happiness">Bg 18.37–39 · Happiness</a></li>
+      <li class="lvl3"><a href="#destinations">Bg 14.14–18 · Where each mode leads</a></li>
+      <li class="lvl3"><a href="#transcendental">The transcendental position</a></li>
+      <li class="lvl2"><a href="#l24">Lecture 24 · Modes in everything</a></li>
+      <li class="lvl3"><a href="#food">Bg 17.8–10 · Food</a></li>
+      <li class="lvl3"><a href="#sacrifice">Bg 17.11–13 · Sacrifice</a></li>
+      <li class="lvl3"><a href="#austerity">Bg 17.14–19 · Austerity</a></li>
+      <li class="lvl3"><a href="#charity">Bg 17.20–22 · Charity</a></li>
+      <li class="lvl3"><a href="#renounce">Bg 18.7–9 · Renunciation</a></li>
+      <li class="lvl3"><a href="#ch18">Bg 18.20–39 · Knowledge to happiness</a></li>
+      <li class="lvl3"><a href="#v7-14">Bg 7.14 · Only two options</a></li>
+      <li class="lvl3"><a href="#v14-26">Bg 14.26 · Rising above the modes</a></li>
+      <li class="lvl2"><a href="#l25">Lecture 25 · Happiness &amp; association</a></li>
+      <li class="lvl3"><a href="#where-happy">Where is happiness?</a></li>
+      <li class="lvl3"><a href="#impressions">Impressions &amp; association</a></li>
+      <li class="lvl2"><a href="#exam">Exam corner</a></li>
+      <li class="lvl3"><a href="#ex-defs">Definitions</a></li>
+      <li class="lvl3"><a href="#ex-lists">Lists to memorise</a></li>
+      <li class="lvl3"><a href="#ex-recall">Verse quick-recall</a></li>
+      <li class="lvl3"><a href="#ex-qa">Practice questions</a></li>
+      <li class="lvl3"><a href="#ex-mix">Common mix-ups</a></li>
+    </ul>
+  </details>
+  <main id="top">
+
+<section class="flow">
+  <div class="key"><span class="label">All three lectures in one line</span>
+    <p>Prakṛti is made of 8 elements, and every element is woven from 3 guṇas (ropes) → the soul "enjoys" those modes and so gets bound (13.22) → goodness, passion and ignorance colour our food, worship, charity, knowledge, work and happiness → the modes keep competing, so no steady peace → only surrender and bhakti lift us above them (7.14, 14.26).</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 23 ======================= -->
+<div class="lecture-band"><h2 id="l23" data-toc="Lecture 23 · Prakṛti & the modes">Lecture 23: Prakṛti, and how the three modes bind</h2><span class="when">Notes dated 22 Mar</span></div>
+
+<section>
+  <h3 id="prakriti" data-toc="What is prakṛti?">What is prakṛti (material nature)?</h3>
+  <p><b>Prakṛti</b> is the entire creation we see around us: physical objects, the body, the mind, the intelligence. In the conditioned state, the jīva cannot avoid dealing with it, every single moment.</p>
+  <div class="eg"><span class="label">Class example · why was BITS built? <span class="tag class">from your notes</span></span>
+    <p>Why does a campus exist? Because students want to study. Why is a stadium built? Because people want to play and watch. In the same way, the material creation exists <b>to fulfil the desires of the jīvas</b> who wanted to enjoy separately from Kṛṣṇa.</p>
+  </div>
+  <div class="eg"><span class="label">Slide example · red glasses</span>
+    <p>Consciousness is spiritual, but in contact with matter it gets coloured, like a person wearing red glasses who sees everything red.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v7-4" data-toc="Bg 7.4 · The 8 material elements">Bg 7.4: the eight separated energies</h3>
+  <div class="verse">
+    <div class="ref">BG 7.4 <span>from your notes (Prakṛti)</span></div>
+    <p class="tr"><span>bhūmir āpo ’nalo vāyuḥ</span><span>khaṁ mano buddhir eva ca</span><span>ahaṅkāra itīyaṁ me</span><span>bhinnā prakṛtir aṣṭadhā</span></p>
+    <p class="meaning">Earth, water, fire, air, ether, mind, intelligence and false ego: these eight together are My separated material energy.</p>
+    <div class="words"><span><i>bhūmiḥ</i> · earth</span><span><i>āpaḥ</i> · water</span><span><i>analaḥ</i> · fire</span><span><i>vāyuḥ</i> · air</span><span><i>kham</i> · ether</span><span><i>manaḥ</i> · mind</span><span><i>buddhiḥ</i> · intelligence</span><span><i>ahaṅkāraḥ</i> · false ego</span><span><i>bhinnā</i> · separated</span></div>
+  </div>
+  <p>Kṛṣṇa lists them in <b>increasing order of subtlety</b>. Each element can be perceived by fewer senses than the one before:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Element</th><th>Perceived through</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><b>Earth</b></td><td>smell, taste, form, touch, sound</td><td rowspan="5">Gross: senses can perceive them</td></tr>
+      <tr><td><b>Water</b></td><td>taste, form, touch, sound</td></tr>
+      <tr><td><b>Fire</b></td><td>form, touch, sound</td></tr>
+      <tr><td><b>Air</b></td><td>touch, sound</td></tr>
+      <tr><td><b>Ether</b></td><td>sound only (class: sound needs a medium, and ether is that medium)</td></tr>
+      <tr><td><b>Mind, intelligence, false ego</b></td><td>no sense can perceive them</td><td>Subtle</td></tr>
+    </tbody>
+  </table></div>
+  <p>Slide point: if even the mind can't be perceived by the senses, what to speak of the soul and the Supreme Lord, who are spiritual.</p>
+</section>
+
+<section>
+  <h3 id="v7-5" data-toc="Bg 7.5 · The superior energy (jīva)">Bg 7.5: the superior energy, and why the soul needs a body</h3>
+  <div class="verse">
+    <div class="ref">BG 7.5 <span>from your notes (Prakṛti)</span></div>
+    <p class="tr"><span>apareyam itas tv anyāṁ</span><span>prakṛtiṁ viddhi me parām</span><span>jīva-bhūtāṁ mahā-bāho</span><span>yayedaṁ dhāryate jagat</span></p>
+    <p class="meaning">Beyond this lower nature, mighty-armed one, know My higher energy: the living beings, who are struggling with (exploiting) the material nature and by whom this world is sustained.</p>
+  </div>
+  <p><b>Why do we need a material body if we are the soul?</b></p>
+  <div class="cards">
+    <div class="card akarma"><h4>Soul</h4><p><b>sat, cit, ānanda</b>: eternal, full of knowledge, full of bliss.</p></div>
+    <div class="card papa"><h4>Matter</h4><p><b>asat, acit, nirānanda</b>: temporary, without knowledge, without bliss.</p></div>
+  </div>
+  <ul>
+    <li>By nature the jīva is in a relationship of service with the Lord. When it wants to enjoy independently, it comes under material energy, <b>just like a father puts an uncontrollable child under a strict teacher</b> (slide).</li>
+    <li>To interact with matter in the mood of controller and enjoyer, the soul needs a covering made of matter, <b>just like an astronaut needs a space suit</b> to survive in space.</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="mind-intel" data-toc="Mind, intelligence, the chariot">Mind, intelligence, and the chariot of the body</h3>
+  <div class="cards">
+    <div class="card"><h4>Mind (manas)</h4>
+      <p>A <b>storehouse of previous impressions</b> (tendencies, desires). Every act, physical or mental, forms or strengthens an impression.</p>
+      <p>It only <b>accepts or rejects</b>: "I like it / I don't", "I want it / I don't". It has no thought process of its own.</p>
+      <p>Slide example: at 12–13, attraction to the opposite sex appears without anyone teaching it. These are impressions carried from past lives.</p></div>
+    <div class="card"><h4>Intelligence (buddhi)</h4>
+      <p>Its function is to <b>discriminate</b>: is this right or wrong, good or bad, according to scripture or not?</p>
+      <p><b>Studying the Gītā nourishes intelligence</b>, and then one can say no to the mind's dictations.</p></div>
+  </div>
+  <p><b>The living entity's position</b>, as drawn in your notes (the classic chariot image from the Kaṭha Upaniṣad):</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Chariot</th><th>Stands for</th></tr></thead>
+    <tbody>
+      <tr><td>The chariot</td><td>The body</td></tr>
+      <tr><td>5 horses</td><td>5 senses: eyes, nose, ears, touch, taste</td></tr>
+      <tr><td>Reins (ropes)</td><td>The mind</td></tr>
+      <tr><td>Driver (ratha-cālaka)</td><td>The intelligence</td></tr>
+      <tr><td>Passenger sitting behind</td><td>The jīva, the soul</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Mind sirf purane impressions ke basis pe "chahiye / nahi chahiye" bolta hai. Agar driver (intelligence) kamzor hai toh horses (senses) jidhar chahe chariot le jaayenge. Gītā padhne se driver strong hota hai, aur tab hum mind ko "no" bol paate hain.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="ch14" data-toc="Bg 14.1–4 · Creation">Bg 14.1–14.4: the supreme wisdom, and how creation happens</h3>
+  <p>Modes are also discussed in Chapters 17 and 18, but the main chapter is <b>Chapter 14</b>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">14.1</td><td>"Again I shall declare to you this supreme wisdom, the best of all knowledge"; knowing it, the sages reached the highest perfection.</td></tr>
+      <tr><td class="v">14.2</td><td>Fixed in this knowledge, one attains a nature like Kṛṣṇa's own. One is not born at creation and not disturbed at dissolution.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verse" id="v14-3">
+    <div class="ref">BG 14.3 – 14.4 <span>in your list</span></div>
+    <p class="tr"><span>mama yonir mahad brahma · tasmin garbhaṁ dadhāmy aham</span><span>sambhavaḥ sarva-bhūtānāṁ · tato bhavati bhārata</span><span>sarva-yoniṣu kaunteya · mūrtayaḥ sambhavanti yāḥ</span><span>tāsāṁ brahma mahad yonir · ahaṁ bīja-pradaḥ pitā</span></p>
+    <p class="meaning">The total material substance (<i>mahat</i>, here called Brahman) is the womb, and I place the seed in it; from this all living beings take birth (14.3). Whatever forms appear in all species, material nature is their mother, and I am the seed-giving father (14.4).</p>
+    <div class="words"><span><i>mahat brahma</i> · total material substance</span><span><i>yoniḥ</i> · womb, source</span><span><i>garbham dadhāmi</i> · I impregnate</span><span><i>bīja-pradaḥ pitā</i> · seed-giving father</span></div>
+  </div>
+  <div class="purport"><span class="label">From your notes on the purport</span>
+    <ul>
+      <li>The concepts of creation and time <b>don't apply to the spiritual world</b>. The jīva is eternal. "Creation" in Ch 14 means creation of the <b>material world</b>, which is created, grows and is annihilated.</li>
+      <li>The Lord impregnates material nature with the <b>rebellious jīvas</b>. The jīvas are not created; only their bodies, the planets and the species are.</li>
+      <li>When a world ends, the jīvas still in it remain in a dream-like state for trillions of years, and then resume in the new creation.</li>
+    </ul>
+  </div>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 330" role="img" aria-labelledby="c1t">
+        <title id="c1t">Primary creation by Lord Viṣṇu and secondary creation by Brahmā</title>
+        <defs><marker id="c1m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <text x="20" y="26" font-weight="700" font-size="15">Primary creation (sarga) · by Lord Viṣṇu</text>
+        <rect class="box-p" x="20" y="40" width="170" height="64" rx="10"/>
+        <text x="105" y="67" text-anchor="middle" font-weight="700" font-size="14">Lord Viṣṇu</text>
+        <text x="105" y="87" text-anchor="middle" font-size="12.5">glances at matter</text>
+        <line class="ln" x1="190" y1="72" x2="248" y2="72" marker-end="url(#c1m)"/>
+        <rect class="box-s" x="250" y="40" width="190" height="64" rx="10"/>
+        <text x="345" y="66" text-anchor="middle" font-weight="700" font-size="14">Mahat-tattva</text>
+        <text x="345" y="86" text-anchor="middle" font-size="12.5">everything mixed in one</text>
+        <line class="ln" x1="440" y1="72" x2="498" y2="72" marker-end="url(#c1m)"/>
+        <rect class="box" x="500" y="40" width="160" height="64" rx="10"/>
+        <text x="580" y="66" text-anchor="middle" font-weight="700" font-size="14">24 elements</text>
+        <text x="580" y="86" text-anchor="middle" font-size="12.5">Bg 13.6–7</text>
+        <text x="250" y="126" font-size="12.5" class="t-muted">Class analogy: mixed-fruit juice, all in one jug</text>
+        <text x="20" y="180" font-weight="700" font-size="15">Secondary creation (visarga) · by Brahmā</text>
+        <rect class="box" x="20" y="194" width="170" height="74" rx="10"/>
+        <text x="105" y="222" text-anchor="middle" font-weight="700" font-size="14">Brahmā</text>
+        <text x="105" y="242" text-anchor="middle" font-size="12.5">born from Viṣṇu's navel</text>
+        <text x="105" y="259" text-anchor="middle" font-size="12.5">(also a jīva)</text>
+        <line class="ln" x1="190" y1="231" x2="248" y2="231" marker-end="url(#c1m)"/>
+        <rect class="box" x="250" y="194" width="190" height="74" rx="10"/>
+        <text x="345" y="222" text-anchor="middle" font-weight="700" font-size="14">Worships the Lord</text>
+        <text x="345" y="242" text-anchor="middle" font-size="12.5">gets intelligence; first try</text>
+        <text x="345" y="259" text-anchor="middle" font-size="12.5">fails, prays, is blessed</text>
+        <line class="ln" x1="440" y1="231" x2="498" y2="231" marker-end="url(#c1m)"/>
+        <rect class="box" x="500" y="194" width="160" height="74" rx="10"/>
+        <text x="580" y="222" text-anchor="middle" font-weight="700" font-size="14">Planets &amp; species</text>
+        <text x="580" y="242" text-anchor="middle" font-size="12.5">14 planetary</text>
+        <text x="580" y="259" text-anchor="middle" font-size="12.5">systems</text>
+        <text x="20" y="306" font-size="13">Class analogy: primary creation = making bricks, rods and cement; secondary creation = building the house.</text>
+      </svg>
+    </div>
+  </figure>
+</section>
+
+<section>
+  <h3 id="v13-22" data-toc="Bg 13.22 · The soul 'enjoys' the modes">Bg 13.22: the soul "enjoys" the modes, and gets bound</h3>
+  <div class="verse">
+    <div class="ref">BG 13.22 <span>first verse in your list</span></div>
+    <p class="tr"><span>puruṣaḥ prakṛti-stho hi</span><span>bhuṅkte prakṛti-jān guṇān</span><span>kāraṇaṁ guṇa-saṅgo ’sya</span><span>sad-asad-yoni-janmasu</span></p>
+    <p class="meaning">The living being, placed in material nature, tries to enjoy the qualities born of nature. Its attachment to those modes is the cause of its births in good and bad species.</p>
+    <div class="words"><span><i>puruṣaḥ</i> · the living entity</span><span><i>bhuṅkte</i> · enjoys</span><span><i>guṇa-saṅgaḥ</i> · association with the modes</span><span><i>sat-asat-yoni</i> · good and bad species</span></div>
+  </div>
+  <div class="purport"><span class="label">Purport point</span>
+    <p>This verse explains transmigration. The soul changes bodies like dresses because of its desire to lord it over material nature. Under that desire it is born sometimes as a demigod, a human, a beast, a bird, a worm or an aquatic.</p>
+  </div>
+  <p><b>What is the soul actually enjoying? The modes.</b> The jīva (sat-cit-ānanda) and matter (asat-acit-nirānanda) are incompatible, so the jīva can't truly be happy here.</p>
+  <div class="eg"><span class="label">Class &amp; slide example · the pig <span class="tag class">from your notes</span></span>
+    <p>If there is stool in a room, you know there's no enjoyment in it. But suppose you <b>insist</b> on wanting to enjoy it. Then the jīva is covered with ignorance and gets a pig's body, and the pig enjoys it. The slide adds: a pig could digest halwa, but it refuses it and prefers stool. It is really tasting the mode it is in.</p>
+  </div>
+  <ul>
+    <li>More and more money → the mode of <b>passion</b> covers one's intelligence.</li>
+    <li>Stool, wine → the mode of <b>ignorance</b>.</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="v14-5" data-toc="Bg 14.5 · The three guṇas">Bg 14.5: the three guṇas</h3>
+  <div class="verse">
+    <div class="ref">BG 14.5 <span>in your list (14.1–20)</span></div>
+    <p class="tr"><span>sattvaṁ rajas tama iti</span><span>guṇāḥ prakṛti-sambhavāḥ</span><span>nibadhnanti mahā-bāho</span><span>dehe dehinam avyayam</span></p>
+    <p class="meaning">Goodness, passion and ignorance: these three qualities born of nature tie the eternal soul to the body, mighty-armed one.</p>
+  </div>
+  <ul>
+    <li><b>Guṇa means rope.</b> The three ropes, twisted in different combinations, bind the conditioned soul to the material world.</li>
+    <li><b>Sattva-guṇa</b> (goodness) · <b>rajo-guṇa</b> (passion) · <b>tamo-guṇa</b> (ignorance).</li>
+    <li>The three are mixed in countless combinations to produce the variety we see, <b>just like red, green and blue light mix to make any colour</b> (RGB).</li>
+  </ul>
+  <div class="cards">
+    <div class="card"><h4>Time of day</h4><p>Early morning → goodness · Afternoon → passion · Night → ignorance</p></div>
+    <div class="card"><h4>Animals</h4><p>Cow, parrot → goodness · Lion → passion · Snake, pig, scorpion → ignorance</p></div>
+    <div class="card"><h4>Everything else</h4><p>Plants, foods, places, music, activities: everything is some mix of the three.</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="goodness" data-toc="Goodness (14.6, 14.11)">Mode of goodness (sattva): Bg 14.6, 14.11</h3>
+  <div class="verse">
+    <div class="ref">BG 14.6</div>
+    <p class="tr"><span>tatra sattvaṁ nirmalatvāt</span><span>prakāśakam anāmayam</span><span>sukha-saṅgena badhnāti</span><span>jñāna-saṅgena cānagha</span></p>
+    <p class="meaning">Of the three, goodness is the purest. It is illuminating and free from sinful reaction, yet it binds the soul through attachment to happiness and to knowledge, O sinless one.</p>
+  </div>
+  <ul>
+    <li>One gets attracted to <b>cultivating right knowledge</b>.</li>
+    <li>But it still binds: you can get <b>conditioned by pride</b>, "I am superior".</li>
+    <li><b>14.11:</b> when goodness increases, all the gates of the body are lit up by knowledge. The senses work properly: you know what should be eaten and what shouldn't, what to see and what to hear.</li>
+  </ul>
+  <div class="eg"><span class="label">Class example · walking through a fish market <span class="tag class">from your notes</span></span>
+    <p>A person in goodness: the nose feels bad. A person in ignorance: "Waah, kya khushboo hai!"</p>
+  </div>
+  <p><b>A person in goodness is very regulated:</b> ① the same schedule every day (very good for health) ② early to bed, early to rise ③ same thing at the same time ④ regulated eating ⑤ plans properly ⑥ bathes in the morning.</p>
+  <p>The mind is peaceful, so one <b>gets more output in less time</b>.</p>
+</section>
+
+<section>
+  <h3 id="passion" data-toc="Passion (14.7, 14.12)">Mode of passion (rajas): Bg 14.7, 14.12</h3>
+  <div class="verse">
+    <div class="ref">BG 14.7</div>
+    <p class="tr"><span>rajo rāgātmakaṁ viddhi</span><span>tṛṣṇā-saṅga-samudbhavam</span><span>tan nibadhnāti kaunteya</span><span>karma-saṅgena dehinam</span></p>
+    <p class="meaning">Know passion to be full of craving, born of endless desire and longing. It binds the embodied soul, son of Kuntī, through attachment to fruitive work.</p>
+  </div>
+  <p><b>14.12:</b> when passion increases, the signs are greed, great attachment, intense endeavour, uncontrolled desire and hankering.</p>
+  <ul>
+    <li>No time for family, no time for the Gītā. Just working the whole day.</li>
+    <li>Strongly afflicted by sexual desire (slide: running after the opposite sex, money, higher positions).</li>
+    <li>You may <b>achieve a lot externally, but the mind is very, very restless: no peace</b>.</li>
+    <li>Very unregulated, "tossed by the waves of the ocean". The mind runs here and there, so one has to work very hard.</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="ignorance" data-toc="Ignorance (14.8, 14.13)">Mode of ignorance (tamas): Bg 14.8, 14.13</h3>
+  <div class="verse">
+    <div class="ref">BG 14.8</div>
+    <p class="tr"><span>tamas tv ajñāna-jaṁ viddhi</span><span>mohanaṁ sarva-dehinām</span><span>pramādālasya-nidrābhis</span><span>tan nibadhnāti bhārata</span></p>
+    <p class="meaning">Know that darkness is born of ignorance and deludes every embodied being. It binds through madness, laziness and sleep, son of Bharata.</p>
+    <div class="words"><span><i>pramāda</i> · madness</span><span><i>ālasya</i> · indolence, procrastination</span><span><i>nidrā</i> · sleep</span></div>
+  </div>
+  <p><b>14.13:</b> when ignorance increases: darkness, inertia, madness and illusion.</p>
+  <ul>
+    <li><b>Opposite conclusions.</b> Grapes → wine: instead of eating fresh fruit, you rot it (bad for health, even bitter), but "I <b>want</b> to enjoy". The Lord is so compassionate He arranges it for you, but there's no happiness in it.</li>
+    <li>In ignorance a person can "enjoy" anything (class example: a rock band).</li>
+    <li>Such a person has never lived the life of goodness, so cannot value it: <b>"bandar kya jaane adrak ka swaad"</b>.</li>
+    <li>A person in ignorance is <b>also very regulated, but in the opposite way</b> to goodness (late to bed, late to rise, the same bad habits every day).</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="compete" data-toc="Modes compete · summary table">The modes keep competing (Bg 14.9–10): summary table</h3>
+  <p><b>14.9:</b> goodness ties one to happiness, passion to fruitive action, ignorance to madness. <b>14.10:</b> sometimes goodness wins over passion and ignorance, sometimes passion wins, sometimes ignorance. <b>There is always a competition for supremacy.</b> Slide: no conditioned soul stays in one mode all the time. Modes change very fast, so as long as one is in the modes, <b>steady peace is impossible</b>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Mode</th><th>Binds through</th><th>Signs (14.11–13)</th><th>Result of action (14.16–17)</th><th>Destination at death (14.14–18)</th></tr></thead>
+    <tbody>
+      <tr><td><b style="color:var(--peacock)">Goodness</b></td><td>Sense of happiness, knowledge, superiority</td><td>All gates of the body lit by knowledge</td><td>Purity, real knowledge</td><td>Pure higher planets of the great sages</td></tr>
+      <tr><td><b style="color:var(--punya)">Passion</b></td><td>Attachment to fruitive work</td><td>Greed, attachment, intense endeavour, uncontrolled desire</td><td>Distress (misery), greed</td><td>Born among fruitive workers; stays on earthly planets</td></tr>
+      <tr><td><b style="color:var(--papa)">Ignorance</b></td><td>Madness, laziness, sleep</td><td>Darkness, inertia, madness, illusion</td><td>Foolishness, madness, illusion</td><td>Animal kingdom; hellish worlds</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h3 id="v6-17" data-toc="Bg 6.17 · Regulation">Bg 6.17: regulation, and how to cultivate a mode</h3>
+  <div class="verse">
+    <div class="ref">BG 6.17 <span>in your list</span></div>
+    <p class="tr"><span>yuktāhāra-vihārasya</span><span>yukta-ceṣṭasya karmasu</span><span>yukta-svapnāvabodhasya</span><span>yogo bhavati duḥkha-hā</span></p>
+    <p class="meaning">For one who is balanced in eating and recreation, balanced in effort at work, and balanced in sleeping and waking, yoga becomes the destroyer of all suffering.</p>
+  </div>
+  <p><b>The regulated person (your notes):</b> cleanliness · a morning walk · avoids over-collecting (<b>simple living, high thinking</b>) · eating habits in goodness · and above all <b>good association</b>: hearing the Gītā regularly and keeping good company. Avoid bad association: useless discussion, useless gossip.</p>
+  <div class="key"><span class="label">How to cultivate a mode</span>
+    <p>Two ways: <b>① association</b> with people and situations in that mode, and <b>② acting</b> in that mode. During the transition there will be a lot of resistance at first. Keep doing it daily and it becomes comfortable.</p>
+  </div>
+
+  <h4>Comparing the three modes: how each reacts to scripture</h4>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 270" role="img" aria-labelledby="c2t">
+        <title id="c2t">How each mode responds to what the Vedas say</title>
+        <defs><marker id="c2m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <line class="ln" x1="80" y1="180" x2="620" y2="180" marker-end="url(#c2m)"/>
+        <text x="560" y="205" font-size="13" class="t-muted">the Vedas (scripture) →</text>
+        <line class="ln-p" x1="340" y1="180" x2="560" y2="180" marker-end="url(#c2m)"/>
+        <text x="420" y="168" font-size="14" font-weight="700">Goodness</text>
+        <text x="420" y="150" font-size="12.5">convinced by whatever the Vedas say</text>
+        <line class="ln-s" x1="340" y1="180" x2="340" y2="40" marker-end="url(#c2m)"/>
+        <text x="352" y="52" font-size="14" font-weight="700">Passion</text>
+        <text x="352" y="70" font-size="12.5">confused about what is said</text>
+        <line class="ln" x1="340" y1="180" x2="110" y2="180" marker-end="url(#c2m)" style="stroke:var(--papa)"/>
+        <text x="110" y="168" font-size="14" font-weight="700">Ignorance</text>
+        <text x="110" y="214" font-size="12.5">convinced against what the Vedas say</text>
+        <text x="110" y="232" font-size="12.5">(the opposite conclusion)</text>
+      </svg>
+    </div>
+    <figcaption>From the graph in your notes: goodness gives knowledge, passion gives confusion, ignorance gives the opposite conclusion. Everything you do is affected by the three modes.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h3 id="happiness" data-toc="Bg 18.37–39 · Happiness">Bg 18.37–39: three kinds of happiness</h3>
+  <div class="verse">
+    <div class="ref">BG 18.37 <span>in your list (18.20–39)</span></div>
+    <p class="tr"><span>yat tad agre viṣam iva</span><span>pariṇāme ’mṛtopamam</span><span>tat sukhaṁ sāttvikaṁ proktam</span><span>ātma-buddhi-prasāda-jam</span></p>
+    <p class="meaning">Happiness that is like poison at first but like nectar in the end, and that comes from a clear understanding of the self, is called happiness in goodness.</p>
+  </div>
+  <div class="cards">
+    <div class="card akarma"><h4>Goodness · 18.37</h4><p><b>Beginning:</b> bitter like poison. <b>End:</b> nectar.</p><p>Self-realisation is happiness in goodness.</p></div>
+    <div class="card punya"><h4>Passion · 18.38</h4><p><b>Beginning:</b> nectar. <b>End:</b> poison.</p><p>Comes from contact of the senses with their objects.</p></div>
+    <div class="card papa"><h4>Ignorance · 18.39</h4><p>Delusion <b>from start to end</b>.</p><p>Arises from sleep, laziness and illusion; blind to self-realisation.</p></div>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Subah 5 baje uthna, padhai karna: shuru mein zeher jaisa lagta hai, end mein amrit. Junk food, binge-watching: shuru mein amrit, end mein zeher. Aur nasha, din bhar sona: shuru se end tak sirf andhera.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="destinations" data-toc="Bg 14.14–18 · Where each mode leads">Bg 14.14–18: where each mode leads after death</h3>
+  <div class="verse">
+    <div class="ref">BG 14.18</div>
+    <p class="tr"><span>ūrdhvaṁ gacchanti sattva-sthā</span><span>madhye tiṣṭhanti rājasāḥ</span><span>jaghanya-guṇa-vṛtti-sthā</span><span>adho gacchanti tāmasāḥ</span></p>
+    <p class="meaning">Those in goodness rise upward, those in passion stay in the middle, and those in the lowest quality, ignorance, go downward.</p>
+  </div>
+  <ol class="ladder">
+    <li class="top"><b>Goodness ↑</b><span>14.14: dying in goodness, one reaches the pure higher planets of the great sages</span></li>
+    <li><b>Passion ↔</b><span>14.15: dying in passion, one is born among people attached to fruitive work (earthly planets)</span></li>
+    <li><b>Ignorance ↓</b><span>14.15: dying in ignorance, one is born in the animal kingdom; 14.18: the hellish worlds</span></li>
+  </ol>
+  <p><b>14.16–17:</b> work in goodness purifies; work in passion ends in distress; work in ignorance ends in foolishness. From goodness comes knowledge, from passion greed, from ignorance madness and illusion.</p>
+</section>
+
+<section>
+  <h3 id="transcendental" data-toc="The transcendental position">The transcendental position</h3>
+  <p>Your notes close Lecture 23 with a warning: the transcendental person is <b>above all three modes</b>, including goodness. He is not proud ("I am so intelligent, I am this, I am that"). Pride is exactly how goodness binds (14.6). This is picked up again under 14.26 below.</p>
+</section>
+
+<!-- ======================= LECTURE 24 ======================= -->
+<div class="lecture-band"><h2 id="l24" data-toc="Lecture 24 · Modes in everything">Lecture 24: Everything we do is in the modes (Ch 14, 17, 18)</h2><span class="when">Notes dated 25 Mar (started at the end of L23)</span></div>
+
+<section>
+  <p>Slide point: for a conditioned soul, <b>everything</b> it does (eating, speech, lifestyle, goals, desires, thoughts) is made of the modes. And a person under the modes can't give knowledge that frees one from the modes. Arguments can't settle anything, because both people arguing are in the modes. So the Gītā, spoken by Kṛṣṇa who is beyond the modes, is the standard. Kṛṣṇa specifically analyses the activities prominent in Vedic culture: <b>worship, food, sacrifice, austerity, charity</b>.</p>
+  <div class="verse">
+    <div class="ref">BG 17.4 <span>worship (slide 24)</span></div>
+    <p class="meaning">Those in goodness worship the demigods; those in passion worship demons (powerful beings); those in ignorance worship ghosts and spirits.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="food" data-toc="Bg 17.8–10 · Food">Bg 17.8–10: food in the three modes</h3>
+  <div class="verse">
+    <div class="ref">BG 17.8 <span>in your list (17.8–22)</span></div>
+    <p class="tr"><span>āyuḥ-sattva-balārogya-</span><span>sukha-prīti-vivardhanāḥ</span><span>rasyāḥ snigdhāḥ sthirā hṛdyā</span><span>āhārāḥ sāttvika-priyāḥ</span></p>
+    <p class="meaning">Foods that increase life, purity, strength, health, happiness and satisfaction, and that are juicy, rich, wholesome and pleasing to the heart, are dear to those in goodness.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Goodness (17.8)</th><th>Passion (17.9)</th><th>Ignorance (17.10)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Qualities</b></td><td>Juicy, fatty (rich), wholesome, pleasing to the heart</td><td>Too bitter, too sour, salty, hot, pungent, dry, burning</td><td>Cooked more than 3 hours before eating; tasteless, stale, putrid, decomposed, unclean</td></tr>
+      <tr><td><b>Effect</b></td><td>Increases life span; gives strength, health, happiness, satisfaction</td><td>Causes distress, misery and disease</td><td>Dulls the consciousness</td></tr>
+      <tr><td><b>Slide examples</b></td><td>Fruits, milk</td><td>Pakoḍās, chillies</td><td>Onion, garlic, eggs, meat, fish</td></tr>
+    </tbody>
+  </table></div>
+  <p>Slide point: a person in one mode doesn't like the foods of the other modes. That alone shows how everything is made of modes.</p>
+</section>
+
+<section>
+  <h3 id="sacrifice" data-toc="Bg 17.11–13 · Sacrifice">Bg 17.11–13: sacrifice in the three modes</h3>
+  <div class="cards">
+    <div class="card akarma"><h4>Goodness · 17.11</h4><p>Performed out of duty, according to scripture, with no desire for reward.</p></div>
+    <div class="card punya"><h4>Passion · 17.12</h4><p>For a material benefit (money), or for show and pride.</p></div>
+    <div class="card papa"><h4>Ignorance · 17.13</h4><p>Without regard for scripture: no prasādam distributed, no Vedic hymns, no payment to priests, no faith.</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="austerity" data-toc="Bg 17.14–19 · Austerity">Bg 17.14–19: austerity of body, speech and mind</h3>
+  <div class="verse">
+    <div class="ref">BG 17.15 <span>austerity of speech</span></div>
+    <p class="tr"><span>anudvega-karaṁ vākyaṁ</span><span>satyaṁ priya-hitaṁ ca yat</span><span>svādhyāyābhyasanaṁ caiva</span><span>vāṅ-mayaṁ tapa ucyate</span></p>
+    <p class="meaning">Words that don't agitate others, that are true, pleasant and beneficial, along with regular recitation of scripture: this is called austerity of speech.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Body · 17.14</h4><p>Worship of the Lord, brāhmaṇas, guru and superiors; <b>cleanliness</b> (inner and outer), <b>simplicity, celibacy, non-violence</b>.</p></div>
+    <div class="card"><h4>Speech · 17.15</h4><p><b>Truthful, pleasing, beneficial, not agitating</b> to others (exception: a teacher with students); back words with śāstra; regularly recite spiritual literature.</p></div>
+    <div class="card"><h4>Mind · 17.16</h4><p><b>Satisfaction</b> (mind taken off sense gratification), <b>simplicity</b> of thought, <b>gravity</b> (depth of thought), <b>self-control</b>, purification of one's existence (straightforward dealings).</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Mode</th><th>Austerity is…</th></tr></thead>
+    <tbody>
+      <tr><td><b style="color:var(--peacock)">Goodness · 17.17</b></td><td>These three austerities done with faith, not for one's own benefit, to please the Lord.</td></tr>
+      <tr><td><b style="color:var(--punya)">Passion · 17.18</b></td><td>Done for pride, respect, honour and worship. Neither stable nor permanent.</td></tr>
+      <tr><td><b style="color:var(--papa)">Ignorance · 17.19</b></td><td>Done foolishly, with self-torture, or to destroy or injure others.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h3 id="charity" data-toc="Bg 17.20–22 · Charity">Bg 17.20–22: charity in the three modes</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Goodness · 17.20</th><th>Passion · 17.21</th><th>Ignorance · 17.22</th></tr></thead>
+    <tbody><tr>
+      <td>Given out of duty, at the proper time and place, to a worthy person, expecting nothing in return.</td>
+      <td>Given expecting something back, or desiring fruitive results, or in a grudging (unwilling) mood.</td>
+      <td>Given at an impure place, at the wrong time, to an unworthy person, without attention or respect.</td>
+    </tr></tbody>
+  </table></div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Dhyaan do, Karma page pe tha ki agar tumne kisi ko paisa diya aur usne misuse kiya, toh reaction tumhe bhi milta hai. 17.22 isi ka hal hai: <b>worthy person, sahi jagah, sahi time</b>. Bina soche diya hua daan bhi ignorance mein gina jaata hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="renounce" data-toc="Bg 18.7–9 · Renunciation">Bg 18.7–9: renunciation in the three modes</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Mode</th><th>Renunciation</th></tr></thead>
+    <tbody>
+      <tr><td><b style="color:var(--papa)">Ignorance · 18.7</b></td><td>Prescribed duties should never be given up. Giving them up out of illusion is renunciation in ignorance.</td></tr>
+      <tr><td><b style="color:var(--punya)">Passion · 18.8</b></td><td>Giving up prescribed duties because they are troublesome, or out of fear (bodily discomfort). It never brings the fruit of renunciation.</td></tr>
+      <tr><td><b style="color:var(--peacock)">Goodness · 18.9</b></td><td>Doing the prescribed duty <b>because it ought to be done</b>, giving up attachment and all desire for the fruit.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="label">Check your notes</span>
+    <p>Your notes mark 18.9 as "MoI", but the book is clear: 18.9 is renunciation in the mode of <b>goodness</b>. Order: 18.7 ignorance, 18.8 passion, 18.9 goodness. This is the same tyāga mood from the Karma page.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="ch18" data-toc="Bg 18.20–39 · Knowledge to happiness">Bg 18.20–39: knowledge, work, worker, understanding, determination, happiness</h3>
+  <p>Chapter 18 runs the same three-way test on six more things. Learn this table row by row:</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Goodness</th><th>Passion</th><th>Ignorance</th></tr></thead>
+    <tbody>
+      <tr><td><b>Knowledge</b><br><span class="v">18.20–22</span></td><td>Sees one undivided spiritual nature in all beings, unity in diversity.</td><td>Sees a different kind of being in every different body ("different body, different people").</td><td>Clings to one kind of work as everything, without knowing the truth; very meagre.</td></tr>
+      <tr><td><b>Action</b><br><span class="v">18.23–25</span></td><td>Done as duty, without attachment, love or hate, without wanting the fruit.</td><td>Done with great strain to satisfy desires, from false ego.</td><td>Done in delusion, ignoring consequences and bondage; violent, impractical.</td></tr>
+      <tr><td><b>Worker</b><br><span class="v">18.26–28</span></td><td>Free from attachment and false ego, enthusiastic and resolute, same in success and failure.</td><td>Attached to the fruits, greedy, envious, impure, swayed by joy and sorrow.</td><td>Works against scripture; materialistic, obstinate, cheating, insulting, lazy, morose, procrastinating.</td></tr>
+      <tr><td><b>Understanding</b><br><span class="v">18.30–32</span></td><td>Knows what should and shouldn't be done, what to fear and what not, what binds and what frees.</td><td>Can't tell religion from irreligion, or right action from wrong.</td><td>Takes irreligion to be religion and the other way round; always goes the wrong way.</td></tr>
+      <tr><td><b>Determination</b><br><span class="v">18.33–35</span></td><td>Unbreakable, sustained by yoga; controls mind, life and senses.</td><td>Holds on to fruitive results in religion, wealth and sense pleasure.</td><td>Can't go beyond dreaming, fear, lamentation, moroseness, illusion.</td></tr>
+      <tr><td><b>Happiness</b><br><span class="v">18.37–39</span></td><td>Poison at first, nectar at the end; from self-realisation.</td><td>Nectar at first, poison at the end; from the senses.</td><td>Delusion from beginning to end; from sleep, laziness, illusion.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Har row mein pattern same hai. <b>Goodness</b> = clear, duty-based, scripture ke saath. <b>Passion</b> = "mujhe result chahiye", mehnat bahut par mann ashaant. <b>Ignorance</b> = ulta samajhna, aalas, nuksaan. Exam mein koi bhi row puchhe, toh yeh teen keywords yaad rakho aur example add kar do.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v7-14" data-toc="Bg 7.14 · Only two options">Bg 7.14: only two options</h3>
+  <p>Your notes sum it up: there are <b>only two options</b>. Either worship the Lord out of love, or suffer in the three modes. Slide: the living entity can never be independent. It acts either by the force of love or by the force of the modes.</p>
+  <div class="verse">
+    <div class="ref">BG 7.14 <span>in your list</span></div>
+    <p class="tr"><span>daivī hy eṣā guṇa-mayī</span><span>mama māyā duratyayā</span><span>mām eva ye prapadyante</span><span>māyām etāṁ taranti te</span></p>
+    <p class="meaning">This divine energy of Mine, made of the three modes, is very hard to cross. But those who surrender to Me easily cross over it.</p>
+    <div class="words"><span><i>daivī</i> · divine</span><span><i>guṇa-mayī</i> · made of the modes</span><span><i>duratyayā</i> · very hard to overcome</span><span><i>prapadyante</i> · surrender</span><span><i>taranti</i> · cross over</span></div>
+  </div>
+  <div class="eg"><span class="label">Class example · the bucket of wet clothes <span class="tag class">from your notes</span></span>
+    <p>A child can't lift a bucket full of wet clothes, but an adult (sir) lifts it easily. We can't cross māyā by our own strength; with Kṛṣṇa's help it's easy.</p>
+  </div>
+  <div class="purport"><span class="label">Purport &amp; slide point</span>
+    <p>Māyā is the Lord's own energy, so the conditioned soul can't overcome it by its own power. Only Kṛṣṇa, or His representative the spiritual teacher, can release one. Any other "solution" just causes more bondage.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v14-26" data-toc="Bg 14.26 · Rising above the modes">Bg 14.26: rising above the modes</h3>
+  <div class="verse">
+    <div class="ref">BG 14.26 <span>in your list</span></div>
+    <p class="tr"><span>māṁ ca yo ’vyabhicāreṇa</span><span>bhakti-yogena sevate</span><span>sa guṇān samatītyaitān</span><span>brahma-bhūyāya kalpate</span></p>
+    <p class="meaning">One who serves Me with unfailing devotion (bhakti-yoga) at once rises above these modes and reaches the level of Brahman.</p>
+  </div>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 230" role="img" aria-labelledby="c3t">
+        <title id="c3t">The three modes keep competing; devotional service takes one to the transcendental level</title>
+        <defs><marker id="c3m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-p" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="box-p" x="20" y="14" width="640" height="62" rx="10"/>
+        <text x="40" y="40" font-weight="700" font-size="16">Transcendental · śuddha-sattva (pure goodness)</text>
+        <text x="40" y="62" font-size="13">No influence of the 3 modes. Only from here can the jīva go to the spiritual world.</text>
+        <line class="ln-p" x1="560" y1="200" x2="560" y2="80" marker-end="url(#c3m)"/>
+        <text x="572" y="140" font-size="13" font-weight="700">bhakti-yoga</text>
+        <text x="572" y="158" font-size="12.5" class="t-muted">(14.26)</text>
+        <rect class="box" x="20" y="110" width="150" height="40" rx="8"/><text x="95" y="135" text-anchor="middle" font-size="14" font-weight="700">Goodness</text>
+        <rect class="box" x="190" y="110" width="150" height="40" rx="8"/><text x="265" y="135" text-anchor="middle" font-size="14" font-weight="700">Passion</text>
+        <rect class="box" x="360" y="110" width="150" height="40" rx="8"/><text x="435" y="135" text-anchor="middle" font-size="14" font-weight="700">Ignorance</text>
+        <text x="20" y="186" font-size="13">The three keep competing for supremacy (14.10), so no steady peace inside them.</text>
+      </svg>
+    </div>
+  </figure>
+  <div class="purport"><span class="label">Purport point &amp; related verses</span>
+    <p>14.26 answers Arjuna's question (14.21) on how to transcend the modes: don't be disturbed by the modes; put your consciousness into activities for Kṛṣṇa, which is bhakti-yoga. <b>14.19–20:</b> one who sees that only the modes act, and that the Lord is beyond them, attains His nature; transcending the modes, one is freed from birth, death, old age and distress and tastes nectar even in this life. <b>2.45</b> (slide): "the Vedas deal with the three modes; rise above them, Arjuna". Steady peace is possible only in this <i>nistraiguṇya</i> stage.</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 25 ======================= -->
+<div class="lecture-band"><h2 id="l25" data-toc="Lecture 25 · Happiness & association">Lecture 25: Happiness, impressions and association</h2><span class="when">Notes dated 27 Mar</span></div>
+
+<section>
+  <h3 id="where-happy" data-toc="Where is happiness?">Everyone is looking for happiness. Where?</h3>
+  <p>Everyone is looking for happiness; the question is <b>where</b>. <b>Your desire decides which mode catches you, and how much.</b></p>
+  <div class="tbl"><table>
+    <thead><tr><th>Kind of happiness</th><th>Aim</th><th>Examples from class</th></tr></thead>
+    <tbody>
+      <tr><td><b style="color:var(--peacock)">Transcendental</b></td><td>"What will please the Supreme Lord?" This is akarma.</td><td>Service, hearing the Gītā, chanting</td></tr>
+      <tr><td><b>Goodness</b></td><td rowspan="3">"<b>My</b> happiness", in three flavours</td><td>Study, regulated life, knowledge</td></tr>
+      <tr><td><b style="color:var(--punya)">Passion</b></td><td>Reels, surfing, scrolling</td></tr>
+      <tr><td><b style="color:var(--papa)">Ignorance</b></td><td>Horror movies, abusing others, drinking</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="label">Test yourself (from class)</span>
+    <p>Which mode is prominent in you? It's very easy to check: look at <b>what activities naturally attract you in your free time</b>.</p>
+  </div>
+  <div class="eg"><span class="label">Class example · rasgulla vs stale chapati <span class="tag class">from your notes</span></span>
+    <p>Someone happily eating a rasgulla won't enjoy being handed a stale chapati. Once you taste a higher happiness, the lower one loses its pull. <span class="tag extra">added</span> This is the Gītā's "higher taste" (Bg 2.59: <span class="sk">paraṁ dṛṣṭvā nivartate</span>).</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="impressions" data-toc="Impressions & association">Impressions carried life after life, and the power of association</h3>
+  <ul>
+    <li><b>Sleep analogy:</b> when you sleep and wake up, you start from the same impressions (if you were drinking last night, the craving is there in the morning). In the same way, <b>life after life we carry the baggage of impressions</b>.</li>
+    <li>Slide: one may drink wine because of some association, even though it's a bad experience. That creates an impression; the more one does it, the stronger it gets, and next time one does it helplessly.</li>
+    <li><b>Good association</b> frees one from this <b>māyā-jāl</b> (net of illusion).</li>
+    <li><b>Bad association works fast too:</b> even a person in goodness, in the company of someone with bad habits, picks up those bad habits in a very short time.</li>
+  </ul>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Modes ka switch tumhari <b>sangat</b> mein hai. Jaise log, waisi aadat, waisa mode. Achhi sangat (Gītā sunna, achhe dost) se impressions badalte hain; buri sangat se ek mahine mein purani achhi aadatein chali jaati hain. Isliye 6.17 mein bhi "good association" sabse upar likha hai.</p>
+  </div>
+</section>
+
+<!-- ======================= EXAM CORNER ======================= -->
+<section class="exam wide">
+  <h2 id="exam" data-toc="Exam corner">Exam corner</h2>
+
+  <h3 id="ex-defs" data-toc="Definitions">Definitions</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><b>Prakṛti</b></td><td>Material nature: the whole creation around us, made of 8 separated energies (7.4).</td></tr>
+      <tr><td><b>Aparā / parā prakṛti</b></td><td>Inferior energy = matter (7.4); superior energy = the living entities (7.5).</td></tr>
+      <tr><td><b>Guṇa</b></td><td>Literally "rope"; the three modes (sattva, rajas, tamas) that bind the soul to the body (14.5).</td></tr>
+      <tr><td><b>Mahat-tattva</b></td><td>The total material substance, called "Brahman" in 14.3, which the Lord impregnates with living beings.</td></tr>
+      <tr><td><b>Primary / secondary creation</b></td><td>Primary: Viṣṇu creates the mahat-tattva and 24 elements. Secondary: Brahmā builds the planets and species from them.</td></tr>
+      <tr><td><b>Mind</b></td><td>Storehouse of past impressions; accepts or rejects.</td></tr>
+      <tr><td><b>Intelligence</b></td><td>The discriminating faculty: right or wrong, scriptural or not.</td></tr>
+      <tr><td><b>Nistraiguṇya</b></td><td>The state beyond all three modes (2.45), reached through bhakti (14.26).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-lists" data-toc="Lists to memorise">Lists to memorise</h3>
+  <div class="cards">
+    <div class="card"><h4>8 separated energies (7.4)</h4><p>Earth · Water · Fire · Air · Ether · Mind · Intelligence · False ego</p></div>
+    <div class="card"><h4>Binds through (14.6–8)</h4><p>Goodness: happiness, knowledge · Passion: fruitive work · Ignorance: madness, laziness, sleep</p></div>
+    <div class="card"><h4>Austerity (17.14–16)</h4><p>Body: clean, simple, celibate, non-violent · Speech: true, pleasing, beneficial, not agitating · Mind: satisfied, simple, grave, self-controlled, pure</p></div>
+    <div class="card"><h4>Charity in goodness (17.20)</h4><p>Out of duty · Proper time · Proper place · Worthy person · No return expected</p></div>
+    <div class="card"><h4>Chariot analogy</h4><p>Horses = senses · Reins = mind · Driver = intelligence · Passenger = soul · Chariot = body</p></div>
+    <div class="card"><h4>Two ways to cultivate a mode</h4><p>Association · Acting in that mode</p></div>
+  </div>
+
+  <h3 id="ex-recall" data-toc="Verse quick-recall">Verse quick-recall</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Opening words</th><th>Gist</th></tr></thead>
+    <tbody>
+      <tr><td class="v">7.4</td><td class="sk">bhūmir āpo ’nalo vāyuḥ</td><td>8 separated material energies.</td></tr>
+      <tr><td class="v">7.5</td><td class="sk">apareyam itas tv anyāṁ</td><td>The superior energy: the living entities.</td></tr>
+      <tr><td class="v">13.22</td><td class="sk">puruṣaḥ prakṛti-stho hi</td><td>The soul enjoys the modes, and is born in good and bad species.</td></tr>
+      <tr><td class="v">14.3–4</td><td class="sk">mama yonir mahad brahma</td><td>Nature is the womb; Kṛṣṇa the seed-giving father.</td></tr>
+      <tr><td class="v">14.5</td><td class="sk">sattvaṁ rajas tama iti</td><td>Three modes bind the eternal soul.</td></tr>
+      <tr><td class="v">14.6 / 7 / 8</td><td class="sk">tatra sattvaṁ… / rajo rāgātmakaṁ… / tamas tv ajñāna-jaṁ…</td><td>How goodness, passion and ignorance each bind.</td></tr>
+      <tr><td class="v">14.10</td><td class="sk">rajas tamaś cābhibhūya</td><td>The modes compete for supremacy.</td></tr>
+      <tr><td class="v">14.18</td><td class="sk">ūrdhvaṁ gacchanti sattva-sthā</td><td>Up, middle, down.</td></tr>
+      <tr><td class="v">14.26</td><td class="sk">māṁ ca yo ’vyabhicāreṇa</td><td>Unfailing bhakti transcends the modes.</td></tr>
+      <tr><td class="v">17.8–10</td><td class="sk">āyuḥ-sattva-balārogya</td><td>Food in the three modes.</td></tr>
+      <tr><td class="v">17.15</td><td class="sk">anudvega-karaṁ vākyaṁ</td><td>Austerity of speech.</td></tr>
+      <tr><td class="v">18.37</td><td class="sk">yat tad agre viṣam iva</td><td>Happiness in goodness: poison first, nectar after.</td></tr>
+      <tr><td class="v">6.17</td><td class="sk">yuktāhāra-vihārasya</td><td>Regulated eating, sleeping, working, recreation.</td></tr>
+      <tr><td class="v">7.14</td><td class="sk">daivī hy eṣā guṇa-mayī</td><td>Māyā is hard to cross; the surrendered cross easily.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-qa" data-toc="Practice questions">Practice questions with model answers</h3>
+  <div class="exam-tools"><button class="toggle" id="quizToggle" type="button" aria-pressed="false">Hide answers (self-test)</button><span style="color:var(--muted);font-size:.9rem">Hide the answers, try each question, then reveal one at a time.</span></div>
+
+  <div class="qa"><div class="q"><small>Short</small>List the eight separated energies and explain the order in which Kṛṣṇa gives them.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Bg 7.4: earth, water, fire, air, ether, mind, intelligence, false ego. They are in increasing subtlety: earth is perceived by all five sense objects (smell, taste, form, touch, sound), water by four, fire by three, air by two, ether only by sound; mind, intelligence and false ego can't be perceived by the senses at all.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Why does the soul need a material body?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>The soul is sat-cit-ānanda and naturally a servant of the Lord. When it wants to enjoy independently, it comes under material energy (like a father placing an uncontrollable child under a strict teacher). To deal with matter in the mood of enjoyer and controller, it needs a material covering, like a space suit for space.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>How does even the mode of goodness bind?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Bg 14.6: goodness is pure, illuminating and free from sinful reaction, but it conditions one through attachment to happiness and knowledge. One may become proud ("I am superior, I am so intelligent"). Hence even goodness keeps one in the material world; one must go beyond it to the transcendental position.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Classify food according to the three modes (17.8–10).</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Goodness: juicy, rich, wholesome, pleasing to the heart; increases life, strength, health, happiness. Passion: too bitter, sour, salty, hot, pungent, dry, burning; causes pain, distress, disease. Ignorance: cooked more than three hours before eating, tasteless, stale, putrid, decomposed, unclean.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain how the three modes bind the living entity, with their symptoms and destinations (Ch 14).</div>
+    <button class="reveal" type="button">Show answer</button><div class="a">
+      <p>13.22: the soul in matter tries to enjoy the modes, and attachment to them causes birth in good and bad species. 14.5: the three modes (guṇa = rope) bind the eternal soul to the body.</p>
+      <p><b>Goodness (14.6, 14.11):</b> illuminating, binds through happiness and knowledge; all gates of the body lit by knowledge; regulated life; after death, higher planets (14.14). <b>Passion (14.7, 14.12):</b> born of unlimited desire, binds through fruitive work; greed, attachment, intense endeavour, restless mind; after death, birth among fruitive workers (14.15). <b>Ignorance (14.8, 14.13):</b> born of ignorance, binds through madness, laziness and sleep; darkness, inertia, illusion; opposite conclusions (grapes into wine); after death, animal kingdom or hellish worlds (14.15, 14.18).</p>
+      <p>14.10: the modes keep competing, so there is no steady peace. Only bhakti takes one beyond them (14.26).</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Describe austerity of body, speech and mind, and austerity in each mode.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Body (17.14): worship of the Lord, brāhmaṇas, guru and superiors; cleanliness, simplicity, celibacy, non-violence. Speech (17.15): words that are truthful, pleasing, beneficial and not agitating, plus regular recitation of scripture. Mind (17.16): satisfaction, simplicity, gravity, self-control, purity of existence. Goodness (17.17): these done with faith only to please the Supreme. Passion (17.18): done for respect and honour; unstable and impermanent. Ignorance (17.19): done foolishly with self-torture or to harm others.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>"The living entity can never be independent." Explain with 7.14 and 14.26.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>The soul acts either by the force of love (serving the Lord) or by the force of the modes. In the conditioned state, every act, food, thought and desire is coloured by the modes, and they keep competing (14.10), so there's no steady peace. 7.14: māyā made of the modes is the Lord's own divine energy and is very hard to overcome by one's own power, like a child trying to lift a heavy bucket. But those who surrender to Kṛṣṇa cross it easily. 14.26: one who engages in unfailing bhakti-yoga at once transcends the modes and reaches the Brahman platform. Hence only two options: serve out of love, or suffer in the modes.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>How do we develop or change our modes? Use 6.17 and the role of association.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Modes are cultivated by association and by acting in that mode. Every act leaves an impression in the mind; repeated acts strengthen it until one acts helplessly (e.g. drinking). We carry these impressions life after life, like waking up with the previous night's habits. 6.17 prescribes regulated eating, sleeping, working and recreation; class adds cleanliness, a morning walk, simple living and high thinking, food in goodness, and above all good association (hearing the Gītā, good company), while avoiding gossip and useless talk. There is resistance at first, but daily practice makes it comfortable. Bad association works just as fast in the other direction.</p></div></div>
+
+  <h3 id="ex-mix" data-toc="Common mix-ups">Common mix-ups</h3>
+  <div class="mix">
+    <div><b>18.9 is goodness, not ignorance.</b> 18.7 = ignorance, 18.8 = passion, 18.9 = goodness.</div>
+    <div><b>"Brahman" in 14.3</b> means the total material substance (mahat-tattva), not the jīva (8.3) and not the Supreme.</div>
+    <div><b>Goodness still binds</b> (14.6). Transcendence is beyond all three modes, not "maximum goodness".</div>
+    <div><b>Happiness order:</b> goodness = poison → nectar; passion = nectar → poison. Don't swap them.</div>
+    <div><b>Ignorance is also regulated</b>, just in the opposite direction. Passion is the unregulated one.</div>
+    <div><b>Jīvas are not created</b> at creation; only bodies, planets and species are. The jīva is eternal.</div>
+  </div>
+
+  <p class="footer-note">Built from your handwritten notes (Prakṛti and Modes, 22–27 Mar), the course slide deck "Material Nature (Prakṛti)", and <i>Bhagavad-gītā As It Is</i>. Verse meanings are written in simple words for study; check the book for Prabhupāda's exact translation before quoting it. Previous page: <b>Karma</b> · Next page: <b>Divine &amp; Demoniac Nature + Varṇa &amp; Āśrama</b>.</p>
+</section>
+
+  </main>
+</div>
+<script>
+(function(){
+  // Collapse the contents rail by default on narrow screens.
+  var rail = document.getElementById('rail');
+  if (window.matchMedia('(max-width: 980px)').matches) rail.removeAttribute('open');
+  // Highlight the section being read.
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    for (var i=0;i<targets.length;i++){ if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  // Self-test mode: hide model answers until revealed.
+  var btn = document.getElementById('quizToggle');
+  if (btn){
+    btn.addEventListener('click', function(){
+      var on = document.body.classList.toggle('quiz');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Show all answers' : 'Hide answers (self-test)';
+      document.querySelectorAll('.qa.open').forEach(function(q){ q.classList.remove('open'); });
+    });
+  }
+  document.querySelectorAll('.qa .reveal').forEach(function(b){
+    b.addEventListener('click', function(){ b.closest('.qa').classList.add('open'); });
+  });
+})();
+</script>
+</body>
+</html>

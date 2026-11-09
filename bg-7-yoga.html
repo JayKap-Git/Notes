@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoga: The Complete Ladder (Gita Lectures 29–35)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: indigo ink on cool paper, saffron for verses, peacock teal for Hinglish explanations.
+   Layout: sticky contents rail on the left, one ~70ch reading column on the right. */
+:root{
+  --paper:#f5f6fa; --panel:#ffffff; --ink:#1b1f3a; --muted:#565c76; --rule:#dcdfeb;
+  --saffron:#a9520a; --saffron-fill:#e8892d; --saffron-tint:#fcf1e5;
+  --peacock:#0d6a70; --peacock-tint:#e4f2f2;
+  --punya:#8a6500; --punya-tint:#fbf3d9;
+  --papa:#9b2c2c; --papa-tint:#fbe9e7;
+  --font-display:"Alegreya", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --measure:70ch; --radius:10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+    --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+    --peacock:#6fcfd2; --peacock-tint:#122d30;
+    --punya:#e8c35a; --punya-tint:#2b2614;
+    --papa:#f19a92; --papa-tint:#331c1f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+  --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+  --peacock:#6fcfd2; --peacock-tint:#122d30;
+  --punya:#e8c35a; --punya-tint:#2b2614;
+  --papa:#f19a92; --papa-tint:#331c1f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.62}
+a{color:var(--peacock)}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--saffron-fill); outline-offset:2px; border-radius:4px}
+h1,h2,h3,h4{font-family:var(--font-display); line-height:1.2; text-wrap:balance; margin:0}
+h2{font-size:1.75rem; margin-top:2.6rem; padding-top:.4rem}
+h3{font-size:1.32rem; margin-top:2rem}
+h4{font-size:1.08rem; margin-top:1.2rem; font-family:var(--font-body); font-weight:700}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem; margin:.6rem 0}
+li{margin:.25rem 0}
+strong{font-weight:700}
+.sk{font-family:var(--font-display); font-style:italic}
+
+/* ---------- page frame ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--panel)}
+.masthead-inner{max-width:1180px; margin:0 auto; padding:28px 20px 24px}
+.eyebrow{font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--saffron); font-weight:700}
+.masthead h1{font-size:clamp(2.2rem, 5vw, 3.2rem); margin:.3rem 0 .4rem}
+.masthead .lede{max-width:var(--measure); color:var(--muted); margin:0}
+.lecture-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:.92rem; color:var(--muted)}
+.lecture-meta b{color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{display:inline-block; font-size:.86rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--saffron); color:var(--saffron); text-decoration:none; background:var(--panel); font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--saffron-tint)}
+
+.frame{max-width:1180px; margin:0 auto; padding:0 20px 80px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:44px}
+.rail{position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; padding:24px 0 24px}
+.rail summary{font-weight:700; cursor:pointer; list-style:none; font-size:.9rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.rail summary::-webkit-details-marker{display:none}
+.toc{list-style:none; padding:0; margin:10px 0 0; font-size:.93rem}
+.toc li{margin:0}
+.toc a{display:block; padding:4px 10px; border-left:2px solid var(--rule); color:var(--muted); text-decoration:none; line-height:1.35}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink); border-left-color:var(--saffron-fill); font-weight:600}
+.toc .lvl2>a{font-weight:700; color:var(--ink); margin-top:10px}
+.toc .lvl3>a{padding-left:20px; font-size:.88rem}
+main{min-width:0; padding-top:8px}
+main > section, main > .flow{max-width:var(--measure)}
+.wide{max-width:none}
+
+@media (max-width: 980px){
+  .frame{grid-template-columns:1fr; gap:0}
+  .rail{position:static; max-height:none; padding:14px 0 0; border-bottom:1px solid var(--rule)}
+  .rail:not([open]) .toc{display:none}
+}
+
+/* ---------- lecture band ---------- */
+.lecture-band{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2.8rem; padding:14px 18px; background:var(--ink); color:var(--paper); border-radius:var(--radius)}
+.lecture-band h2{margin:0; padding:0; font-size:1.55rem; color:inherit}
+.lecture-band .when{font-size:.9rem; opacity:.85}
+
+/* ---------- verse card ---------- */
+.verse{background:var(--panel); border:1px solid var(--rule); border-left:5px solid var(--saffron-fill); border-radius:var(--radius); padding:16px 20px; margin:1.1rem 0}
+.verse .ref{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; color:var(--saffron); font-size:.92rem; letter-spacing:.03em}
+.verse .ref span{font-weight:600; color:var(--muted); letter-spacing:0}
+.verse .tr{font-family:var(--font-display); font-style:italic; font-size:1.12rem; line-height:1.5; margin:.6rem 0; color:var(--ink)}
+.verse .tr span{display:block}
+.verse .meaning{margin:.5rem 0 .2rem}
+.verse .meaning::before{content:"Meaning  "; font-weight:700; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.words{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:.86rem}
+.words span{background:var(--saffron-tint); border-radius:6px; padding:2px 8px}
+.words i{font-family:var(--font-display)}
+
+/* ---------- callouts ---------- */
+.hing, .eg, .key, .purport{border-radius:var(--radius); padding:12px 16px; margin:1rem 0}
+.hing{background:var(--peacock-tint); border:1px solid color-mix(in srgb, var(--peacock) 30%, transparent)}
+.label{display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px}
+.hing .label{color:var(--peacock)}
+.eg{background:var(--panel); border:1px dashed var(--rule)}
+.eg .label{color:var(--muted)}
+.key{background:var(--saffron-tint); border-left:4px solid var(--saffron-fill)}
+.key .label{color:var(--saffron)}
+.purport{background:var(--panel); border:1px solid var(--rule)}
+.purport .label{color:var(--muted)}
+.hing p:first-of-type, .eg p:first-of-type, .key p:first-of-type, .purport p:first-of-type{margin-top:0}
+.hing p:last-child, .eg p:last-child, .key p:last-child, .purport p:last-child{margin-bottom:0}
+.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:1px 7px; border-radius:4px; margin-left:6px; vertical-align:middle; letter-spacing:.03em}
+.tag.class{background:var(--ink); color:var(--paper)}
+.tag.extra{border:1px solid var(--muted); color:var(--muted)}
+
+/* ---------- cards & tables ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:1rem 0}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:14px 16px}
+.card h4{margin:0 0 .3rem}
+.card p{margin:.35rem 0; font-size:.96rem}
+.card.punya{border-top:4px solid var(--punya)} .card.punya h4{color:var(--punya)}
+.card.papa{border-top:4px solid var(--papa)} .card.papa h4{color:var(--papa)}
+.card.akarma{border-top:4px solid var(--peacock)} .card.akarma h4{color:var(--peacock)}
+.card .num{font-family:var(--font-display); font-size:1.5rem; color:var(--saffron); line-height:1}
+.tbl{overflow-x:auto; margin:1rem 0; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--rule)}
+th{font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:color-mix(in srgb, var(--paper) 60%, var(--panel))}
+tr:last-child td{border-bottom:0}
+td.v{white-space:nowrap; font-weight:700; color:var(--saffron); font-variant-numeric:tabular-nums}
+
+/* ---------- diagrams ---------- */
+figure{margin:1.2rem 0}
+.diagram{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px; overflow-x:auto}
+.diagram svg{display:block; width:100%; height:auto; min-width:520px}
+figcaption{font-size:.88rem; color:var(--muted); margin-top:6px}
+svg text{font-family:var(--font-body); fill:var(--ink)}
+svg .t-muted{fill:var(--muted)}
+svg .t-sk{font-family:var(--font-display); font-style:italic}
+svg .box{fill:var(--panel); stroke:var(--rule); stroke-width:1.5}
+svg .box-s{fill:var(--saffron-tint); stroke:var(--saffron-fill); stroke-width:1.5}
+svg .box-p{fill:var(--peacock-tint); stroke:var(--peacock); stroke-width:1.5}
+svg .box-r{fill:var(--papa-tint); stroke:var(--papa); stroke-width:1.5}
+svg .box-g{fill:var(--punya-tint); stroke:var(--punya); stroke-width:1.5}
+svg .box-ink{fill:var(--ink)}
+svg .t-inv{fill:var(--paper)}
+svg .ln{stroke:var(--muted); stroke-width:1.6; fill:none}
+svg .ln-s{stroke:var(--saffron-fill); stroke-width:2; fill:none}
+svg .ln-p{stroke:var(--peacock); stroke-width:2; fill:none}
+svg .ah{fill:var(--muted)} svg .ah-s{fill:var(--saffron-fill)} svg .ah-p{fill:var(--peacock)}
+
+/* ladder */
+.ladder{list-style:none; padding:0; margin:1rem 0; display:grid; gap:6px}
+.ladder li{display:flex; align-items:center; gap:12px; margin:0; background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:7px 12px}
+.ladder li b{min-width:9.5rem}
+.ladder li span{color:var(--muted); font-size:.93rem}
+.ladder li.top{border-color:var(--peacock); background:var(--peacock-tint)}
+
+/* ---------- exam corner ---------- */
+.exam{border-top:3px double var(--rule); margin-top:3rem}
+.exam-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:1rem 0}
+button.toggle{font:inherit; font-weight:600; font-size:.92rem; padding:7px 14px; border-radius:999px; border:1px solid var(--peacock); background:var(--panel); color:var(--peacock); cursor:pointer}
+button.toggle[aria-pressed="true"]{background:var(--peacock); color:var(--panel)}
+.qa{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px 16px; margin:.8rem 0}
+.qa .q{font-weight:700}
+.qa .q small{font-weight:600; color:var(--saffron); margin-right:6px}
+.qa .a{margin-top:.5rem; padding-top:.5rem; border-top:1px solid var(--rule)}
+.qa .a p:first-child{margin-top:0}
+.qa .reveal{display:none; font:inherit; font-size:.88rem; margin-top:.5rem; border:0; background:none; color:var(--peacock); cursor:pointer; padding:0; font-weight:600}
+body.quiz .qa .a{display:none}
+body.quiz .qa .reveal{display:inline-block}
+body.quiz .qa.open .a{display:block}
+.mix{display:grid; grid-template-columns:1fr; gap:10px}
+.mix div{background:var(--panel); border:1px solid var(--rule); border-left:4px solid var(--papa); border-radius:8px; padding:10px 14px}
+.footer-note{margin-top:3rem; font-size:.88rem; color:var(--muted); max-width:var(--measure)}
+@media print{
+  .rail, .exam-tools, .qa .reveal{display:none !important}
+  .frame{display:block}
+  body{background:#fff}
+  .verse, .card, .qa, .diagram{break-inside:avoid}
+  body.quiz .qa .a{display:block}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Bhagavad-gītā As It Is · Lectures 29–35 · Page 5 of 6</div>
+    <h1>Yoga: the complete ladder</h1>
+    <p class="lede">One page, five parts: what yoga is and why the moment of death matters, then each rung of the ladder (karma-yoga, jñāna-yoga, dhyāna-yoga) up to bhakti-yoga, the top and also the direct path.</p>
+    <div class="lecture-meta">
+      <span><b>L29</b> Yoga introduction · 4 Apr</span>
+      <span><b>L30–31</b> Karma-yoga · 8 &amp; 11 Apr</span>
+      <span><b>L32</b> Jñāna-yoga · 11 &amp; 15 Apr</span>
+      <span><b>L33</b> Dhyāna-yoga · 15 &amp; 17 Apr</span>
+      <span><b>L34–35</b> Bhakti-yoga · Apr (recap 22 Apr)</span>
+    </div>
+    <nav class="chips" aria-label="Jump to a part">
+      <a class="chip" href="#part1">Part 1 · Introduction</a>
+      <a class="chip" href="#part2">Part 2 · Karma-yoga</a>
+      <a class="chip" href="#part3">Part 3 · Jñāna-yoga</a>
+      <a class="chip" href="#part4">Part 4 · Dhyāna-yoga</a>
+      <a class="chip" href="#part5">Part 5 · Bhakti-yoga</a>
+      <a class="chip" href="#exam">Exam corner</a>
+    </nav>
+
+  </div>
+</header>
+<div class="frame">
+  <details class="rail" id="rail" open>
+    <summary>Contents</summary>
+    <ul class="toc" id="toc">
+      <li class="lvl2"><a href="#part1">Part 1 · Introduction (L29)</a></li>
+      <li class="lvl3"><a href="#v8-5">Bg 8.5–6 · The last thought</a></li>
+      <li class="lvl3"><a href="#v8-7">Bg 8.7–10 · Practise remembering</a></li>
+      <li class="lvl3"><a href="#what-yoga">What is yoga?</a></li>
+      <li class="lvl2"><a href="#part2">Part 2 · Karma-yoga (L30–31)</a></li>
+      <li class="lvl3"><a href="#v4-1">Bg 4.1 · Yoga is ancient</a></li>
+      <li class="lvl3"><a href="#vedas">Bg 2.42–46 · Karmīs &amp; karma-kāṇḍa</a></li>
+      <li class="lvl3"><a href="#v2-47">Bg 2.47–51 · The first step</a></li>
+      <li class="lvl3"><a href="#ch3">Chapter 3 · Karma-yoga</a></li>
+      <li class="lvl3"><a href="#ch5">Chapter 5 · Sannyāsa vs tyāga</a></li>
+      <li class="lvl2"><a href="#part3">Part 3 · Jñāna-yoga (L32)</a></li>
+      <li class="lvl3"><a href="#five">The 5 subject matters</a></li>
+      <li class="lvl3"><a href="#v4-7">Bg 4.6–9 · Why the Lord descends</a></li>
+      <li class="lvl3"><a href="#v4-34">Bg 4.34–37 · Receiving &amp; glory of knowledge</a></li>
+      <li class="lvl2"><a href="#part4">Part 4 · Dhyāna-yoga (L33)</a></li>
+      <li class="lvl3"><a href="#ch6">Bg 6.10–19 · How to meditate</a></li>
+      <li class="lvl3"><a href="#eight">Prerequisites &amp; the 8 limbs</a></li>
+      <li class="lvl3"><a href="#v6-33">Bg 6.33–35 · Arjuna says: I can&#x27;t</a></li>
+      <li class="lvl2"><a href="#part5">Part 5 · Bhakti-yoga (L34–35)</a></li>
+      <li class="lvl3"><a href="#what-bhakti">What is bhakti?</a></li>
+      <li class="lvl3"><a href="#v11-54">Bg 11.54 · Only by bhakti</a></li>
+      <li class="lvl3"><a href="#ch12">Ch 12 · Stages of devotion</a></li>
+      <li class="lvl3"><a href="#qualities">Ch 12 · Qualities dear to Kṛṣṇa</a></li>
+      <li class="lvl3"><a href="#ch9">Ch 9 · The most confidential knowledge</a></li>
+      <li class="lvl3"><a href="#v14-26b">Bg 14.26 · Beyond the modes</a></li>
+      <li class="lvl3"><a href="#navadha">The 9 limbs (navadhā bhakti)</a></li>
+      <li class="lvl3"><a href="#direct">Direct path: Vālmīki &amp; Dhruva</a></li>
+      <li class="lvl3"><a href="#ky-vs-by">Karma-yoga vs bhakti-yoga</a></li>
+      <li class="lvl2"><a href="#exam">Exam corner</a></li>
+      <li class="lvl3"><a href="#ex-defs">Definitions</a></li>
+      <li class="lvl3"><a href="#ex-lists">Lists to memorise</a></li>
+      <li class="lvl3"><a href="#ex-recall">Verse quick-recall</a></li>
+      <li class="lvl3"><a href="#ex-qa">Practice questions</a></li>
+      <li class="lvl3"><a href="#ex-mix">Common mix-ups</a></li>
+    </ul>
+  </details>
+  <main id="top">
+
+<section class="flow">
+  <div class="key"><span class="label">The whole page in one line</span>
+    <p>Yoga = reconnecting with God; what we remember at death decides the next life, so we must practise remembering Him now (8.5–8.10) → there is <b>one yoga with four rungs</b>: karma-yoga (offer the results), jñāna-yoga (know Him), dhyāna-yoga (meditate on Him), bhakti-yoga (serve Him with love) → the step-by-step climb is too hard for Kali-yuga (Arjuna himself says so, 6.33–34), but <b>bhakti is also the lift</b>: with a pure devotee's association one can jump directly to the top (6.47, 11.54).</p>
+  </div>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 330" role="img" aria-labelledby="y0t">
+        <title id="y0t">The yoga ladder, from karma-kāṇḍa at the bottom to bhakti-yoga at the top, with a direct lift</title>
+        <defs><marker id="y0m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-p" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="box-p" x="20" y="16" width="430" height="52" rx="8"/>
+        <text x="36" y="40" font-weight="700" font-size="16">Bhakti-yoga · Ch 12 (7–11 its foundation)</text>
+        <text x="36" y="58" font-size="13">loving devotional service; full absorption in God's interest</text>
+        <rect class="box" x="20" y="80" width="430" height="52" rx="8"/>
+        <text x="36" y="104" font-weight="700" font-size="16">Aṣṭāṅga / dhyāna-yoga · Ch 6</text>
+        <text x="36" y="122" font-size="13">8-fold meditation on Viṣṇu in the heart</text>
+        <rect class="box" x="20" y="144" width="430" height="52" rx="8"/>
+        <text x="36" y="168" font-weight="700" font-size="16">Jñāna-yoga · Ch 4</text>
+        <text x="36" y="186" font-size="13">wants to know who God is; still "I understand"</text>
+        <rect class="box" x="20" y="208" width="430" height="52" rx="8"/>
+        <text x="36" y="232" font-weight="700" font-size="16">Karma-yoga (niṣkāma) · Ch 3, 5</text>
+        <text x="36" y="250" font-size="13">"I'll do my work and offer the results to Kṛṣṇa"</text>
+        <rect class="box-r" x="20" y="272" width="430" height="48" rx="8"/>
+        <text x="36" y="294" font-weight="700" font-size="15">Karma-kāṇḍa · not yet yoga</text>
+        <text x="36" y="311" font-size="13">rituals for heaven and regulated sense enjoyment</text>
+        <line class="ln-p" x1="590" y1="300" x2="590" y2="34" marker-end="url(#y0m)" stroke-dasharray="6 5"/>
+        <text x="602" y="150" font-size="14" font-weight="700">Direct</text>
+        <text x="602" y="168" font-size="14" font-weight="700">"lift"</text>
+        <text x="602" y="190" font-size="12.5" class="t-muted">association</text>
+        <text x="602" y="206" font-size="12.5" class="t-muted">of a pure</text>
+        <text x="602" y="222" font-size="12.5" class="t-muted">devotee</text>
+        <text x="462" y="46" font-size="12.5" class="t-muted">focus on God</text>
+        <text x="462" y="300" font-size="12.5" class="t-muted">focus on "I"</text>
+      </svg>
+    </div>
+    <figcaption>The yoga ladder (slides and your notes). As you go up, the focus shifts from "I" to God. The dashed arrow is the direct method: Vālmīki, Dhruva, Mṛgāri.</figcaption>
+  </figure>
+</section>
+
+<!-- =============== PART 1 =============== -->
+<div class="lecture-band"><h2 id="part1" data-toc="Part 1 · Introduction (L29)">Part 1 · Yoga introduction (Lecture 29)</h2><span class="when">Notes dated 4 Apr</span></div>
+
+<section>
+  <h3 id="v8-5" data-toc="Bg 8.5–6 · The last thought">Bg 8.5–8.6: what you remember at death, you become</h3>
+  <div class="verse">
+    <div class="ref">BG 8.5 <span>in your list (8.5–8.10)</span></div>
+    <p class="tr"><span>anta-kāle ca mām eva</span><span>smaran muktvā kalevaram</span><span>yaḥ prayāti sa mad-bhāvaṁ</span><span>yāti nāsty atra saṁśayaḥ</span></p>
+    <p class="meaning">Whoever leaves the body at the end of life remembering Me alone attains My nature at once. There is no doubt about this.</p>
+  </div>
+  <div class="verse">
+    <div class="ref">BG 8.6</div>
+    <p class="tr"><span>yaṁ yaṁ vāpi smaran bhāvaṁ</span><span>tyajaty ante kalevaram</span><span>taṁ tam evaiti kaunteya</span><span>sadā tad-bhāva-bhāvitaḥ</span></p>
+    <p class="meaning">Whatever state of being one remembers when leaving the body, that state one attains, son of Kuntī, because one was always absorbed in it.</p>
+  </div>
+  <p>Your notes put it as a popular saying: "anta kāla Nārāyaṇa simrai…" (remember Nārāyaṇa at the end and you reach Him); and "anta kāla laḍkā, strī, mandir…" (think of son, wife or house at the end, and you go to that state).</p>
+  <div class="eg"><span class="label">Class story · Bharata Mahārāja and the deer <span class="tag class">from your notes</span></span>
+    <p>Bharata Mahārāja, son of Ṛṣabhadeva, was a perfect, pious ruler; this whole land is called Bhārata-varṣa after him. In those times life spans were lakhs of years. He handed the kingdom to his sons, took vānaprastha and went to the forest to meditate.</p>
+    <p>One day he saw a pregnant mother deer chased by a lion. She jumped across a stream, gave birth in mid-leap, and died; the newborn fawn struggled in the water. Bharata was not attached, but he was pure-hearted, so he saved the fawn and cared for it. Naturally he began to get attached: playing with it, spending more and more time on it, until his focus on the Lord moved away.</p>
+    <p>One day the deer didn't come back. He searched, shouting, climbed a mountain, slipped and died <b>thinking of the deer</b>, so in the next life he became a deer. The Lord arranged this to show that even a great person can fall: <b>one small attachment created so much trouble</b>. As a deer he stayed near the āśramas of sages like Pulaha, heard scripture, ate only dry grass, and remembered his past life as Bharata. (Even animals pick up from association.)</p>
+  </div>
+  <h4>"I'll just say Rām-Rām at the end." Why that doesn't work (class)</h4>
+  <ul>
+    <li>You don't control your thought process at that intermediate junction, just as you don't control your dreams while sleeping. It comes from the <b>subconscious</b>.</li>
+    <li>When the soul is leaving the body, in a minute or so one sees the whole life like a movie, from childhood to death, and goes through all those experiences again: good, bad, passionate, painful. Material energy creates a particular consciousness from this movie (in a half-asleep state), and <b>that decides the final thought</b>.</li>
+    <li>You don't control your dreams, but you <b>do control what you think about all day</b>: your desires, your strongest contemplations. These are what surface at the end.</li>
+    <li>Death is painful: emotionally, because everything you thought was yours is going; physically, because a soul attached to the body doesn't want to leave, so the body's three elements (kapha, pitta, vāyu) are aggravated to push it out. Class compared the pain to 40,000 scorpion stings.</li>
+    <li>Class example: a car hits you and you're lying there bleeding. Will you think "Rām Rām"? You'll think "mummy… doctor… phone…".</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="v8-7" data-toc="Bg 8.7–10 · Practise remembering">Bg 8.7–8.10: so practise remembering, every day</h3>
+  <div class="verse">
+    <div class="ref">BG 8.7</div>
+    <p class="tr"><span>tasmāt sarveṣu kāleṣu</span><span>mām anusmara yudhya ca</span><span>mayy arpita-mano-buddhir</span><span>mām evaiṣyasy asaṁśayaḥ</span></p>
+    <p class="meaning">So at all times remember Me and fight. With mind and intelligence offered to Me, you will surely come to Me.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">8.7</td><td>Remember Kṛṣṇa <b>and</b> do your prescribed duty (fight) at the same time. No need to stop working.</td></tr>
+      <tr><td class="v">8.8</td><td><span class="sk">abhyāsa-yoga-yuktena cetasā nānya-gāminā</span>: by <b>practice</b>, with a mind that doesn't wander, one reaches the Supreme. If you practise remembering Kṛṣṇa daily, it will come at the end.</td></tr>
+      <tr><td class="v">8.9</td><td>Meditate on Him as the all-knowing, the oldest, the controller, smaller than the smallest, maintainer of all, inconceivable, luminous like the sun, beyond matter.</td></tr>
+      <tr><td class="v">8.10</td><td>At death, one who fixes the life-air between the eyebrows by yoga power and remembers the Lord with full devotion and a steady mind reaches the Supreme Person.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="eg"><span class="label">Class example · the prepared student <span class="tag class">from your notes</span></span>
+    <p>A student who has prepared fully is <b>joyful</b> before, during and after the exam. For the unprepared student, the exam is fearful before, during and after. The real exam comes after 50–60 semesters (years) of life, and the Lord gives us a <b>daily sample in sleep</b>. No one else is responsible for your dreams; likewise, you are responsible for the thought you get at death.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Maut ke waqt jo yaad aayega, wahi agla janam. Aur kya yaad aayega yeh us waqt decide nahi hota; poori zindagi jo socha, wahi aata hai. Isliye 8.7: "har samay mujhe yaad karo aur apna kaam bhi karo." Yoga ka matlab yahi practice hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="what-yoga" data-toc="What is yoga?">What is yoga? The yoga ladder</h3>
+  <ul>
+    <li><b>Yoga = the science of relationship with God.</b> It means <b>reconnecting</b> with God: the process of linking oneself with the Supreme.</li>
+    <li>It does <b>not</b> mean merging into God or "becoming zero". Slide: even in the conditioned state the soul is so active; how could it become inactive after liberation? There's <b>more</b> activity in the spiritual world, but there it's in relation to God, and here it's in relation to "I".</li>
+    <li>The soul is happy only in relationship with God; otherwise the heart stays dissatisfied. Like zeros with no value until a 1 is put in front; like a fish out of water.</li>
+    <li>The relationship is never lost, only forgotten (like amnesia). A son may leave his father, but the father never forgets the son. It only needs to be <b>revived</b>.</li>
+    <li><b>Purpose of yoga: shift absorption from "I" to God.</b> Looking to God's interest instead of one's own is spirituality.</li>
+    <li>More than half the Gītā is about yoga. Kṛṣṇa wants us back in the spiritual world, so He first explains where we're stuck in the material world.</li>
+    <li>Class: India has the best facilities to perfect life; you have a great opportunity.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Rung (slides)</th><th>What it is</th><th>Where the focus is</th></tr></thead>
+    <tbody>
+      <tr><td><b>Karma-kāṇḍa</b> (not yoga)</td><td>Religious rituals for better sense enjoyment and heavenly planets. Work doesn't become worship even if one does all the religious things.</td><td>Completely on "I", though there is understanding of the soul</td></tr>
+      <tr><td><b>Karma-yoga</b></td><td>Renouncing the fruits of one's labour to God. Just doing duty is not karma-yoga.</td><td>Still mostly "I": "I'll do my work and offer the results"</td></tr>
+      <tr><td><b>Jñāna-yoga</b></td><td>Not satisfied with offering results; wants to know who God is, so studies the Upaniṣads.</td><td>Some interest in God, but "I understand God by my own endeavour"; there is pride</td></tr>
+      <tr><td><b>Aṣṭāṅga / dhyāna</b></td><td>Knowing His attributes and form, one meditates on Viṣṇu in the heart following strict rules.</td><td>Shifts considerably to God; sole focus is seeing Him</td></tr>
+      <tr><td><b>Bhakti-yoga</b></td><td>Devotional service in a loving relationship.</td><td>Continuous, constant absorption in God's interest</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- =============== PART 2 =============== -->
+<div class="lecture-band"><h2 id="part2" data-toc="Part 2 · Karma-yoga (L30–31)">Part 2 · Karma-yoga (Lectures 30–31)</h2><span class="when">Notes dated 8 &amp; 11 Apr</span></div>
+
+<section>
+  <h3 id="v4-1" data-toc="Bg 4.1 · Yoga is ancient">Bg 4.1: real yoga is ancient, and comes in succession</h3>
+  <p>Yoga is not just gymnastics. The real yoga is very old:</p>
+  <div class="verse">
+    <div class="ref">BG 4.1</div>
+    <p class="tr"><span>imaṁ vivasvate yogaṁ</span><span>proktavān aham avyayam</span><span>vivasvān manave prāha</span><span>manur ikṣvākave ’bravīt</span></p>
+    <p class="meaning">I taught this imperishable yoga to the sun-god Vivasvān; Vivasvān taught it to Manu, and Manu to Ikṣvāku.</p>
+  </div>
+  <p>Kṛṣṇa → Vivasvān (sun-god) → Manu (father of mankind; "manav" comes from Manu) → Ikṣvāku (Manu's son, the first king). In Ikṣvāku's dynasty, 76 generations later, came Lord Rāma.</p>
+</section>
+
+<section>
+  <h3 id="vedas" data-toc="Bg 2.42–46 · Karmīs & karma-kāṇḍa">Bg 2.42–46: karmīs, karma-kāṇḍa, and the purpose of the Vedas</h3>
+  <div class="cards">
+    <div class="card papa"><h4>1 · Karmīs</h4><p>"Eat, sleep and be merry": eating, sleeping, mating, defending. No scripture at all.</p></div>
+    <div class="card punya"><h4>2 · Karma-kāṇḍīs</h4><p>Fruitive workers (<i>śubh-lābh</i>). They approach the Vedas not for liberation or for the Lord, but for name, fame and higher planets.</p></div>
+  </div>
+  <div class="verse">
+    <div class="ref">BG 2.42–43</div>
+    <p class="tr"><span>yām imāṁ puṣpitāṁ vācaṁ · pravadanty avipaścitaḥ</span><span>veda-vāda-ratāḥ pārtha · nānyad astīti vādinaḥ</span></p>
+    <p class="meaning">People of little knowledge are captivated by the flowery words of the Vedas that promise heaven, good birth and power. Wanting pleasure and wealth, they say there is nothing more than this.</p>
+  </div>
+  <ul>
+    <li><b>2.45:</b> the Vedas mostly deal with the three modes; rise above them and be established in the self.</li>
+    <li><b>The Vedas cater to everyone:</b> goodness ("I want liberation": Upaniṣads), passion ("I want wealth, a good wife"), ignorance (aghorī and tāntric practices). Gradually, by following the right section, one can be elevated.</li>
+    <li><b>Karma-kāṇḍīs are better than karmīs</b>, for two reasons: (1) they have faith in the Vedas, so when someone explains real knowledge they grasp it quickly; an atheist never will. (2) They accept a higher authority (maybe demigods); an atheist surrenders to no one but himself.</li>
+    <li><b>But the problem with karma-kāṇḍa</b>: the fruits are temporary. They stay stuck in the material world: birth, death, old age and disease remain. (Even Indra's post is temporary: 14 Indras change in one day of Brahmā.)</li>
+  </ul>
+  <div class="verse">
+    <div class="ref">BG 2.46 <span>"very important" in your notes</span></div>
+    <p class="tr"><span>yāvān artha udapāne</span><span>sarvataḥ samplutodake</span><span>tāvān sarveṣu vedeṣu</span><span>brāhmaṇasya vijānataḥ</span></p>
+    <p class="meaning">Whatever purpose a small well serves is served at once by a great reservoir. In the same way, every purpose of the Vedas is fulfilled for one who knows their real aim.</p>
+  </div>
+  <p>The different sections of the Vedas are like small wells (for karma-kāṇḍa). One who understands transcendental knowledge gets all those benefits automatically. One who has understood the purpose of the Vedas knows it is to get <b>liberated</b>.</p>
+</section>
+
+<section>
+  <h3 id="v2-47" data-toc="Bg 2.47–51 · The first step">Bg 2.47–51: the first step of karma-yoga</h3>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 170" role="img" aria-labelledby="y1t">
+        <title id="y1t">Two ways to approach work</title>
+        <defs><marker id="y1m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <ellipse class="box-ink" cx="90" cy="85" rx="70" ry="34"/><text x="90" y="91" text-anchor="middle" font-weight="700" font-size="16" class="t-inv">Work</text>
+        <path class="ln" d="M160,72 C 220,40 250,38 300,40" marker-end="url(#y1m)"/>
+        <path class="ln" d="M160,98 C 220,130 250,132 300,130" marker-end="url(#y1m)"/>
+        <rect class="box-r" x="304" y="14" width="356" height="56" rx="8"/>
+        <text x="320" y="38" font-weight="700" font-size="14">Focus on the result (absorbed in it)</text>
+        <text x="320" y="58" font-size="13">→ attached to success or failure → bondage</text>
+        <rect class="box-p" x="304" y="102" width="356" height="56" rx="8"/>
+        <text x="320" y="126" font-weight="700" font-size="14">"It's my duty; it's to please the Lord"</text>
+        <text x="320" y="146" font-size="13">→ karma-yoga → freedom</text>
+      </svg>
+    </div>
+    <figcaption>Recap diagram from your notes, 8 Apr.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">2.47</td><td>Right to your duty, not to its fruits; don't be the cause of results, and don't be attached to inaction. (Explained in full on the Karma page.)</td></tr>
+      <tr><td class="v">2.48</td><td><span class="sk">samatvaṁ yoga ucyate</span>: do your duty, give up attachment to success and failure. Evenness of mind is yoga.</td></tr>
+      <tr><td class="v">2.49</td><td>Fruitive work is far lower than buddhi-yoga (devotional consciousness); take shelter of it. Those who want to enjoy the fruits are misers (<i>kṛpaṇāḥ</i>).</td></tr>
+      <tr><td class="v">2.50</td><td>One in buddhi-yoga gets rid of both good and bad reactions in this life itself. <span class="sk">yogaḥ karmasu kauśalam</span>: yoga is the art of all work.</td></tr>
+      <tr><td class="v">2.51</td><td>The wise, renouncing the fruits of action, are freed from the bondage of birth and reach the state beyond all misery.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h3 id="ch3" data-toc="Chapter 3 · Karma-yoga">Chapter 3: karma-yoga</h3>
+  <p>A person has a nature (likings, desires) that is still there when he wakes up the next morning, so he shouldn't just run off to the Himālayas. <b>The purification process has to be gradual.</b></p>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">3.4</td><td>Not by abstaining from work, nor by renunciation alone, does one reach perfection.</td></tr>
+      <tr><td class="v">3.5</td><td>No one can refrain from doing something, not even for a moment.</td></tr>
+      <tr><td class="v">3.6</td><td>One who restrains the organs of action but dwells on sense objects in the mind is a pretender.</td></tr>
+      <tr><td class="v">3.7</td><td>A sincere person controls the senses with the mind and begins karma-yoga: far superior.</td></tr>
+      <tr><td class="v">3.8</td><td>One can't even maintain the body without work.</td></tr>
+      <tr><td class="v">3.9</td><td>Work done as a sacrifice for Viṣṇu; it <b>sacrifices the desire to enjoy the result</b>.</td></tr>
+      <tr><td class="v">3.18–19</td><td>The self-realised has no purpose to fulfil by work, yet works; so work without attachment to the fruits.</td></tr>
+      <tr><td class="v">3.20</td><td>Kings like <b>Janaka</b> reached perfection just by doing their prescribed duties. Do your work to set an example for people (<i>loka-saṅgraha</i>).</td></tr>
+      <tr><td class="v">3.21</td><td>Whatever a great person does, common people follow.</td></tr>
+      <tr><td class="v">3.22–24</td><td>Kṛṣṇa: "I have nothing to gain, yet I work. If I didn't, everyone would follow My path and be ruined."</td></tr>
+      <tr><td class="v">3.25–26</td><td>As the ignorant work with attachment, the wise should work without attachment, to lead people on the right path, without unsettling their minds.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="purport"><span class="label">Your note on Janaka</span>
+    <p>Janaka (a title of the kings of Videha; your notes say "not Sītā-jī's father", meaning an earlier king of the line) was transcendentally situated, so he didn't need to go to the Himālayas. He set the example that even a purified person doesn't give up his duties. That's exactly what Kṛṣṇa wants from Arjuna.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="ch5" data-toc="Chapter 5 · Sannyāsa vs tyāga">Chapter 5: work in devotion vs giving up work (Lecture 31)</h3>
+  <div class="verse">
+    <div class="ref">BG 5.2</div>
+    <p class="meaning">Giving up work and working in devotion are both good for liberation, but of the two, <b>work in devotional service is better</b> than giving up work.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Karma-sannyāsa</h4><p>Giving up your work ("go to the Himālayas").</p></div>
+    <div class="card akarma"><h4>Tyāga</h4><p>Giving up the <b>desire to enjoy the fruit</b> of work = akarma. One understands "I am not the doer; five factors are helping me do this" (18.14).</p></div>
+  </div>
+  <ul>
+    <li><b>5.3:</b> one who neither hates nor desires the fruits of his work is always renounced (<i>nitya-sannyāsī</i>).</li>
+    <li><b>5.10:</b> one who works without attachment, offering the results to the Lord, is untouched by sin, <b>like a lotus leaf untouched by water</b>.</li>
+    <li><b>5.18:</b> the wise see with equal vision a learned brāhmaṇa, a cow, an elephant, a dog and an outcaste.</li>
+  </ul>
+  <div class="key"><span class="label">Karma-yoga in four lines (your notes under 5.29)</span>
+    <ol>
+      <li>Work as <b>prescribed by scripture</b>.</li>
+      <li>The <b>result doesn't belong to me</b>.</li>
+      <li><b>I am not the doer.</b></li>
+      <li><b>I am not the enjoyer.</b> Kṛṣṇa is (5.29, the peace formula).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============== PART 3 =============== -->
+<div class="lecture-band"><h2 id="part3" data-toc="Part 3 · Jñāna-yoga (L32)">Part 3 · Jñāna-yoga (Lecture 32, Chapter 4)</h2><span class="when">Notes dated 11 &amp; 15 Apr</span></div>
+
+<section>
+  <h3 id="five" data-toc="The 5 subject matters">Chapter 4: transcendental knowledge, the five subject matters</h3>
+  <p>Chapters 3 and 5 are karma-yoga; <b>Chapter 4 is jñāna-yoga</b> (transcendental knowledge). It covers the five subject matters of the Gītā:</p>
+  <div class="cards">
+    <div class="card"><h4>Īśvara</h4><p>The Supreme Controller</p></div>
+    <div class="card"><h4>Jīva</h4><p>The living entity</p></div>
+    <div class="card"><h4>Prakṛti</h4><p>Material nature</p></div>
+    <div class="card"><h4>Kāla</h4><p>Time</p></div>
+    <div class="card"><h4>Karma</h4><p>Activity</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th><th>Class notes</th></tr></thead>
+    <tbody>
+      <tr><td class="v">4.4</td><td>Arjuna: "The sun-god is far older than You. How could You have taught him?"</td><td></td></tr>
+      <tr><td class="v">4.5</td><td>"Both you and I have had many births. I remember them all; you don't."</td><td>You don't even remember what you did a few days ago. His intelligence is an ocean; ours is a drop.</td></tr>
+      <tr><td class="v">4.6</td><td>"Though unborn, with a body that never decays, and the Lord of all beings, I appear by My own energy in My original form."</td><td>Īśvara-tattva.</td></tr>
+      <tr><td class="v">4.7–8</td><td><span class="sk">yadā yadā hi dharmasya…</span> Why He descends.</td><td>See below.</td></tr>
+      <tr><td class="v">4.9</td><td>One who truly knows His divine birth and activities is not born again; he comes to Him.</td><td></td></tr>
+      <tr><td class="v">4.10</td><td>Freed from attachment, fear and anger, absorbed in Him, many were purified by knowledge and attained love for Him.</td><td>If you get knowledge, you get freed from these three.</td></tr>
+      <tr><td class="v">4.11</td><td>As people surrender to Me, I reward them accordingly; everyone follows My path in every way.</td><td>Even someone drinking or torturing others is "following Kṛṣṇa's path": the Lord made a system and he'll get the reactions accordingly. No one is independent. We have independence <b>to desire</b> (free will); we are not robots.</td></tr>
+      <tr><td class="v">4.13</td><td>I created the four varṇas, yet I am the non-doer.</td><td>Kṛṣṇa doesn't decide who becomes brāhmaṇa or śūdra; that depends on the jīva. He maintains us, but without fruitive mentality, so His action is akarma.</td></tr>
+      <tr><td class="v">4.18</td><td>One who sees inaction in action and action in inaction is intelligent.</td><td>See the box below.</td></tr>
+      <tr><td class="v">4.21</td><td>Free from desire, giving up all sense of proprietorship, taking only the bare minimum, one incurs no sin.</td><td>"All this is mine" (for how long?). He lives with bare necessities.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="eg"><span class="label">Class example · the laptop <span class="tag class">from your notes</span></span>
+    <p>One person uses a laptop to win a Nobel Prize; another uses it for hacking. The maker of the laptop is not the doer of either. In the same way Kṛṣṇa created the system (4.13), but our actions are ours.</p>
+  </div>
+  <div class="key"><span class="label">4.18 · inaction in action, action in inaction</span>
+    <ul>
+      <li><b>Inaction in action:</b> you're doing your work, but not for the fruit, only to please the Lord. So it is akarma, and no future body results.</li>
+      <li><b>Action in inaction:</b> someone gives up work immaturely and goes to the forest, but still thinks about all those desires. So he is still doing karma.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h3 id="v4-7" data-toc="Bg 4.6–9 · Why the Lord descends">Bg 4.6–9: why the Lord descends (slides)</h3>
+  <div class="verse">
+    <div class="ref">BG 4.7 – 4.8</div>
+    <p class="tr"><span>yadā yadā hi dharmasya · glānir bhavati bhārata</span><span>abhyutthānam adharmasya · tadātmānaṁ sṛjāmy aham</span><span>paritrāṇāya sādhūnāṁ · vināśāya ca duṣkṛtām</span><span>dharma-saṁsthāpanārthāya · sambhavāmi yuge yuge</span></p>
+    <p class="meaning">Whenever dharma declines and adharma rises, O Bhārata, I manifest Myself. To protect the good, destroy the wicked and re-establish dharma, I appear age after age.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Kṛṣṇa</th><th>The living entity</th></tr></thead>
+    <tbody>
+      <tr><td>Eternal, and remembers past, present and future</td><td>Eternal, but forgetful</td></tr>
+      <tr><td>Appears by His own will, out of causeless mercy</td><td>Forced to appear by karma</td></tr>
+      <tr><td>Body is identical with His self (spiritual)</td><td>Body is material and temporary</td></tr>
+      <tr><td>Body never changes or deteriorates</td><td>Body changes and deteriorates</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Protect the sādhus</b> = protect their relationship with Kṛṣṇa; He performs pastimes that give devotees faith, the main ingredient of a relationship.</li>
+    <li><b>Destroy the miscreants</b> = also destroy the demoniac mentality within people's hearts.</li>
+    <li><b>Re-establish dharma</b> = help us revive our relationship with Him, not sentimentally but by giving the teachings of the Gītā.</li>
+    <li>His appearance is divine: in Mathurā He didn't appear like an ordinary child but with four hands, ornaments and a transcendental body.</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="v4-34" data-toc="Bg 4.34–37 · Receiving & glory of knowledge">Bg 4.34–37: how to receive knowledge, and its power</h3>
+  <div class="verse">
+    <div class="ref">BG 4.34</div>
+    <p class="tr"><span>tad viddhi praṇipātena</span><span>paripraśnena sevayā</span><span>upadekṣyanti te jñānaṁ</span><span>jñāninas tattva-darśinaḥ</span></p>
+    <p class="meaning">Learn the truth by approaching a spiritual master: bow down to him, ask him sincere questions and serve him. Self-realised souls, who have seen the truth, will teach you that knowledge.</p>
+  </div>
+  <p>Three things: <b>praṇipāta</b> (surrender, humility), <b>paripraśna</b> (sincere inquiry), <b>sevā</b> (service). Because they have realised the truth, they can give it.</p>
+  <div class="verse">
+    <div class="ref">BG 4.36 – 4.37</div>
+    <p class="tr"><span>api ced asi pāpebhyaḥ · sarvebhyaḥ pāpa-kṛt-tamaḥ</span><span>sarvaṁ jñāna-plavenaiva · vṛjinaṁ santariṣyasi</span><span>yathaidhāṁsi samiddho ’gnir · bhasma-sāt kurute ’rjuna</span><span>jñānāgniḥ sarva-karmāṇi · bhasma-sāt kurute tathā</span></p>
+    <p class="meaning">Even if you are the worst of all sinners, you will cross the ocean of misery in the boat of knowledge (4.36). As a blazing fire turns wood to ash, so the fire of knowledge burns all reactions of work to ash (4.37).</p>
+  </div>
+  <ul>
+    <li><b>The special glory of jñāna-yoga:</b> even the most sinful person can be liberated by it. Just as fire burns wood, knowledge burns past karma (prārabdha and the rest).</li>
+    <li><b>But jñāna-yoga requires austerity and the mode of goodness.</b> That's why it's a higher rung than karma-yoga, and harder.</li>
+  </ul>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Karma-yogi kehta hai "kaam karke result Kṛṣṇa ko de dunga". Jñāna-yogi ek kadam aage hai: "Kṛṣṇa kaun hain, yeh jaanna hai." Par woh "<b>main</b> samjhunga" wala pride rakhta hai, aur iske liye goodness aur tapasya chahiye. Gyaan ki aag puraane karma jala deti hai (4.37), par yeh gyaan guru se milta hai (4.34), khud se nahi.</p>
+  </div>
+</section>
+
+<!-- =============== PART 4 =============== -->
+<div class="lecture-band"><h2 id="part4" data-toc="Part 4 · Dhyāna-yoga (L33)">Part 4 · Aṣṭāṅga / dhyāna-yoga (Lecture 33, Chapter 6)</h2><span class="when">Notes dated 15 &amp; 17 Apr</span></div>
+
+<section>
+  <h3 id="ch6" data-toc="Bg 6.10–19 · How to meditate">Bg 6.10–19: how the yogī meditates</h3>
+  <p><b>Unless you've completed karma-yoga and jñāna-yoga, you can't do aṣṭāṅga-yoga.</b> Jump to it directly and you won't be able to do it.</p>
+  <div class="verse">
+    <div class="ref">BG 6.13–14</div>
+    <p class="tr"><span>samaṁ kāya-śiro-grīvaṁ · dhārayann acalaṁ sthiraḥ</span><span>samprekṣya nāsikāgraṁ svaṁ · diśaś cānavalokayan</span><span>praśāntātmā vigata-bhīr · brahmacāri-vrate sthitaḥ</span><span>manaḥ saṁyamya mac-citto · yukta āsīta mat-paraḥ</span></p>
+    <p class="meaning">Holding body, neck and head straight and still, gazing at the tip of the nose without looking around, calm, fearless, firm in celibacy, the mind controlled, one should sit fixed on Me, with Me as the supreme goal.</p>
+  </div>
+  <ul>
+    <li><b>6.10:</b> live alone in a secluded place, control the mind, free from desire and possessiveness.</li>
+    <li><b>6.11–12:</b> lay kuśa grass on the ground, cover it with a deerskin and a soft cloth (deer or tiger skin is a natural insect repellent); the seat neither too high nor too low, in a sacred place.</li>
+    <li><b>6.13–14:</b> body, neck and head straight; gaze at the tip of the nose; unagitated, fearless, completely free from sex life; meditate on Me in the heart as the ultimate goal.</li>
+    <li><b>6.16–17:</b> neither eat too much nor too little; neither sleep too much nor too little (quantity varies person to person). One regulated in eating, sleeping, recreation and work (study too) can relieve all material pain by yoga. (6.17 also appears on the Modes page.)</li>
+    <li><b>6.19:</b> like a lamp in a windless place that doesn't flicker, the yogī's controlled mind stays steady in meditation.</li>
+    <li>The stage of perfection is called trance, <b>samādhi</b>.</li>
+    <li><b>6.29:</b> a true yogī sees Me in all beings and all beings in Me.</li>
+  </ul>
+  <div class="key"><span class="label">Happiness is in relationship (your notes)</span>
+    <p>In the material world, happiness comes through relationships. In the jīva's relationship with the Lord, it can experience <b>unlimited</b> happiness. "Ice cream will make me happy" is just mental speculation: limited, temporary, never fully satisfying. And the speculation differs by mode (stool in ignorance, chilli food in passion…).</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="eight" data-toc="Prerequisites & the 8 limbs">Prerequisites and the eight limbs of aṣṭāṅga-yoga</h3>
+  <div class="cards">
+    <div class="card"><h4>Prerequisites (slides &amp; notes)</h4>
+      <ol>
+        <li>A sacred place</li>
+        <li>Solitude (alone)</li>
+        <li>Celibacy (not even thinking of the opposite sex)</li>
+        <li>Fearlessness</li>
+        <li>Sense control</li>
+        <li>Determination</li>
+        <li>Withdrawing the mind from sense objects</li>
+        <li>Focusing the mind on the Supersoul</li>
+      </ol></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Limb</th><th>Meaning (class)</th></tr></thead>
+    <tbody>
+      <tr><td class="v">1</td><td><b>Yama</b></td><td>Restraints (the rules on what not to do)</td></tr>
+      <tr><td class="v">2</td><td><b>Niyama</b></td><td>Observances (the regulations to follow)</td></tr>
+      <tr><td class="v">3</td><td><b>Āsana</b></td><td>Posture, for concentration: sit straight, gaze at the tip of the nose</td></tr>
+      <tr><td class="v">4</td><td><b>Prāṇāyāma</b></td><td>Breath control. It strongly affects the thought process. Class: lifespan is counted in breaths, so yogīs who slowed their breath lived very long (hundreds of years).</td></tr>
+      <tr><td class="v">5</td><td><b>Pratyāhāra</b></td><td>Withdrawing the senses from their objects; your notes add regulation in eating, since what you eat affects how you think</td></tr>
+      <tr><td class="v">6</td><td><b>Dhāraṇā</b></td><td>Fixing the mind on the Supreme Lord; one starts getting glimpses, but not continuously</td></tr>
+      <tr><td class="v">7</td><td><b>Dhyāna</b></td><td>Deeper meditation, but not 100%</td></tr>
+      <tr><td class="v">8</td><td><b>Samādhi</b></td><td>The mind completely fixed on the Supreme Lord. It doesn't just mean sitting: Arjuna on the battlefield was also in samādhi.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="label">Note on yama and niyama</span>
+    <p>Your notes pair these as "dos" and "don'ts" with the arrows a little mixed. Standard meaning: <b>yama</b> = restraints (non-violence, truthfulness, not stealing, celibacy, not hoarding) and <b>niyama</b> = observances (cleanliness, contentment, austerity, study, surrender to God).</p>
+  </div>
+  <p><b>Limitation in Kali-yuga (slide):</b> for an ordinary person, fulfilling these prerequisites is just not possible.</p>
+</section>
+
+<section>
+  <h3 id="v6-33" data-toc="Bg 6.33–35 · Arjuna says: I can't">Bg 6.33–35: Arjuna says "I can't do this"</h3>
+  <div class="verse">
+    <div class="ref">BG 6.34</div>
+    <p class="tr"><span>cañcalaṁ hi manaḥ kṛṣṇa</span><span>pramāthi balavad dṛḍham</span><span>tasyāhaṁ nigrahaṁ manye</span><span>vāyor iva su-duṣkaram</span></p>
+    <p class="meaning">The mind is restless, turbulent, stubborn and very strong, Kṛṣṇa. To control it seems to me harder than controlling the wind.</p>
+  </div>
+  <ul>
+    <li><b>6.33:</b> Arjuna: "The yoga You've described seems impractical and unbearable to me, because the mind is restless."</li>
+    <li><b>6.35:</b> Kṛṣṇa agrees it's very difficult, but possible by <b>practice (abhyāsa) and detachment (vairāgya)</b>.</li>
+    <li>Think about it: Arjuna was a great warrior, from a royal family, with long life and great qualities, and even <b>he</b> said he couldn't do it. What about us in Kali-yuga?</li>
+    <li><b>The perfection of dhyāna-yoga is developing loving feelings for God.</b> And so: <b>one CAN jump directly to bhakti-yoga.</b></li>
+  </ul>
+  <div class="verse" id="v6-47">
+    <div class="ref">BG 6.47 <span>in your list for Bhakti-yoga</span></div>
+    <p class="tr"><span>yoginām api sarveṣāṁ</span><span>mad-gatenāntar-ātmanā</span><span>śraddhāvān bhajate yo māṁ</span><span>sa me yuktatamo mataḥ</span></p>
+    <p class="meaning">And of all yogīs, the one who with great faith always abides in Me within himself and worships Me in loving service is the most closely united with Me in yoga, and the highest of all. That is My opinion.</p>
+  </div>
+  <p>Chapter 6 ends here, and 6.46 says: "be a yogī". Then 6.47 says which yogī is the best, and that's the bridge to bhakti.</p>
+  <div class="cards">
+    <div class="card"><h4>Step-by-step method</h4><p>Climbing each rung takes many, many lives even in Vedic society, let alone Kali-yuga where hardly anyone talks about spirituality.</p></div>
+    <div class="card akarma"><h4>Direct method (the lift)</h4><p>Come in contact with a pure devotee of the Lord. By his influence one passes the stages quickly. Examples: Mṛgāri the hunter, Vālmīki, the prostitute who came to tempt Haridāsa Ṭhākura.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Yoga</th><th>Chapters (your notes)</th></tr></thead>
+    <tbody>
+      <tr><td>Karma-yoga</td><td class="v">3, 5</td></tr>
+      <tr><td>Jñāna-yoga</td><td class="v">4</td></tr>
+      <tr><td>Aṣṭāṅga-yoga</td><td class="v">6</td></tr>
+      <tr><td>Preliminary knowledge for devotional worship</td><td class="v">7–11</td></tr>
+      <tr><td>Bhakti-yoga (devotional service)</td><td class="v">12</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- =============== PART 5 =============== -->
+<div class="lecture-band"><h2 id="part5" data-toc="Part 5 · Bhakti-yoga (L34–35)">Part 5 · Bhakti-yoga (Lectures 34–35)</h2><span class="when">Notes from mid-April; recap 22 Apr</span></div>
+
+<section>
+  <h3 id="what-bhakti" data-toc="What is bhakti?">What is bhakti?</h3>
+  <p><b>Bhakti = loving devotional service.</b> It's not something cheap. "Love" is a very misused word. Real love has these qualities (your notes):</p>
+  <div class="cards">
+    <div class="card"><h4>Real love contains…</h4><p>Submission · affection · gratitude · humility · wishing well · selflessness · dependence on the Supreme Lord · sacrifice in love</p></div>
+    <div class="card"><h4>Slide analogy</h4><p>When a boy and girl fall in (so-called) love, they keep remembering each other even while doing other things. A bhakti-yogī has that kind of continuous absorption in God's interest.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Bhakti</th><th>Karma-kāṇḍa</th></tr></thead>
+    <tbody><tr><td>Just to please the Lord</td><td>Approach the Lord for material benefit</td></tr></tbody>
+  </table></div>
+  <div class="verse">
+    <div class="ref">BG 7.1 <span>in your list</span></div>
+    <p class="tr"><span>mayy āsakta-manāḥ pārtha</span><span>yogaṁ yuñjan mad-āśrayaḥ</span><span>asaṁśayaṁ samagraṁ māṁ</span><span>yathā jñāsyasi tac chṛṇu</span></p>
+    <p class="meaning">Now hear, son of Pṛthā, how by practising yoga with your mind attached to Me and taking shelter of Me, you can know Me completely, free from doubt.</p>
+  </div>
+  <div class="verse">
+    <div class="ref">BG 8.14 <span>in your list</span></div>
+    <p class="tr"><span>ananya-cetāḥ satataṁ</span><span>yo māṁ smarati nityaśaḥ</span><span>tasyāhaṁ sulabhaḥ pārtha</span><span>nitya-yuktasya yoginaḥ</span></p>
+    <p class="meaning">For one who always remembers Me with undivided mind, I am easy to reach, son of Pṛthā, because that yogī is constantly engaged in devotion.</p>
+  </div>
+  <p>Notice the link to Part 1: 8.5–8.10 said the last thought decides everything; 8.14 says that for the one who always remembers, <b>Kṛṣṇa is easy to reach</b> (<span class="sk">sulabhaḥ</span>).</p>
+</section>
+
+<section>
+  <h3 id="v11-54" data-toc="Bg 11.54 · Only by bhakti">Bg 11.54: only by bhakti can He be known</h3>
+  <div class="verse">
+    <div class="ref">BG 11.54 <span>in your list</span></div>
+    <p class="tr"><span>bhaktyā tv ananyayā śakya</span><span>aham evaṁ-vidho ’rjuna</span><span>jñātuṁ draṣṭuṁ ca tattvena</span><span>praveṣṭuṁ ca parantapa</span></p>
+    <p class="meaning">Only by undivided devotion, Arjuna, can I be known as I am, seen directly, and entered into.</p>
+  </div>
+  <p>Three things only bhakti gives: <b>to know</b> Him in truth, <b>to see</b> Him, and <b>to enter</b> into His association. Jñāna and dhyāna give only partial access.</p>
+</section>
+
+<section>
+  <h3 id="ch12" data-toc="Ch 12 · Stages of devotion">Chapter 12: the progressive stages of devotion (12.8–12)</h3>
+  <p>Kṛṣṇa gives a ladder inside bhakti itself, from the highest to a starting point anyone can manage:</p>
+  <ol class="ladder">
+    <li class="top"><b>12.8 · Fix the mind</b><span>Fix your mind and intelligence on Me: absorbed in the Lord 24 hours a day. Result: you will live in Me.</span></li>
+    <li><b>12.9 · Practise rules</b><span>If you can't fix the mind steadily, follow the regulative principles of bhakti-yoga (abhyāsa). Result: desire to attain Him develops.</span></li>
+    <li><b>12.10 · Work for Me</b><span>If you can't do even that, just work for Me. Result: you come to the perfect stage.</span></li>
+    <li><b>12.11 · Give up results</b><span>If not even that, give up the results of all work and be self-situated.</span></li>
+    <li><b>12.12 · Cultivate knowledge</b><span>If not even that, cultivate knowledge. But knowledge &lt; meditation &lt; renunciation of the fruits of action, because renunciation brings peace of mind.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h3 id="qualities" data-toc="Ch 12 · Qualities dear to Kṛṣṇa">Chapter 12: qualities that make a devotee dear to Kṛṣṇa (12.13–20)</h3>
+  <div class="verse">
+    <div class="ref">BG 12.13–14</div>
+    <p class="tr"><span>adveṣṭā sarva-bhūtānāṁ · maitraḥ karuṇa eva ca</span><span>nirmamo nirahaṅkāraḥ · sama-duḥkha-sukhaḥ kṣamī</span><span>santuṣṭaḥ satataṁ yogī · yatātmā dṛḍha-niścayaḥ</span><span>mayy arpita-mano-buddhir · yo mad-bhaktaḥ sa me priyaḥ</span></p>
+    <p class="meaning">One who envies no being, is a kind friend to all, free from "mine" and false ego, equal in joy and sorrow, forgiving, always content, self-controlled and firmly resolved, with mind and intelligence given to Me: such a devotee is dear to Me.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>I · Towards oneself</h4><p>Free from false ego (material designations), attachment to fruitive results, and sense of proprietorship.</p></div>
+    <div class="card"><h4>II · Towards others</h4><p>Non-envious; friend to all, puts no one into difficulty (12.15); free from bad association; silent (speaks only of Kṛṣṇa).</p></div>
+    <div class="card"><h4>III · When things happen</h4><p>Self-controlled; neither rejoices nor grieves over material gain or loss (12.17); satisfied with whatever comes; equal and tolerant in difficulty (12.18–19); expert (connects everything to Kṛṣṇa); pure inside and out (12.16).</p></div>
+    <div class="card"><h4>IV · Towards the Lord</h4><p>Engaged in bhakti with faith, intelligence fixed on Kṛṣṇa, making Him the supreme goal (12.20: "very, very dear to Me").</p></div>
+  </div>
+  <div class="key"><span class="label">How to get these qualities? (slide)</span>
+    <p><b>Only by unalloyed devotional service.</b> They are the result of bhakti, not a prerequisite you have to finish first.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="ch9" data-toc="Ch 9 · The most confidential knowledge">Chapter 9: the most confidential knowledge (9.2, 9.14, 9.22, 9.26, 9.34)</h3>
+  <p>The middle six chapters (7–12) are the essence of the Gītā. In Chapters 9 and 10 Kṛṣṇa speaks most about Himself, even without Arjuna asking, out of love. "Take one step towards Kṛṣṇa and He takes a thousand towards you." Who can hear it? One who is <b>non-envious</b> and has <b>faith</b>, and faith comes from devotional activities and association with advanced devotees.</p>
+  <div class="verse">
+    <div class="ref">BG 9.2</div>
+    <p class="tr"><span>rāja-vidyā rāja-guhyaṁ</span><span>pavitram idam uttamam</span><span>pratyakṣāvagamaṁ dharmyaṁ</span><span>su-sukhaṁ kartum avyayam</span></p>
+    <p class="meaning">This is the king of knowledge, the king of secrets, the purest and highest. It is directly experienced, it is the perfection of dharma, it is joyful to practise, and it is everlasting.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Quality (9.2)</th><th>Meaning (slides)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Rāja-vidyā</b></td><td>King of knowledge. Knowledge of the body can't truly help anyone; this gives one's real position.</td></tr>
+      <tr><td><b>Rāja-guhyam</b></td><td>Most confidential: beyond even soul/body knowledge, the Lord's own activities.</td></tr>
+      <tr><td><b>Pavitram</b></td><td>Purest: destroys all sin, even kūṭa and bīja; needs no previous qualification.</td></tr>
+      <tr><td><b>Uttamam</b></td><td>Transcendental to material activities.</td></tr>
+      <tr><td><b>Pratyakṣāvagamam</b></td><td>Perceived right now: like a hungry man who feels satisfied as he eats. The test of real spirituality is satisfaction at heart as soon as one starts.</td></tr>
+      <tr><td><b>Dharmyam</b></td><td>The perfection of religion: re-establishing one's relationship with Kṛṣṇa.</td></tr>
+      <tr><td><b>Su-sukham</b></td><td>Joyful: even 0.1% of the relationship gives great joy.</td></tr>
+      <tr><td><b>Kartum avyayam</b></td><td>Everlasting: nothing practised is lost, and it continues even after liberation (Nārada Muni).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verse">
+    <div class="ref">BG 9.34 <span>in your list</span></div>
+    <p class="tr"><span>man-manā bhava mad-bhakto</span><span>mad-yājī māṁ namaskuru</span><span>mām evaiṣyasi yuktvaivam</span><span>ātmānaṁ mat-parāyaṇaḥ</span></p>
+    <p class="meaning">Fix your mind on Me, become My devotee, worship Me and bow down to Me. Absorbed in Me in this way, you will surely come to Me.</p>
+  </div>
+  <p>Four instructions (your notes and the slides): ① <b>always think of Me</b> (think of His desires and want to fulfil them) ② <b>become My devotee</b> (develop the Ch 12 qualities) ③ <b>worship Me</b> (follow the Gītā's teachings) ④ <b>offer obeisances</b> (surrender). "Do these four and you will surely come to Me."</p>
+  <div class="verse">
+    <div class="ref">BG 9.22 <span>in your list</span></div>
+    <p class="tr"><span>ananyāś cintayanto māṁ</span><span>ye janāḥ paryupāsate</span><span>teṣāṁ nityābhiyuktānāṁ</span><span>yoga-kṣemaṁ vahāmy aham</span></p>
+    <p class="meaning">Those who worship Me with undivided devotion, always thinking of Me: for them I carry what they lack and protect what they have.</p>
+  </div>
+  <p><b>Is Kṛṣṇa partial?</b> 9.29: "I envy no one and favour no one; I am equal to all. But whoever serves Me with devotion is in Me, and I am in him." He is impartial, but when someone offers love, He returns special love: He personally gives what they lack and protects what they have (<i>yoga-kṣema</i>), spiritually as well as materially.</p>
+  <div class="verse">
+    <div class="ref">BG 9.26 <span>in your list</span></div>
+    <p class="tr"><span>patraṁ puṣpaṁ phalaṁ toyaṁ</span><span>yo me bhaktyā prayacchati</span><span>tad ahaṁ bhakty-upahṛtam</span><span>aśnāmi prayatātmanaḥ</span></p>
+    <p class="meaning">If someone offers Me with love a leaf, a flower, a fruit or water, I accept that offering of devotion from the pure-hearted.</p>
+  </div>
+  <p>Process (slides): ① offer what Kṛṣṇa wants (learn this from a teacher, 4.34) ② offer it <b>with love</b>. Compare the grapes and the child's painting on the Karma page.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Who worships what (slides)</th><th>Tree analogy</th></tr></thead>
+    <tbody>
+      <tr><td>Worshipping oneself as God</td><td>Watering a single leaf</td></tr>
+      <tr><td>Worshipping the universal form (e.g. absorbed only in matter)</td><td>Pouring water over the whole tree</td></tr>
+      <tr><td>Demigod worship</td><td>Watering one branch</td></tr>
+      <tr><td><b>Loving devotional service to Kṛṣṇa</b></td><td><b>Watering the root</b>: the whole tree is nourished</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>9.14</b>: the great souls are always chanting His glories, endeavouring with determination, and bowing down to Him.</li>
+    <li><b>9.30–31</b>: even one who commits a very bad act but is engaged in unalloyed devotion is to be considered a sādhu; he quickly becomes righteous. "Declare it boldly, Arjuna: My devotee never perishes." (Kṛṣṇa has Arjuna say it because He may break His own word, but never lets His devotee's word fail.)</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="v14-26b" data-toc="Bg 14.26 · Beyond the modes">Bg 14.26 &amp; the other verses in your list</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>What it says</th><th>Why it's in the Bhakti list</th></tr></thead>
+    <tbody>
+      <tr><td class="v">14.26</td><td>One who serves Me with unfailing bhakti at once transcends the modes and reaches the Brahman level.</td><td>Bhakti is beyond the 3 modes (Modes page).</td></tr>
+      <tr><td class="v">10.12–13</td><td>Arjuna: You are the Supreme Brahman, the supreme abode, the purifier… all the sages say so, and now You say it Yourself.</td><td>The devotee's acceptance of Kṛṣṇa (Universal Form page).</td></tr>
+      <tr><td class="v">11.18</td><td>You are the imperishable Supreme, the ultimate to be known, the resting place of the universe, protector of eternal dharma.</td><td>Arjuna's prayer after seeing the universal form.</td></tr>
+      <tr><td class="v">11.38</td><td>You are the original Godhead, the oldest Person, the only sanctuary of this world; You know everything and are all that is to be known; the universe is pervaded by You.</td><td>Glorification, which is kīrtana, a limb of bhakti.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h3 id="navadha" data-toc="The 9 limbs (navadhā bhakti)">The nine limbs of bhakti (navadhā bhakti)</h3>
+  <p>Your notes: <b>the first three are the most important</b>, and they're connected: what you hear is what you speak, and what you speak and hear is what you remember.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Limb</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="v">1</td><td><b>Śravaṇam</b></td><td>Hearing about God (e.g. the Gītā). The most fundamental: the slides say bhakti begins with hearing, and the only requirement is to hear daily from a bona fide devotee.</td></tr>
+      <tr><td class="v">2</td><td><b>Kīrtanam</b></td><td>Glorifying / chanting about God</td></tr>
+      <tr><td class="v">3</td><td><b>Smaraṇam</b></td><td>Remembering God</td></tr>
+      <tr><td class="v">4</td><td><b>Pāda-sevanam</b></td><td>Serving the Lord's feet</td></tr>
+      <tr><td class="v">5</td><td><b>Arcanam</b></td><td>Worship (pūjā)</td></tr>
+      <tr><td class="v">6</td><td><b>Vandanam</b></td><td>Offering prayers and obeisances</td></tr>
+      <tr><td class="v">7</td><td><b>Dāsyam</b></td><td>Serving as His servant</td></tr>
+      <tr><td class="v">8</td><td><b>Sakhyam</b></td><td>Friendship with Him</td></tr>
+      <tr><td class="v">9</td><td><b>Ātma-nivedanam</b></td><td>Complete self-surrender</td></tr>
+    </tbody>
+  </table></div>
+  <p>The standard order (from Śrīmad-Bhāgavatam 7.5.23, Prahlāda's verse) is shown above. Your notes list vandanam before pāda-sevanam; all nine are there either way. <span class="tag extra">order added</span></p>
+</section>
+
+<section>
+  <h3 id="direct" data-toc="Direct path: Vālmīki & Dhruva">The direct path: Vālmīki and Dhruva</h3>
+  <p><b>One can jump directly to bhakti-yoga if one has good association</b> (recap, 22 Apr).</p>
+  <div class="eg"><span class="label">Class story · Vālmīki <span class="tag class">from your notes</span></span>
+    <p>Vālmīki was a dacoit who killed people. He met Nārada Muni, who asked him to chant. He couldn't even say "Rāma", so Nārada had him chant "marā" (said repeatedly, "marā-marā" becomes "Rāma-Rāma"). That same dacoit became the author of the <b>Rāmāyaṇa</b>.</p>
+  </div>
+  <div class="eg"><span class="label">Class story · Dhruva <span class="tag class">from your notes</span></span>
+    <p>King Uttānapāda had two wives: Sunīti (mother of Dhruva) and Suruci (mother of Uttama). Little Dhruva tried to sit on his father's lap, but Suruci pulled him off: "You weren't born from my womb." Dhruva got angry. His mother Sunīti encouraged him to turn to the Lord.</p>
+    <p>He went to the forest wanting a kingdom, even a position higher than Brahmā's: a childish, impure motive at that time. Nārada Muni engaged him in devotional worship; along with bhakti he also practised aṣṭāṅga-yoga. Even starting with a material desire, bhakti purified him: the Lord appeared to him.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="ky-vs-by" data-toc="Karma-yoga vs bhakti-yoga">Karma-yoga vs bhakti-yoga (22 Apr recap)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Karma-yoga</th><th>Bhakti-yoga</th></tr></thead>
+    <tbody>
+      <tr><td>Works within the varṇa structure (brāhmaṇa, kṣatriya, vaiśya, śūdra)</td><td>Those constraints don't apply</td></tr>
+      <tr><td>You still have desires, but you engage in those activities to please the Lord: do business to please the Lord, fight a war to please the Lord</td><td>The person just sees what will be <b>most pleasing to the Lord</b> and does that</td></tr>
+      <tr><td>While working, remembrance of the Lord is not very strong</td><td>Very strong remembrance of the Lord</td></tr>
+      <tr><td>Still within the modes</td><td><b>Beyond the 3 modes</b>: gradually, as one practises, one becomes free of them (at first one may still be influenced)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Platforms of worship (slides)</th><th>7.16: four kinds of pious people who begin devotion</th></tr></thead>
+    <tbody>
+      <tr><td>Fear · Desire · Duty · <b>Love</b></td><td>The distressed · the one who wants wealth · the inquisitive · the one seeking knowledge of the Absolute</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Karma-yogi: "Mera kaam hai, main karunga, aur result Kṛṣṇa ko de dunga." Bhakti-yogi: "Kṛṣṇa ko kya pasand aayega? Wahi karunga." Pehle mein focus abhi bhi "main" pe hai, doosre mein poora Kṛṣṇa pe. Aur achhi sangat ho toh seedha bhakti se shuru kar sakte ho; Vālmīki aur Dhruva dono iska proof hain.</p>
+  </div>
+</section>
+
+<!-- ======================= EXAM CORNER ======================= -->
+<section class="exam wide">
+  <h2 id="exam" data-toc="Exam corner">Exam corner</h2>
+
+  <h3 id="ex-defs" data-toc="Definitions">Definitions</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><b>Yoga</b></td><td>The science of relationship with God; the process of linking (reconnecting) oneself with the Supreme. Not merging into God.</td></tr>
+      <tr><td><b>Karma-kāṇḍa</b></td><td>Vedic rituals for sense enjoyment and heavenly planets; not yoga.</td></tr>
+      <tr><td><b>Karma-yoga</b></td><td>Doing prescribed duty and offering its fruits to God (niṣkāma karma).</td></tr>
+      <tr><td><b>Jñāna-yoga</b></td><td>Cultivating knowledge to understand God (Ch 4); requires austerity and goodness.</td></tr>
+      <tr><td><b>Aṣṭāṅga / dhyāna-yoga</b></td><td>The eight-limbed meditation on Viṣṇu in the heart (Ch 6).</td></tr>
+      <tr><td><b>Bhakti-yoga</b></td><td>Loving devotional service; constant absorption in God's interest (Ch 12; Chs 7–11 its foundation).</td></tr>
+      <tr><td><b>Tyāga vs karma-sannyāsa</b></td><td>Giving up the fruits of work vs giving up the work itself.</td></tr>
+      <tr><td><b>Yoga-kṣema</b> (9.22)</td><td>The Lord carries what His devotees lack and protects what they have.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-lists" data-toc="Lists to memorise">Lists to memorise</h3>
+  <div class="cards">
+    <div class="card"><h4>The yoga ladder</h4><p>Karma-kāṇḍa → karma-yoga → jñāna-yoga → aṣṭāṅga/dhyāna-yoga → bhakti-yoga</p></div>
+    <div class="card"><h4>8 limbs of aṣṭāṅga</h4><p>Yama · Niyama · Āsana · Prāṇāyāma · Pratyāhāra · Dhāraṇā · Dhyāna · Samādhi</p></div>
+    <div class="card"><h4>Navadhā bhakti</h4><p>Śravaṇam · Kīrtanam · Smaraṇam · Pāda-sevanam · Arcanam · Vandanam · Dāsyam · Sakhyam · Ātma-nivedanam</p></div>
+    <div class="card"><h4>5 subject matters</h4><p>Īśvara · Jīva · Prakṛti · Kāla · Karma</p></div>
+    <div class="card"><h4>9.34 · four instructions</h4><p>Think of Me · Become My devotee · Worship Me · Bow down to Me</p></div>
+    <div class="card"><h4>Stages in Ch 12</h4><p>Fix mind (12.8) → Regulative practice (12.9) → Work for Me (12.10) → Give up fruits (12.11) → Knowledge (12.12)</p></div>
+    <div class="card"><h4>4.34 · how to receive knowledge</h4><p>Praṇipāta (surrender) · Paripraśna (inquiry) · Sevā (service)</p></div>
+    <div class="card"><h4>4.8 · why He descends</h4><p>Protect the sādhus · Destroy the miscreants · Re-establish dharma</p></div>
+  </div>
+
+  <h3 id="ex-recall" data-toc="Verse quick-recall">Verse quick-recall</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Opening words</th><th>Gist</th></tr></thead>
+    <tbody>
+      <tr><td class="v">8.5</td><td class="sk">anta-kāle ca mām eva</td><td>Remember Me at death and you attain My nature.</td></tr>
+      <tr><td class="v">8.6</td><td class="sk">yaṁ yaṁ vāpi smaran bhāvaṁ</td><td>Whatever you remember at death, you attain.</td></tr>
+      <tr><td class="v">8.7</td><td class="sk">tasmāt sarveṣu kāleṣu</td><td>Remember Me always, and fight.</td></tr>
+      <tr><td class="v">4.1</td><td class="sk">imaṁ vivasvate yogaṁ</td><td>Yoga taught to Vivasvān → Manu → Ikṣvāku.</td></tr>
+      <tr><td class="v">2.46</td><td class="sk">yāvān artha udapāne</td><td>Small well vs great reservoir.</td></tr>
+      <tr><td class="v">2.48</td><td class="sk">yoga-sthaḥ kuru karmāṇi</td><td>Evenness of mind is yoga.</td></tr>
+      <tr><td class="v">2.50</td><td class="sk">buddhi-yukto jahātīha</td><td>Yoga is the art of all work.</td></tr>
+      <tr><td class="v">3.21</td><td class="sk">yad yad ācarati śreṣṭhas</td><td>Common people follow great people.</td></tr>
+      <tr><td class="v">4.7–8</td><td class="sk">yadā yadā hi dharmasya</td><td>When dharma declines, I descend.</td></tr>
+      <tr><td class="v">4.34</td><td class="sk">tad viddhi praṇipātena</td><td>Learn from a self-realised teacher.</td></tr>
+      <tr><td class="v">4.37</td><td class="sk">yathaidhāṁsi samiddho ’gnir</td><td>The fire of knowledge burns all reactions.</td></tr>
+      <tr><td class="v">6.34</td><td class="sk">cañcalaṁ hi manaḥ kṛṣṇa</td><td>The mind is harder to control than the wind.</td></tr>
+      <tr><td class="v">6.47</td><td class="sk">yoginām api sarveṣāṁ</td><td>The bhakti-yogī is the highest of all yogīs.</td></tr>
+      <tr><td class="v">7.1</td><td class="sk">mayy āsakta-manāḥ pārtha</td><td>Know Me fully by yoga with mind attached to Me.</td></tr>
+      <tr><td class="v">8.14</td><td class="sk">ananya-cetāḥ satataṁ</td><td>I am easy to reach for one who always remembers.</td></tr>
+      <tr><td class="v">9.22</td><td class="sk">ananyāś cintayanto māṁ</td><td>I carry what they lack, protect what they have.</td></tr>
+      <tr><td class="v">9.26</td><td class="sk">patraṁ puṣpaṁ phalaṁ toyaṁ</td><td>A leaf, flower, fruit or water, offered with love.</td></tr>
+      <tr><td class="v">9.34</td><td class="sk">man-manā bhava mad-bhakto</td><td>Think of Me, be My devotee, worship, bow down.</td></tr>
+      <tr><td class="v">11.54</td><td class="sk">bhaktyā tv ananyayā śakya</td><td>Only by bhakti can I be known, seen and entered.</td></tr>
+      <tr><td class="v">12.8</td><td class="sk">mayy eva mana ādhatsva</td><td>Fix your mind and intelligence on Me.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-qa" data-toc="Practice questions">Practice questions with model answers</h3>
+  <div class="exam-tools"><button class="toggle" id="quizToggle" type="button" aria-pressed="false">Hide answers (self-test)</button><span style="color:var(--muted);font-size:.9rem">Hide the answers, try each question, then reveal one at a time.</span></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Define yoga. Does yoga mean merging into God?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Yoga is the science of relationship with God: the process of linking or reconnecting oneself with the Supreme. It is not merging into God. The soul is active even in the conditioned state and is more active in the spiritual world, but there its activity is in relation to God, not to "I". The purpose of yoga is to shift absorption from "I" to God.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Why can't one just think of God at the moment of death?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>At death one has no control over the thought process, just as one has none over dreams; the final thought rises from the subconscious, shaped by one's lifelong desires and contemplations. The pain of death and attachment to the body make it harder still. So 8.7–8.8 tells us to remember Kṛṣṇa at all times by daily practice. Bharata Mahārāja, though great, died thinking of his deer and became a deer.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Distinguish karma-sannyāsa and tyāga.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Karma-sannyāsa is giving up work itself (going to the Himālayas). Tyāga is giving up the desire to enjoy the fruits of work, understanding "I am not the doer". 5.2: both lead to liberation, but work in devotion is better, because an embodied being can't give up all activity.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Name the eight limbs of aṣṭāṅga-yoga.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Yama, niyama, āsana, prāṇāyāma, pratyāhāra, dhāraṇā, dhyāna, samādhi.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain the yoga ladder. How does the focus shift at each step?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>There is one yoga with progressive steps. <b>Karma-kāṇḍa</b> (rituals for heaven) isn't yoga; focus is fully on "I". <b>Karma-yoga</b> (Ch 3, 5): doing prescribed duty and offering the results to Kṛṣṇa; focus still mostly on "I". <b>Jñāna-yoga</b> (Ch 4): wants to know God, studies the Upaniṣads; some interest in God, but pride ("I understand"); requires austerity and goodness; knowledge burns past karma (4.37). <b>Aṣṭāṅga/dhyāna</b> (Ch 6): eight-limbed meditation on Viṣṇu in the heart; focus considerably on God, but the prerequisites are impossible for an ordinary person in Kali-yuga (Arjuna himself declines, 6.33–34). <b>Bhakti-yoga</b> (Ch 12; 7–11 foundation): loving service with constant absorption in God's interest. 6.47: the bhakti-yogī is the highest. Climbing step by step takes many lives; the direct method is association with a pure devotee (Vālmīki, Dhruva).</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Describe the progressive stages of devotion in Chapter 12 and the qualities that make a devotee dear to Kṛṣṇa.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Stages: 12.8 fix the mind and intelligence on Kṛṣṇa (you will live in Him); 12.9 if not, follow regulative principles (develops desire to attain Him); 12.10 if not, work for Him; 12.11 if not, give up the fruits of all work; 12.12 if not, cultivate knowledge. But meditation is better than knowledge, and renunciation of fruits better than meditation, as it brings peace. Qualities (12.13–20): towards oneself, free from false ego and "mine"; towards others, non-envious, a kind friend to all, causing no one difficulty; in circumstances, equal in joy and sorrow, honour and dishonour, content, pure, expert; towards the Lord, mind and intelligence fixed on Him, with faith. These come only from unalloyed devotional service.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Why is bhakti called the most confidential knowledge (9.2)? Explain its qualities.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Rāja-vidyā (king of knowledge), rāja-guhyam (king of secrets: beyond soul/body knowledge to the Lord's own pastimes), pavitram (purest: destroys all sin, even kūṭa and bīja; needs no prior qualification), uttamam (transcendental), pratyakṣāvagamam (directly perceived: satisfaction comes at once, like a hungry man eating), dharmyam (perfection of religion), su-sukham (joyful), kartum avyayam (everlasting: nothing is lost and it continues after liberation). Only the non-envious and faithful can hear it. 9.22 and 9.29: Kṛṣṇa is equal to all yet returns special love to His devotees, carrying what they lack and preserving what they have.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Distinguish karma-yoga and bhakti-yoga, with examples.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>In karma-yoga one works within one's varṇa (business, war) with personal desires still present, but offers the activity to please the Lord; remembrance of Him while working is weak and one is still in the modes. In bhakti-yoga the varṇa constraints don't apply: one simply does whatever is most pleasing to the Lord, with very strong remembrance, and gradually rises above the modes (14.26). With good association one can start directly with bhakti: Vālmīki the dacoit became the author of the Rāmāyaṇa through Nārada's association; Dhruva, starting with a desire for a kingdom, was purified through Nārada's guidance.</p></div></div>
+
+  <h3 id="ex-mix" data-toc="Common mix-ups">Common mix-ups</h3>
+  <div class="mix">
+    <div><b>Karma-kāṇḍa ≠ karma-yoga.</b> Karma-kāṇḍa is for enjoyment; karma-yoga offers the fruits to God.</div>
+    <div><b>Jñāna-yoga is Chapter 4; aṣṭāṅga is Chapter 6; karma-yoga is Chapters 3 and 5.</b></div>
+    <div><b>12.12 order:</b> knowledge &lt; meditation &lt; renunciation of fruits. Renunciation is best of these three because it brings peace.</div>
+    <div><b>9.29 vs 9.22:</b> Kṛṣṇa is equal to all (9.29), yet specially cares for devotees (9.22). Both are true.</div>
+    <div><b>Samādhi ≠ just sitting.</b> Arjuna fighting in full Kṛṣṇa consciousness was in samādhi.</div>
+    <div><b>Yoga ≠ merging.</b> Yoga reconnects; the soul stays an individual servant.</div>
+  </div>
+
+  <p class="footer-note">Built from your handwritten notes (Yoga lectures, 4–22 Apr), the course slide decks "Yoga", "Yoga: Science of Relationship with the Supreme Lord", "Most Confidential Knowledge (Ch 9)", "Qualities which endear one to Kṛṣṇa (Ch 12)" and "Supreme Personality of Godhead" (Lord's descent), and <i>Bhagavad-gītā As It Is</i>. Verse meanings are in simple words for study; check the book for Prabhupāda's exact translation before quoting it. Previous: <b>Universal Form &amp; Time</b> · Next: <b>Conclusion</b>.</p>
+</section>
+
+  </main>
+</div>
+<script>
+(function(){
+  // Collapse the contents rail by default on narrow screens.
+  var rail = document.getElementById('rail');
+  if (window.matchMedia('(max-width: 980px)').matches) rail.removeAttribute('open');
+  // Highlight the section being read.
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    for (var i=0;i<targets.length;i++){ if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  // Self-test mode: hide model answers until revealed.
+  var btn = document.getElementById('quizToggle');
+  if (btn){
+    btn.addEventListener('click', function(){
+      var on = document.body.classList.toggle('quiz');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Show all answers' : 'Hide answers (self-test)';
+      document.querySelectorAll('.qa.open').forEach(function(q){ q.classList.remove('open'); });
+    });
+  }
+  document.querySelectorAll('.qa .reveal').forEach(function(b){
+    b.addEventListener('click', function(){ b.closest('.qa').classList.add('open'); });
+  });
+})();
+</script>
+</body>
+</html>

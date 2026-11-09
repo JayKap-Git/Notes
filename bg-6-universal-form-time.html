@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Form &amp; Time (Gita Lecture 28)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: indigo ink on cool paper, saffron for verses, peacock teal for Hinglish explanations.
+   Layout: sticky contents rail on the left, one ~70ch reading column on the right. */
+:root{
+  --paper:#f5f6fa; --panel:#ffffff; --ink:#1b1f3a; --muted:#565c76; --rule:#dcdfeb;
+  --saffron:#a9520a; --saffron-fill:#e8892d; --saffron-tint:#fcf1e5;
+  --peacock:#0d6a70; --peacock-tint:#e4f2f2;
+  --punya:#8a6500; --punya-tint:#fbf3d9;
+  --papa:#9b2c2c; --papa-tint:#fbe9e7;
+  --font-display:"Alegreya", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --measure:70ch; --radius:10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+    --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+    --peacock:#6fcfd2; --peacock-tint:#122d30;
+    --punya:#e8c35a; --punya-tint:#2b2614;
+    --papa:#f19a92; --papa-tint:#331c1f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+  --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+  --peacock:#6fcfd2; --peacock-tint:#122d30;
+  --punya:#e8c35a; --punya-tint:#2b2614;
+  --papa:#f19a92; --papa-tint:#331c1f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.62}
+a{color:var(--peacock)}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--saffron-fill); outline-offset:2px; border-radius:4px}
+h1,h2,h3,h4{font-family:var(--font-display); line-height:1.2; text-wrap:balance; margin:0}
+h2{font-size:1.75rem; margin-top:2.6rem; padding-top:.4rem}
+h3{font-size:1.32rem; margin-top:2rem}
+h4{font-size:1.08rem; margin-top:1.2rem; font-family:var(--font-body); font-weight:700}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem; margin:.6rem 0}
+li{margin:.25rem 0}
+strong{font-weight:700}
+.sk{font-family:var(--font-display); font-style:italic}
+
+/* ---------- page frame ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--panel)}
+.masthead-inner{max-width:1180px; margin:0 auto; padding:28px 20px 24px}
+.eyebrow{font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--saffron); font-weight:700}
+.masthead h1{font-size:clamp(2.2rem, 5vw, 3.2rem); margin:.3rem 0 .4rem}
+.masthead .lede{max-width:var(--measure); color:var(--muted); margin:0}
+.lecture-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:.92rem; color:var(--muted)}
+.lecture-meta b{color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{display:inline-block; font-size:.86rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--saffron); color:var(--saffron); text-decoration:none; background:var(--panel); font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--saffron-tint)}
+
+.frame{max-width:1180px; margin:0 auto; padding:0 20px 80px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:44px}
+.rail{position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; padding:24px 0 24px}
+.rail summary{font-weight:700; cursor:pointer; list-style:none; font-size:.9rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.rail summary::-webkit-details-marker{display:none}
+.toc{list-style:none; padding:0; margin:10px 0 0; font-size:.93rem}
+.toc li{margin:0}
+.toc a{display:block; padding:4px 10px; border-left:2px solid var(--rule); color:var(--muted); text-decoration:none; line-height:1.35}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink); border-left-color:var(--saffron-fill); font-weight:600}
+.toc .lvl2>a{font-weight:700; color:var(--ink); margin-top:10px}
+.toc .lvl3>a{padding-left:20px; font-size:.88rem}
+main{min-width:0; padding-top:8px}
+main > section, main > .flow{max-width:var(--measure)}
+.wide{max-width:none}
+
+@media (max-width: 980px){
+  .frame{grid-template-columns:1fr; gap:0}
+  .rail{position:static; max-height:none; padding:14px 0 0; border-bottom:1px solid var(--rule)}
+  .rail:not([open]) .toc{display:none}
+}
+
+/* ---------- lecture band ---------- */
+.lecture-band{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2.8rem; padding:14px 18px; background:var(--ink); color:var(--paper); border-radius:var(--radius)}
+.lecture-band h2{margin:0; padding:0; font-size:1.55rem; color:inherit}
+.lecture-band .when{font-size:.9rem; opacity:.85}
+
+/* ---------- verse card ---------- */
+.verse{background:var(--panel); border:1px solid var(--rule); border-left:5px solid var(--saffron-fill); border-radius:var(--radius); padding:16px 20px; margin:1.1rem 0}
+.verse .ref{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; color:var(--saffron); font-size:.92rem; letter-spacing:.03em}
+.verse .ref span{font-weight:600; color:var(--muted); letter-spacing:0}
+.verse .tr{font-family:var(--font-display); font-style:italic; font-size:1.12rem; line-height:1.5; margin:.6rem 0; color:var(--ink)}
+.verse .tr span{display:block}
+.verse .meaning{margin:.5rem 0 .2rem}
+.verse .meaning::before{content:"Meaning  "; font-weight:700; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.words{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:.86rem}
+.words span{background:var(--saffron-tint); border-radius:6px; padding:2px 8px}
+.words i{font-family:var(--font-display)}
+
+/* ---------- callouts ---------- */
+.hing, .eg, .key, .purport{border-radius:var(--radius); padding:12px 16px; margin:1rem 0}
+.hing{background:var(--peacock-tint); border:1px solid color-mix(in srgb, var(--peacock) 30%, transparent)}
+.label{display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px}
+.hing .label{color:var(--peacock)}
+.eg{background:var(--panel); border:1px dashed var(--rule)}
+.eg .label{color:var(--muted)}
+.key{background:var(--saffron-tint); border-left:4px solid var(--saffron-fill)}
+.key .label{color:var(--saffron)}
+.purport{background:var(--panel); border:1px solid var(--rule)}
+.purport .label{color:var(--muted)}
+.hing p:first-of-type, .eg p:first-of-type, .key p:first-of-type, .purport p:first-of-type{margin-top:0}
+.hing p:last-child, .eg p:last-child, .key p:last-child, .purport p:last-child{margin-bottom:0}
+.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:1px 7px; border-radius:4px; margin-left:6px; vertical-align:middle; letter-spacing:.03em}
+.tag.class{background:var(--ink); color:var(--paper)}
+.tag.extra{border:1px solid var(--muted); color:var(--muted)}
+
+/* ---------- cards & tables ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:1rem 0}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:14px 16px}
+.card h4{margin:0 0 .3rem}
+.card p{margin:.35rem 0; font-size:.96rem}
+.card.punya{border-top:4px solid var(--punya)} .card.punya h4{color:var(--punya)}
+.card.papa{border-top:4px solid var(--papa)} .card.papa h4{color:var(--papa)}
+.card.akarma{border-top:4px solid var(--peacock)} .card.akarma h4{color:var(--peacock)}
+.card .num{font-family:var(--font-display); font-size:1.5rem; color:var(--saffron); line-height:1}
+.tbl{overflow-x:auto; margin:1rem 0; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--rule)}
+th{font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:color-mix(in srgb, var(--paper) 60%, var(--panel))}
+tr:last-child td{border-bottom:0}
+td.v{white-space:nowrap; font-weight:700; color:var(--saffron); font-variant-numeric:tabular-nums}
+
+/* ---------- diagrams ---------- */
+figure{margin:1.2rem 0}
+.diagram{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px; overflow-x:auto}
+.diagram svg{display:block; width:100%; height:auto; min-width:520px}
+figcaption{font-size:.88rem; color:var(--muted); margin-top:6px}
+svg text{font-family:var(--font-body); fill:var(--ink)}
+svg .t-muted{fill:var(--muted)}
+svg .t-sk{font-family:var(--font-display); font-style:italic}
+svg .box{fill:var(--panel); stroke:var(--rule); stroke-width:1.5}
+svg .box-s{fill:var(--saffron-tint); stroke:var(--saffron-fill); stroke-width:1.5}
+svg .box-p{fill:var(--peacock-tint); stroke:var(--peacock); stroke-width:1.5}
+svg .box-r{fill:var(--papa-tint); stroke:var(--papa); stroke-width:1.5}
+svg .box-g{fill:var(--punya-tint); stroke:var(--punya); stroke-width:1.5}
+svg .box-ink{fill:var(--ink)}
+svg .t-inv{fill:var(--paper)}
+svg .ln{stroke:var(--muted); stroke-width:1.6; fill:none}
+svg .ln-s{stroke:var(--saffron-fill); stroke-width:2; fill:none}
+svg .ln-p{stroke:var(--peacock); stroke-width:2; fill:none}
+svg .ah{fill:var(--muted)} svg .ah-s{fill:var(--saffron-fill)} svg .ah-p{fill:var(--peacock)}
+
+/* ladder */
+.ladder{list-style:none; padding:0; margin:1rem 0; display:grid; gap:6px}
+.ladder li{display:flex; align-items:center; gap:12px; margin:0; background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:7px 12px}
+.ladder li b{min-width:9.5rem}
+.ladder li span{color:var(--muted); font-size:.93rem}
+.ladder li.top{border-color:var(--peacock); background:var(--peacock-tint)}
+
+/* ---------- exam corner ---------- */
+.exam{border-top:3px double var(--rule); margin-top:3rem}
+.exam-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:1rem 0}
+button.toggle{font:inherit; font-weight:600; font-size:.92rem; padding:7px 14px; border-radius:999px; border:1px solid var(--peacock); background:var(--panel); color:var(--peacock); cursor:pointer}
+button.toggle[aria-pressed="true"]{background:var(--peacock); color:var(--panel)}
+.qa{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px 16px; margin:.8rem 0}
+.qa .q{font-weight:700}
+.qa .q small{font-weight:600; color:var(--saffron); margin-right:6px}
+.qa .a{margin-top:.5rem; padding-top:.5rem; border-top:1px solid var(--rule)}
+.qa .a p:first-child{margin-top:0}
+.qa .reveal{display:none; font:inherit; font-size:.88rem; margin-top:.5rem; border:0; background:none; color:var(--peacock); cursor:pointer; padding:0; font-weight:600}
+body.quiz .qa .a{display:none}
+body.quiz .qa .reveal{display:inline-block}
+body.quiz .qa.open .a{display:block}
+.mix{display:grid; grid-template-columns:1fr; gap:10px}
+.mix div{background:var(--panel); border:1px solid var(--rule); border-left:4px solid var(--papa); border-radius:8px; padding:10px 14px}
+.footer-note{margin-top:3rem; font-size:.88rem; color:var(--muted); max-width:var(--measure)}
+@media print{
+  .rail, .exam-tools, .qa .reveal{display:none !important}
+  .frame{display:block}
+  body{background:#fff}
+  .verse, .card, .qa, .diagram{break-inside:avoid}
+  body.quiz .qa .a{display:block}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Bhagavad-gītā As It Is · Lecture 28 · Page 4 of 6</div>
+    <h1>Universal Form &amp; Time</h1>
+    <p class="lede">Kṛṣṇa's opulence (Chapter 10), the four essential verses of the Gītā, why Arjuna asked to see the universal form (Chapter 11), and Kṛṣṇa as all-devouring time.</p>
+    <div class="lecture-meta">
+      <span><b>Lecture 28</b> · notes of 3 Apr · opens with a recap of the course so far</span>
+    </div>
+    <nav class="chips" aria-label="Verses in this lecture">
+      <a class="chip" href="#v10-8">10.8–11</a>
+      <a class="chip" href="#v10-12">10.12–13</a>
+      <a class="chip" href="#vibhuti">10.17–42</a>
+      <a class="chip" href="#v11-3">11.3–9</a>
+      <a class="chip" href="#v11-12">11.10–18</a>
+      <a class="chip" href="#v11-32">11.32</a>
+      <a class="chip" href="#v15-15">15.15</a>
+    </nav>
+
+  </div>
+</header>
+<div class="frame">
+  <details class="rail" id="rail" open>
+    <summary>Contents</summary>
+    <ul class="toc" id="toc">
+      <li class="lvl2"><a href="#l28">Lecture 28 · Universal form &amp; time</a></li>
+      <li class="lvl3"><a href="#recap">Recap: the course so far</a></li>
+      <li class="lvl3"><a href="#position">Bg 10.1–3 · Kṛṣṇa&#x27;s position</a></li>
+      <li class="lvl3"><a href="#v10-8">Bg 10.8–11 · The four essential verses</a></li>
+      <li class="lvl3"><a href="#v10-12">Bg 10.12–13 · Arjuna accepts</a></li>
+      <li class="lvl3"><a href="#vibhuti">Bg 10.17–42 · Vibhūti-yoga</a></li>
+      <li class="lvl3"><a href="#v11-3">Bg 11.3–9 · Why Arjuna asked</a></li>
+      <li class="lvl3"><a href="#v11-12">Bg 11.10–18 · What Arjuna saw</a></li>
+      <li class="lvl3"><a href="#v11-32">Bg 11.32 · Kāla, time</a></li>
+      <li class="lvl3"><a href="#v15-15">Bg 15.15 · In every heart</a></li>
+      <li class="lvl2"><a href="#exam">Exam corner</a></li>
+      <li class="lvl3"><a href="#ex-defs">Definitions</a></li>
+      <li class="lvl3"><a href="#ex-lists">Lists to memorise</a></li>
+      <li class="lvl3"><a href="#ex-recall">Verse quick-recall</a></li>
+      <li class="lvl3"><a href="#ex-qa">Practice questions</a></li>
+      <li class="lvl3"><a href="#ex-mix">Common mix-ups</a></li>
+    </ul>
+  </details>
+  <main id="top">
+
+<section class="flow">
+  <div class="key"><span class="label">The lecture in one line</span>
+    <p>Kṛṣṇa is the source of everything (10.8), so the wise worship Him, and He guides them from within (10.9–11) → everything extraordinary in the world is just a spark of His opulence (10.41–42) → Arjuna sees it all at once in the universal form (Ch 11) → including Kṛṣṇa as <b>time</b>, which destroys everything created (11.32) → yet He sits in every heart as the friend who gives memory, knowledge and even forgetfulness (15.15).</p>
+  </div>
+</section>
+
+<div class="lecture-band"><h2 id="l28" data-toc="Lecture 28 · Universal form & time">Lecture 28: Opulence, the universal form and time</h2><span class="when">Notes dated 3 Apr</span></div>
+
+<section>
+  <h3 id="recap" data-toc="Recap: the course so far">Recap at the start of the lecture: the course so far</h3>
+  <p>Your notes open this lecture with a recap. It's worth knowing because it reappears in the Conclusion.</p>
+  <ol>
+    <li><b>Vyāsadeva's documentation:</b> the Vedic knowledge was compiled and written down by Śrīla Vyāsadeva.</li>
+    <li><b>The unique position of the Gītā:</b> it is the essence of the Vedas. Like a small seed carrying the potency of a whole big tree. The milkman–milk–cow analogy from the Gītā-māhātmya: the Upaniṣads are the cows, Kṛṣṇa is the milkman, Arjuna is the calf, and the Gītā is the nectar-milk.</li>
+    <li><b>The Gītā presents the science of relationship with God.</b></li>
+    <li><b>Ways of gaining knowledge:</b> <i>pratyakṣa</i> (direct sense perception), <i>anumāna</i> (inference), <i>śabda</i> (hearing from authority).</li>
+    <li><b>Four defects of pratyakṣa:</b> imperfect senses · illusion · tendency to commit mistakes · cheating propensity. So sense-based knowledge can't reach the Absolute.</li>
+    <li>"Modern" does not necessarily mean "scientific".</li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Chapter</th><th>Topic</th><th>Chapter</th><th>Topic</th></tr></thead>
+    <tbody>
+      <tr><td class="v">1</td><td>Observing the armies</td><td class="v">11</td><td>The universal form</td></tr>
+      <tr><td class="v">3, 5</td><td>Karma-yoga</td><td class="v">12</td><td>Bhakti-yoga</td></tr>
+      <tr><td class="v">4</td><td>Jñāna-yoga</td><td class="v">14</td><td>Three modes of material nature</td></tr>
+      <tr><td class="v">6</td><td>Aṣṭāṅga-yoga</td><td class="v">16</td><td>Divine and demoniac natures</td></tr>
+      <tr><td class="v">8</td><td>Attaining the Supreme</td><td class="v">7–11</td><td>Also the foundation of bhakti-yoga</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards">
+    <div class="card"><h4>Sanātana dharma</h4><p>The jīva is <i>sanātana</i> (eternal), and Īśvara is also sanātana. So reviving the eternal relationship between jīva and Īśvara is called <b>sanātana dharma</b>. Its four things: satya, dayā, tapa, śauca (see page 3).</p></div>
+    <div class="card"><h4>Desire &amp; deserve</h4><p>The best desire: to get free from the cycle of birth and death. And remember: <b>the three modes are a snug prison</b>, comfortable enough that we don't want to leave.</p></div>
+    <div class="card"><h4>Key verse sets</h4><p><b>10.8–11</b>: the four essential verses (catuḥ-ślokī) · <b>18.65–66</b>: the essence and conclusion of the Gītā · <b>10.12–13</b>: Arjuna's prayers to Kṛṣṇa.</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="position" data-toc="Bg 10.1–3 · Kṛṣṇa's position">Bg 10.1–3: Kṛṣṇa's position (slides)</h3>
+  <p>10.1: "Listen again, mighty-armed one. Because you are dear to Me, I'll tell you something even better, for your benefit." The slide paraphrases it: I'll give you more detailed knowledge; hear again, and don't make a mistake this time.</p>
+  <div class="verse">
+    <div class="ref">BG 10.3</div>
+    <p class="tr"><span>yo mām ajam anādiṁ ca</span><span>vetti loka-maheśvaram</span><span>asammūḍhaḥ sa martyeṣu</span><span>sarva-pāpaiḥ pramucyate</span></p>
+    <p class="meaning">Whoever knows Me as unborn, beginningless, and the great Lord of all the worlds is undeluded among mortals and freed from all sins.</p>
+  </div>
+  <ul>
+    <li><b>Source of everything; no one can know Him on their own</b> (10.2: neither the demigods nor the great sages know His origin, since He is their source). The created can't know the creator.</li>
+    <li><b>How to know Him?</b> Only if He reveals Himself. Otherwise even Brahmā and Śiva can't know Him.</li>
+    <li>Knowing Him as <b>unborn, beginningless and Lord of all worlds</b> makes one undeluded, free from sin, and an <i>ananya-bhakta</i> (exclusive devotee).</li>
+  </ul>
+</section>
+
+<section>
+  <h3 id="v10-8" data-toc="Bg 10.8–11 · The four essential verses">Bg 10.8–11: the four essential verses (catuḥ-ślokī Gītā)</h3>
+  <p>The slides say: <b>the whole Gītā has to be seen in the light of these four verses.</b></p>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 150" role="img" aria-labelledby="u1t">
+        <title id="u1t">The flow of the four essential verses</title>
+        <defs><marker id="u1m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-s" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="box-s" x="10" y="30" width="148" height="86" rx="10"/><text x="84" y="58" text-anchor="middle" font-weight="700" font-size="15">10.8</text><text x="84" y="80" text-anchor="middle" font-size="13">Know Him as</text><text x="84" y="98" text-anchor="middle" font-size="13">the source</text>
+        <line class="ln-s" x1="158" y1="73" x2="180" y2="73" marker-end="url(#u1m)"/>
+        <rect class="box-s" x="182" y="30" width="148" height="86" rx="10"/><text x="256" y="58" text-anchor="middle" font-weight="700" font-size="15">10.9</text><text x="256" y="80" text-anchor="middle" font-size="13">Mind, life and</text><text x="256" y="98" text-anchor="middle" font-size="13">talk fixed on Him</text>
+        <line class="ln-s" x1="330" y1="73" x2="352" y2="73" marker-end="url(#u1m)"/>
+        <rect class="box-s" x="354" y="30" width="148" height="86" rx="10"/><text x="428" y="58" text-anchor="middle" font-weight="700" font-size="15">10.10</text><text x="428" y="80" text-anchor="middle" font-size="13">He gives the</text><text x="428" y="98" text-anchor="middle" font-size="13">intelligence</text>
+        <line class="ln-s" x1="502" y1="73" x2="524" y2="73" marker-end="url(#u1m)"/>
+        <rect class="box-p" x="526" y="30" width="148" height="86" rx="10"/><text x="600" y="58" text-anchor="middle" font-weight="700" font-size="15">10.11</text><text x="600" y="80" text-anchor="middle" font-size="13">Lamp of knowledge</text><text x="600" y="98" text-anchor="middle" font-size="13">removes darkness</text>
+      </svg>
+    </div>
+  </figure>
+  <div class="verse">
+    <div class="ref">BG 10.8 <span>in your list (Ch 10)</span></div>
+    <p class="tr"><span>ahaṁ sarvasya prabhavo</span><span>mattaḥ sarvaṁ pravartate</span><span>iti matvā bhajante māṁ</span><span>budhā bhāva-samanvitāḥ</span></p>
+    <p class="meaning">I am the origin of everything, spiritual and material; everything comes from Me. The wise, knowing this, worship Me with all their heart.</p>
+  </div>
+  <p><b>Slide:</b> to worship God we must know who God is. Those who know, worship Him.</p>
+  <div class="verse">
+    <div class="ref">BG 10.9</div>
+    <p class="tr"><span>mac-cittā mad-gata-prāṇā</span><span>bodhayantaḥ parasparam</span><span>kathayantaś ca māṁ nityaṁ</span><span>tuṣyanti ca ramanti ca</span></p>
+    <p class="meaning">Their minds rest in Me, their lives are given to Me; they enlighten one another and always talk about Me, and from this they feel deep satisfaction and joy.</p>
+  </div>
+  <p><b>Slide:</b> this is what it means to worship Kṛṣṇa, and the whole Gītā summarised in one verse: ① thoughts always dwell on Him ② life fully devoted to Him ③ great satisfaction and bliss from talking about Him with other devotees.</p>
+  <div class="verse">
+    <div class="ref">BG 10.10</div>
+    <p class="tr"><span>teṣāṁ satata-yuktānāṁ</span><span>bhajatāṁ prīti-pūrvakam</span><span>dadāmi buddhi-yogaṁ taṁ</span><span>yena mām upayānti te</span></p>
+    <p class="meaning">To those always engaged in worshipping Me with love, I give the understanding by which they can come to Me.</p>
+  </div>
+  <p><b>Slide:</b> it is very, very hard to know what the Lord wants in a particular situation. Here He promises to give that intelligence to whoever engages as in 10.9.</p>
+  <div class="verse">
+    <div class="ref">BG 10.11</div>
+    <p class="tr"><span>teṣām evānukampārtham</span><span>aham ajñāna-jaṁ tamaḥ</span><span>nāśayāmy ātma-bhāva-stho</span><span>jñāna-dīpena bhāsvatā</span></p>
+    <p class="meaning">Out of special compassion for them, I, living in their hearts, destroy the darkness born of ignorance with the shining lamp of knowledge.</p>
+  </div>
+  <p><b>Slide:</b> for such people Kṛṣṇa is very, very benevolent (<i>anukampā</i>). He removes the ignorance in their hearts by giving knowledge of their relationship with Him. Other yogīs don't get this help because they don't ask Kṛṣṇa for it.</p>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Chaar steps yaad rakho: <b>jaano</b> (10.8: sab Kṛṣṇa se aaya) → <b>lag jao</b> (10.9: mann, jeevan, baatein unhi mein) → <b>woh buddhi denge</b> (10.10) → <b>woh andar ka andhera hata denge</b> (10.11). Pehla step hamara, baaki kaam Kṛṣṇa khud karte hain.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v10-12" data-toc="Bg 10.12–13 · Arjuna accepts">Bg 10.12–13: Arjuna's prayers</h3>
+  <div class="verse">
+    <div class="ref">BG 10.12–13 <span>in your list (Ch 10)</span></div>
+    <p class="tr"><span>paraṁ brahma paraṁ dhāma · pavitraṁ paramaṁ bhavān</span><span>puruṣaṁ śāśvataṁ divyam · ādi-devam ajaṁ vibhum</span><span>āhus tvām ṛṣayaḥ sarve · devarṣir nāradas tathā</span><span>asito devalo vyāsaḥ · svayaṁ caiva bravīṣi me</span></p>
+    <p class="meaning">Arjuna said: You are the Supreme Brahman, the supreme abode, the supreme purifier; the eternal, divine Person, the original God, unborn and all-pervading. All the sages say so, Nārada, Asita, Devala and Vyāsa, and now You Yourself are telling me.</p>
+  </div>
+  <p>Arjuna accepts Kṛṣṇa's position on two grounds: the great authorities in disciplic succession (Nārada, Asita, Devala, Vyāsa), and Kṛṣṇa's own words. This is <i>śabda</i>, knowledge from authority, from the recap.</p>
+</section>
+
+<section>
+  <h3 id="vibhuti" data-toc="Bg 10.17–42 · Vibhūti-yoga">Bg 10.17–42: vibhūti-yoga, Kṛṣṇa's opulences</h3>
+  <p><b>Vibhūti</b> = wherever there is an extraordinary manifestation of the Lord's opulence. Arjuna asks (10.17): "How should I think of You? In which forms should I meditate on You?" (Your notes: verses 10.19–28, "remember all".)</p>
+  <ul>
+    <li><b>10.19:</b> "I'll tell you only the prominent ones, because My opulences are limitless."</li>
+    <li><b>10.20 (the first vibhūti):</b> "I am the Supersoul seated in the hearts of all beings; I am the beginning, middle and end of all beings." (Beginning = creation of the material world.)</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Among…</th><th>Kṛṣṇa is…</th><th>Verse</th></tr></thead>
+    <tbody>
+      <tr><td class="v">1</td><td>All beings</td><td>The Self (Supersoul) in the heart</td><td class="v">10.20</td></tr>
+      <tr><td class="v">2</td><td>All beings</td><td>The beginning, middle and end</td><td class="v">10.20</td></tr>
+      <tr><td class="v">3</td><td>Ādityas (sons of Aditi)</td><td>Viṣṇu (Vāmanadeva)</td><td class="v">10.21</td></tr>
+      <tr><td class="v">4</td><td>Lights</td><td>The radiant sun</td><td class="v">10.21</td></tr>
+      <tr><td class="v">5</td><td>Maruts (wind gods)</td><td>Marīci</td><td class="v">10.21</td></tr>
+      <tr><td class="v">6</td><td>Stars</td><td>The moon</td><td class="v">10.21</td></tr>
+      <tr><td class="v">7</td><td>Vedas</td><td>Sāma Veda (musical)</td><td class="v">10.22</td></tr>
+      <tr><td class="v">8</td><td>Demigods</td><td>Indra (king of the administrators)</td><td class="v">10.22</td></tr>
+      <tr><td class="v">9</td><td>Senses</td><td>The mind</td><td class="v">10.22</td></tr>
+      <tr><td class="v">10</td><td>Living beings</td><td>Consciousness, the living force</td><td class="v">10.22</td></tr>
+      <tr><td class="v">11</td><td>Rudras</td><td>Lord Śiva</td><td class="v">10.23</td></tr>
+      <tr><td class="v">12</td><td>Yakṣas &amp; Rākṣasas</td><td>Kuvera, lord of wealth</td><td class="v">10.23</td></tr>
+      <tr><td class="v">13</td><td>Vasus</td><td>Fire (Agni)</td><td class="v">10.23</td></tr>
+      <tr><td class="v">14</td><td>Mountains</td><td>Meru</td><td class="v">10.23</td></tr>
+      <tr><td class="v">15</td><td>Priests</td><td>Bṛhaspati, the chief</td><td class="v">10.24</td></tr>
+      <tr><td class="v">16</td><td>Generals</td><td>Skanda (Kārttikeya), lord of war</td><td class="v">10.24</td></tr>
+      <tr><td class="v">17</td><td>Bodies of water</td><td>The ocean</td><td class="v">10.24</td></tr>
+      <tr><td class="v">18</td><td>Great sages</td><td>Bhṛgu</td><td class="v">10.25</td></tr>
+      <tr><td class="v">19</td><td>Vibrations</td><td>The transcendental oṁ</td><td class="v">10.25</td></tr>
+      <tr><td class="v">20</td><td>Sacrifices</td><td>Chanting the holy names (japa)</td><td class="v">10.25</td></tr>
+      <tr><td class="v">21</td><td>Immovable things</td><td>The Himālayas</td><td class="v">10.25</td></tr>
+      <tr><td class="v">22</td><td>Trees</td><td>The holy fig (aśvattha); your notes say banyan</td><td class="v">10.26</td></tr>
+      <tr><td class="v">23</td><td>Sages among demigods</td><td>Nārada</td><td class="v">10.26</td></tr>
+      <tr><td class="v">24</td><td>Gandharvas</td><td>Citraratha</td><td class="v">10.26</td></tr>
+      <tr><td class="v">25</td><td>Perfected beings</td><td>The sage Kapila</td><td class="v">10.26</td></tr>
+      <tr><td class="v">26</td><td>Horses</td><td>Uccaiḥśravā (rose from the churning of the ocean)</td><td class="v">10.27</td></tr>
+      <tr><td class="v">27</td><td>Elephants</td><td>Airāvata</td><td class="v">10.27</td></tr>
+      <tr><td class="v">28</td><td>Men</td><td>The monarch</td><td class="v">10.27</td></tr>
+      <tr><td class="v">29</td><td>Weapons</td><td>The thunderbolt (vajra)</td><td class="v">10.28</td></tr>
+      <tr><td class="v">30</td><td>Cows / procreators / serpents</td><td>Surabhi (Kāmadhenu) / Kandarpa, god of love / Vāsuki</td><td class="v">10.28</td></tr>
+    </tbody>
+  </table></div>
+  <div class="purport"><span class="label">A few more from 10.29–39 <span class="tag extra">added</span></span>
+    <p>Among the Daityas, Prahlāda · among subduers, time · among beasts, the lion · among birds, Garuḍa (10.30) · among wielders of weapons, Rāma · among rivers, the Gaṅgā (10.31) · of sciences, the science of the self (10.32) · of letters, "A" (10.33) · of the Pāṇḍavas, Arjuna; of sages, Vyāsa (10.37) · the seed of all existences (10.39).</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>How the chapter ends</th></tr></thead>
+    <tbody>
+      <tr><td class="v">10.40</td><td>There is no end to My divine manifestations; what I've told you is just an indication.</td></tr>
+      <tr><td class="v">10.41</td><td>Whatever is opulent, beautiful or glorious, know it springs from <b>just a spark</b> of My splendour.</td></tr>
+      <tr><td class="v">10.42</td><td>But why all this detail, Arjuna? With <b>a single fragment of Myself</b> I pervade and support this entire universe.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Vibhūti ka use: jab bhi kuch amazing dikhe (sun, Himālaya, ocean, ek great leader), toh yaad karo ki yeh Kṛṣṇa ki <b>ek chingari</b> hai (10.41). Isse har cheez Kṛṣṇa ki yaad dilaane wali ban jaati hai. Aur 10.42: yeh poora universe bhi unka sirf ek ansh hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v11-3" data-toc="Bg 11.3–9 · Why Arjuna asked">Bg 11.3–9: why did Arjuna ask to see the universal form?</h3>
+  <div class="verse">
+    <div class="ref">BG 11.3 – 11.4 <span>in your list (Ch 11)</span></div>
+    <p class="tr"><span>evam etad yathāttha tvam · ātmānaṁ parameśvara</span><span>draṣṭum icchāmi te rūpam · aiśvaraṁ puruṣottama</span><span>manyase yadi tac chakyaṁ · mayā draṣṭum iti prabho</span><span>yogeśvara tato me tvaṁ · darśayātmānam avyayam</span></p>
+    <p class="meaning">Supreme Lord, You are exactly as You have described Yourself. Still, I want to see Your majestic form, how You have entered this cosmic manifestation. If You think I am able to see it, master of all mystic power, please show me that unlimited universal self.</p>
+  </div>
+  <p><b>It's not that he didn't trust Kṛṣṇa.</b> Your notes give three reasons:</p>
+  <div class="cards">
+    <div class="card"><div class="num">1</div><h4>To prevent cheating in the future</h4><p>So that no one can later claim "I am God" without proof. Anyone who claims to be God should be able to show the universal form.</p></div>
+    <div class="card"><div class="num">2</div><h4>To relish the Lord's glory</h4><p>A devotee loves to see and hear about the Lord's greatness.</p></div>
+    <div class="card"><div class="num">3</div><h4>To establish Kṛṣṇa's supremacy</h4><p>It's not that Arjuna praises Kṛṣṇa because He's his friend. Kṛṣṇa <b>is actually God</b>, and now everyone can see it.</p></div>
+  </div>
+  <ul>
+    <li>Even as a small child, Kṛṣṇa showed the whole universe to Mother Yaśodā inside His mouth.</li>
+    <li>Not only Arjuna saw the universal form: Sañjaya, many demigods and others did too. Sañjaya was very qualified, a disciple of Vyāsadeva, as qualified as Arjuna.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td class="v">11.5</td><td>"See now My opulences: hundreds of thousands of varied, divine, many-coloured forms."</td></tr>
+      <tr><td class="v">11.6</td><td>"See the different manifestations of Ādityas, Vasus, Rudras, Aśvinī-kumāras…"</td></tr>
+      <tr><td class="v">11.7</td><td>"See everything at once, in one place, in this body of Mine."</td></tr>
+      <tr><td class="v">11.8</td><td>"You can't see Me with these eyes, so <b>I give you divine eyes</b>. Behold My mystic opulence."</td></tr>
+      <tr><td class="v">11.9</td><td>Sañjaya tells Dhṛtarāṣṭra: the Lord then displayed His universal form.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verse">
+    <div class="ref">BG 11.8</div>
+    <p class="tr"><span>na tu māṁ śakyase draṣṭum</span><span>anenaiva sva-cakṣuṣā</span><span>divyaṁ dadāmi te cakṣuḥ</span><span>paśya me yogam aiśvaram</span></p>
+    <p class="meaning">But you can't see Me with your own eyes. So I give you divine eyes. See My majestic yoga power.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v11-12" data-toc="Bg 11.10–18 · What Arjuna saw">Bg 11.10–18: what Arjuna saw, and how he responded</h3>
+  <ul>
+    <li><b>11.10–11:</b> unlimited mouths, unlimited eyes, wonderful sights, divine ornaments and weapons, garlands, fragrances; all-wondrous, unlimited, everywhere.</li>
+    <li><b>11.12:</b> if hundreds of thousands of suns rose in the sky at once, their light might resemble the effulgence of that form.</li>
+    <li><b>11.13:</b> Arjuna saw the whole universe, divided into many parts, in one place within the Lord's body.</li>
+  </ul>
+  <div class="verse">
+    <div class="ref">BG 11.14 <span>"very important" in your notes</span></div>
+    <p class="tr"><span>tataḥ sa vismayāviṣṭo</span><span>hṛṣṭa-romā dhanañjayaḥ</span><span>praṇamya śirasā devaṁ</span><span>kṛtāñjalir abhāṣata</span></p>
+    <p class="meaning">Then Arjuna, overwhelmed with wonder, his hair standing on end, bowed his head to the Lord and began to speak with folded hands.</p>
+  </div>
+  <p>Why "very important": this is the change in Arjuna's mood. Until now Kṛṣṇa was his friend and charioteer; now he bows with folded hands and offers prayers.</p>
+  <div class="verse">
+    <div class="ref">BG 11.18 <span>Arjuna's prayer · also in your Bhakti &amp; Conclusion lists</span></div>
+    <p class="tr"><span>tvam akṣaraṁ paramaṁ veditavyaṁ</span><span>tvam asya viśvasya paraṁ nidhānam</span><span>tvam avyayaḥ śāśvata-dharma-goptā</span><span>sanātanas tvaṁ puruṣo mato me</span></p>
+    <p class="meaning">You are the imperishable Supreme, the ultimate thing to be known; You are the final resting place of this universe; You are inexhaustible, the protector of eternal dharma, the eternal Person. This is my understanding.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v11-32" data-toc="Bg 11.32 · Kāla, time">Bg 11.32: Kṛṣṇa as time (kāla)</h3>
+  <div class="verse">
+    <div class="ref">BG 11.32 <span>in your list for L28</span></div>
+    <p class="tr"><span>śrī-bhagavān uvāca</span><span>kālo ’smi loka-kṣaya-kṛt pravṛddho</span><span>lokān samāhartum iha pravṛttaḥ</span><span>ṛte ’pi tvāṁ na bhaviṣyanti sarve</span><span>ye ’vasthitāḥ pratyanīkeṣu yodhāḥ</span></p>
+    <p class="meaning">The Lord said: I am Time, the great destroyer of worlds, and I have come here to destroy all these people. Even without you, all the soldiers on both sides (except you Pāṇḍavas) will be killed.</p>
+    <div class="words"><span><i>kālaḥ</i> · time</span><span><i>loka-kṣaya-kṛt</i> · destroyer of the worlds</span><span><i>samāhartum</i> · to destroy</span><span><i>ṛte api tvām</i> · even without you</span></div>
+  </div>
+  <div class="purport"><span class="label">11.33 · the next verse</span>
+    <p>"So get up and fight, win glory and enjoy the kingdom. They are already killed by My arrangement; you just be an instrument (<span class="sk">nimitta-mātram</span>)." This is the Karma page's "I am not the doer" (3.27, 18.13–16) in action.</p>
+  </div>
+  <ul>
+    <li><b>In the spiritual world there is no influence of kāla, karma or guṇa.</b> Get the right knowledge and be liberated.</li>
+    <li><b>Karma unfolds through time.</b> Time activates everything in the material world: reactions fructify when their time comes (the aprārabdha → prārabdha step from the Karma page).</li>
+    <li><b>Everything you see will be destroyed, for sure.</b> Anything created will be destroyed.</li>
+  </ul>
+  <div class="key"><span class="label">Destruction is also God's compassion (your notes)</span>
+    <p>The material body is destroyed with time, and with it the memory. Imagine remembering your previous lives: someone murdered you, you were a pig. You couldn't live this life properly. Forgetting is a mercy. And the lighter side from class: you think the tutorials will never end, or a fight seems endless, but time ends everything, the bad included.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v15-15" data-toc="Bg 15.15 · In every heart">Bg 15.15: Kṛṣṇa in every heart</h3>
+  <div class="verse">
+    <div class="ref">BG 15.15 <span>in your list for L28</span></div>
+    <p class="tr"><span>sarvasya cāhaṁ hṛdi sanniviṣṭo</span><span>mattaḥ smṛtir jñānam apohanaṁ ca</span><span>vedaiś ca sarvair aham eva vedyo</span><span>vedānta-kṛd veda-vid eva cāham</span></p>
+    <p class="meaning">I am seated in everyone's heart, and from Me come memory, knowledge and forgetfulness. I am the one to be known through all the Vedas; I am the compiler of Vedānta and the knower of the Vedas.</p>
+    <div class="words"><span><i>hṛdi sanniviṣṭaḥ</i> · seated in the heart</span><span><i>smṛtiḥ</i> · remembrance</span><span><i>jñānam</i> · knowledge</span><span><i>apohanam</i> · forgetfulness</span><span><i>vedyaḥ</i> · the one to be known</span></div>
+  </div>
+  <ul>
+    <li><b>Links to this lecture:</b> 10.20 (first vibhūti: "I am the Self in the heart of all beings"); 10.11 (He lights the lamp of knowledge from within); 11.32 (forgetting past lives is His arrangement too: <i>apohanam</i>).</li>
+    <li>Also used on the Karma page: the Supersoul is the fifth factor of action (18.14) and the best friend in the heart (5.29).</li>
+  </ul>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Yaad rehna bhi unse, gyaan bhi unse, aur bhool jaana bhi unse. Jo Kṛṣṇa time ban ke sab khatam karte hain, wahi dil mein dost ban ke rasta bhi dikhate hain. Dono roop ek hi Bhagavān ke hain: ek bahar (kāla), ek andar (Paramātmā).</p>
+  </div>
+</section>
+
+<!-- ======================= EXAM CORNER ======================= -->
+<section class="exam wide">
+  <h2 id="exam" data-toc="Exam corner">Exam corner</h2>
+
+  <h3 id="ex-defs" data-toc="Definitions">Definitions</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><b>Catuḥ-ślokī Gītā</b></td><td>The four essential verses, 10.8–11, in whose light the whole Gītā is understood.</td></tr>
+      <tr><td><b>Vibhūti</b></td><td>An extraordinary manifestation of the Lord's opulence (Ch 10: vibhūti-yoga).</td></tr>
+      <tr><td><b>Viśva-rūpa</b></td><td>The universal form shown to Arjuna in Chapter 11, seen with divine eyes (11.8).</td></tr>
+      <tr><td><b>Kāla</b></td><td>Time, Kṛṣṇa as destroyer of the worlds (11.32); one of the five subject matters of the Gītā.</td></tr>
+      <tr><td><b>Pratyakṣa / anumāna / śabda</b></td><td>Direct perception / inference / hearing from authority.</td></tr>
+      <tr><td><b>Sanātana dharma</b></td><td>Reviving the eternal relationship between the eternal jīva and the eternal Lord.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-lists" data-toc="Lists to memorise">Lists to memorise</h3>
+  <div class="cards">
+    <div class="card"><h4>Catuḥ-ślokī (10.8–11)</h4><p>Source of all · Mind and life in Him · He gives intelligence · Lamp of knowledge</p></div>
+    <div class="card"><h4>3 reasons Arjuna asked (11.3)</h4><p>Prevent future cheating · Relish the Lord's glory · Establish Kṛṣṇa's supremacy</p></div>
+    <div class="card"><h4>4 defects of sense perception</h4><p>Imperfect senses · Illusion · Committing mistakes · Cheating propensity</p></div>
+    <div class="card"><h4>3 ways of knowing</h4><p>Pratyakṣa · Anumāna · Śabda</p></div>
+    <div class="card"><h4>Kṛṣṇa in 10.3</h4><p>Unborn · Beginningless · Lord of all worlds</p></div>
+    <div class="card"><h4>From Him (15.15)</h4><p>Remembrance · Knowledge · Forgetfulness</p></div>
+  </div>
+
+  <h3 id="ex-recall" data-toc="Verse quick-recall">Verse quick-recall</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Opening words</th><th>Gist</th></tr></thead>
+    <tbody>
+      <tr><td class="v">10.8</td><td class="sk">ahaṁ sarvasya prabhavo</td><td>I am the source of everything; the wise worship Me.</td></tr>
+      <tr><td class="v">10.9</td><td class="sk">mac-cittā mad-gata-prāṇā</td><td>Devotees' minds and lives in Me; they talk of Me.</td></tr>
+      <tr><td class="v">10.10</td><td class="sk">teṣāṁ satata-yuktānāṁ</td><td>I give them the intelligence to come to Me.</td></tr>
+      <tr><td class="v">10.11</td><td class="sk">teṣām evānukampārtham</td><td>I destroy their darkness with the lamp of knowledge.</td></tr>
+      <tr><td class="v">10.12–13</td><td class="sk">paraṁ brahma paraṁ dhāma</td><td>Arjuna accepts Kṛṣṇa as the Supreme, citing the sages.</td></tr>
+      <tr><td class="v">10.41</td><td class="sk">yad yad vibhūtimat sattvaṁ</td><td>All glory is a spark of My splendour.</td></tr>
+      <tr><td class="v">10.42</td><td class="sk">atha vā bahunaitena</td><td>One fragment of Me pervades the universe.</td></tr>
+      <tr><td class="v">11.8</td><td class="sk">na tu māṁ śakyase draṣṭum</td><td>I give you divine eyes.</td></tr>
+      <tr><td class="v">11.18</td><td class="sk">tvam akṣaraṁ paramaṁ veditavyaṁ</td><td>Arjuna's prayer: You are the Supreme to be known.</td></tr>
+      <tr><td class="v">11.32</td><td class="sk">kālo ’smi loka-kṣaya-kṛt</td><td>I am time, destroyer of the worlds.</td></tr>
+      <tr><td class="v">15.15</td><td class="sk">sarvasya cāhaṁ hṛdi sanniviṣṭo</td><td>In every heart; memory, knowledge, forgetfulness from Me.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-qa" data-toc="Practice questions">Practice questions with model answers</h3>
+  <div class="exam-tools"><button class="toggle" id="quizToggle" type="button" aria-pressed="false">Hide answers (self-test)</button><span style="color:var(--muted);font-size:.9rem">Hide the answers, try each question, then reveal one at a time.</span></div>
+
+  <div class="qa"><div class="q"><small>Short</small>What is the catuḥ-ślokī Gītā? State its four verses briefly.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Bg 10.8–11, the four essential verses in whose light the whole Gītā should be seen. 10.8: Kṛṣṇa is the source of everything; the wise who know this worship Him. 10.9: their minds and lives are in Him; they enlighten each other and talk of Him with joy. 10.10: to such devotees He gives the intelligence to come to Him. 10.11: out of compassion He destroys the darkness of ignorance in their hearts with the lamp of knowledge.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>What is a vibhūti? Give five examples.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>A vibhūti is an extraordinary manifestation of the Lord's opulence. Examples: among lights He is the sun (10.21); of the Vedas, the Sāma Veda (10.22); of the senses, the mind (10.22); of immovable things, the Himālayas (10.25); of sacrifices, japa (10.25). 10.41: all glorious things spring from a spark of His splendour.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Why is destruction by time also called God's compassion?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Time destroys the body, and with it the memories of past lives. If one remembered being murdered, or being a pig, one could not live properly. Forgetfulness (apohanam) also comes from Kṛṣṇa (15.15). Time also ends every painful situation.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Why did Arjuna ask to see the universal form, when he already accepted Kṛṣṇa as the Supreme (10.12–13)?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Not from doubt. (1) To protect people in the future from cheaters claiming to be God: anyone claiming to be God should be able to show the universal form. (2) To relish the Lord's glory, as a devotee naturally wants to. (3) To establish Kṛṣṇa's supremacy publicly: Arjuna's praise is not because Kṛṣṇa is his friend; He is God. Arjuna asks humbly, "if You think I'm able" (11.4). Kṛṣṇa gives him divine eyes (11.8), since the form can't be seen with material eyes. Sañjaya, a disciple of Vyāsa, also saw it. Seeing it, Arjuna's mood changed: hair standing on end, he bowed and prayed with folded hands (11.14) and glorified Kṛṣṇa as the supreme objective to be known (11.18).</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain Bg 11.32 and its lessons.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Kṛṣṇa reveals Himself as Time (kāla), the destroyer of worlds, who has come to destroy the warriors; even without Arjuna, all except the Pāṇḍavas will die. 11.33: they are already killed by His arrangement, so Arjuna should just be an instrument (nimitta-mātram). Lessons: (1) karma unfolds through time; time activates everything material; (2) everything created will be destroyed, so attachment to the temporary is foolish; (3) the spiritual world is free from kāla, karma and guṇa, so one should get right knowledge and be liberated; (4) one should act as Kṛṣṇa's instrument without false ego (3.27); (5) destruction is also mercy, e.g. forgetting past lives.</p></div></div>
+
+  <h3 id="ex-mix" data-toc="Common mix-ups">Common mix-ups</h3>
+  <div class="mix">
+    <div><b>Catuḥ-ślokī = 10.8–11</b>, not 18.65–66. 18.65–66 = the conclusion of the Gītā.</div>
+    <div><b>10.26: the tree is the aśvattha (holy fig)</b> in the book; your notes say banyan.</div>
+    <div><b>11.8: divine eyes</b> are needed. The universal form can't be seen with material eyes.</div>
+    <div><b>Arjuna didn't ask out of doubt.</b> He had already accepted Kṛṣṇa in 10.12–13.</div>
+  </div>
+
+  <p class="footer-note">Built from your handwritten notes (3 Apr, including the recap and the vibhūti list), the course slide deck "Opulence of the Absolute (Chapter 10)", and <i>Bhagavad-gītā As It Is</i>. Verse meanings are in simple words for study; check the book for Prabhupāda's exact translation before quoting it. Previous: <b>Divine &amp; Demoniac · Varṇa &amp; Āśrama</b> · Next: <b>Yoga: the complete ladder</b>.</p>
+</section>
+
+  </main>
+</div>
+<script>
+(function(){
+  // Collapse the contents rail by default on narrow screens.
+  var rail = document.getElementById('rail');
+  if (window.matchMedia('(max-width: 980px)').matches) rail.removeAttribute('open');
+  // Highlight the section being read.
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    for (var i=0;i<targets.length;i++){ if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  // Self-test mode: hide model answers until revealed.
+  var btn = document.getElementById('quizToggle');
+  if (btn){
+    btn.addEventListener('click', function(){
+      var on = document.body.classList.toggle('quiz');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Show all answers' : 'Hide answers (self-test)';
+      document.querySelectorAll('.qa.open').forEach(function(q){ q.classList.remove('open'); });
+    });
+  }
+  document.querySelectorAll('.qa .reveal').forEach(function(b){
+    b.addEventListener('click', function(){ b.closest('.qa').classList.add('open'); });
+  });
+})();
+</script>
+</body>
+</html>

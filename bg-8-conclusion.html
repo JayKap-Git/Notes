@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conclusion of the Gita (Lectures 36–37)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: indigo ink on cool paper, saffron for verses, peacock teal for Hinglish explanations.
+   Layout: sticky contents rail on the left, one ~70ch reading column on the right. */
+:root{
+  --paper:#f5f6fa; --panel:#ffffff; --ink:#1b1f3a; --muted:#565c76; --rule:#dcdfeb;
+  --saffron:#a9520a; --saffron-fill:#e8892d; --saffron-tint:#fcf1e5;
+  --peacock:#0d6a70; --peacock-tint:#e4f2f2;
+  --punya:#8a6500; --punya-tint:#fbf3d9;
+  --papa:#9b2c2c; --papa-tint:#fbe9e7;
+  --font-display:"Alegreya", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --measure:70ch; --radius:10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+    --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+    --peacock:#6fcfd2; --peacock-tint:#122d30;
+    --punya:#e8c35a; --punya-tint:#2b2614;
+    --papa:#f19a92; --papa-tint:#331c1f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+  --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+  --peacock:#6fcfd2; --peacock-tint:#122d30;
+  --punya:#e8c35a; --punya-tint:#2b2614;
+  --papa:#f19a92; --papa-tint:#331c1f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.62}
+a{color:var(--peacock)}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--saffron-fill); outline-offset:2px; border-radius:4px}
+h1,h2,h3,h4{font-family:var(--font-display); line-height:1.2; text-wrap:balance; margin:0}
+h2{font-size:1.75rem; margin-top:2.6rem; padding-top:.4rem}
+h3{font-size:1.32rem; margin-top:2rem}
+h4{font-size:1.08rem; margin-top:1.2rem; font-family:var(--font-body); font-weight:700}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem; margin:.6rem 0}
+li{margin:.25rem 0}
+strong{font-weight:700}
+.sk{font-family:var(--font-display); font-style:italic}
+
+/* ---------- page frame ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--panel)}
+.masthead-inner{max-width:1180px; margin:0 auto; padding:28px 20px 24px}
+.eyebrow{font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--saffron); font-weight:700}
+.masthead h1{font-size:clamp(2.2rem, 5vw, 3.2rem); margin:.3rem 0 .4rem}
+.masthead .lede{max-width:var(--measure); color:var(--muted); margin:0}
+.lecture-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:.92rem; color:var(--muted)}
+.lecture-meta b{color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{display:inline-block; font-size:.86rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--saffron); color:var(--saffron); text-decoration:none; background:var(--panel); font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--saffron-tint)}
+
+.frame{max-width:1180px; margin:0 auto; padding:0 20px 80px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:44px}
+.rail{position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; padding:24px 0 24px}
+.rail summary{font-weight:700; cursor:pointer; list-style:none; font-size:.9rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.rail summary::-webkit-details-marker{display:none}
+.toc{list-style:none; padding:0; margin:10px 0 0; font-size:.93rem}
+.toc li{margin:0}
+.toc a{display:block; padding:4px 10px; border-left:2px solid var(--rule); color:var(--muted); text-decoration:none; line-height:1.35}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink); border-left-color:var(--saffron-fill); font-weight:600}
+.toc .lvl2>a{font-weight:700; color:var(--ink); margin-top:10px}
+.toc .lvl3>a{padding-left:20px; font-size:.88rem}
+main{min-width:0; padding-top:8px}
+main > section, main > .flow{max-width:var(--measure)}
+.wide{max-width:none}
+
+@media (max-width: 980px){
+  .frame{grid-template-columns:1fr; gap:0}
+  .rail{position:static; max-height:none; padding:14px 0 0; border-bottom:1px solid var(--rule)}
+  .rail:not([open]) .toc{display:none}
+}
+
+/* ---------- lecture band ---------- */
+.lecture-band{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2.8rem; padding:14px 18px; background:var(--ink); color:var(--paper); border-radius:var(--radius)}
+.lecture-band h2{margin:0; padding:0; font-size:1.55rem; color:inherit}
+.lecture-band .when{font-size:.9rem; opacity:.85}
+
+/* ---------- verse card ---------- */
+.verse{background:var(--panel); border:1px solid var(--rule); border-left:5px solid var(--saffron-fill); border-radius:var(--radius); padding:16px 20px; margin:1.1rem 0}
+.verse .ref{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; color:var(--saffron); font-size:.92rem; letter-spacing:.03em}
+.verse .ref span{font-weight:600; color:var(--muted); letter-spacing:0}
+.verse .tr{font-family:var(--font-display); font-style:italic; font-size:1.12rem; line-height:1.5; margin:.6rem 0; color:var(--ink)}
+.verse .tr span{display:block}
+.verse .meaning{margin:.5rem 0 .2rem}
+.verse .meaning::before{content:"Meaning  "; font-weight:700; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.words{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:.86rem}
+.words span{background:var(--saffron-tint); border-radius:6px; padding:2px 8px}
+.words i{font-family:var(--font-display)}
+
+/* ---------- callouts ---------- */
+.hing, .eg, .key, .purport{border-radius:var(--radius); padding:12px 16px; margin:1rem 0}
+.hing{background:var(--peacock-tint); border:1px solid color-mix(in srgb, var(--peacock) 30%, transparent)}
+.label{display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px}
+.hing .label{color:var(--peacock)}
+.eg{background:var(--panel); border:1px dashed var(--rule)}
+.eg .label{color:var(--muted)}
+.key{background:var(--saffron-tint); border-left:4px solid var(--saffron-fill)}
+.key .label{color:var(--saffron)}
+.purport{background:var(--panel); border:1px solid var(--rule)}
+.purport .label{color:var(--muted)}
+.hing p:first-of-type, .eg p:first-of-type, .key p:first-of-type, .purport p:first-of-type{margin-top:0}
+.hing p:last-child, .eg p:last-child, .key p:last-child, .purport p:last-child{margin-bottom:0}
+.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:1px 7px; border-radius:4px; margin-left:6px; vertical-align:middle; letter-spacing:.03em}
+.tag.class{background:var(--ink); color:var(--paper)}
+.tag.extra{border:1px solid var(--muted); color:var(--muted)}
+
+/* ---------- cards & tables ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:1rem 0}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:14px 16px}
+.card h4{margin:0 0 .3rem}
+.card p{margin:.35rem 0; font-size:.96rem}
+.card.punya{border-top:4px solid var(--punya)} .card.punya h4{color:var(--punya)}
+.card.papa{border-top:4px solid var(--papa)} .card.papa h4{color:var(--papa)}
+.card.akarma{border-top:4px solid var(--peacock)} .card.akarma h4{color:var(--peacock)}
+.card .num{font-family:var(--font-display); font-size:1.5rem; color:var(--saffron); line-height:1}
+.tbl{overflow-x:auto; margin:1rem 0; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--rule)}
+th{font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:color-mix(in srgb, var(--paper) 60%, var(--panel))}
+tr:last-child td{border-bottom:0}
+td.v{white-space:nowrap; font-weight:700; color:var(--saffron); font-variant-numeric:tabular-nums}
+
+/* ---------- diagrams ---------- */
+figure{margin:1.2rem 0}
+.diagram{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px; overflow-x:auto}
+.diagram svg{display:block; width:100%; height:auto; min-width:520px}
+figcaption{font-size:.88rem; color:var(--muted); margin-top:6px}
+svg text{font-family:var(--font-body); fill:var(--ink)}
+svg .t-muted{fill:var(--muted)}
+svg .t-sk{font-family:var(--font-display); font-style:italic}
+svg .box{fill:var(--panel); stroke:var(--rule); stroke-width:1.5}
+svg .box-s{fill:var(--saffron-tint); stroke:var(--saffron-fill); stroke-width:1.5}
+svg .box-p{fill:var(--peacock-tint); stroke:var(--peacock); stroke-width:1.5}
+svg .box-r{fill:var(--papa-tint); stroke:var(--papa); stroke-width:1.5}
+svg .box-g{fill:var(--punya-tint); stroke:var(--punya); stroke-width:1.5}
+svg .box-ink{fill:var(--ink)}
+svg .t-inv{fill:var(--paper)}
+svg .ln{stroke:var(--muted); stroke-width:1.6; fill:none}
+svg .ln-s{stroke:var(--saffron-fill); stroke-width:2; fill:none}
+svg .ln-p{stroke:var(--peacock); stroke-width:2; fill:none}
+svg .ah{fill:var(--muted)} svg .ah-s{fill:var(--saffron-fill)} svg .ah-p{fill:var(--peacock)}
+
+/* ladder */
+.ladder{list-style:none; padding:0; margin:1rem 0; display:grid; gap:6px}
+.ladder li{display:flex; align-items:center; gap:12px; margin:0; background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:7px 12px}
+.ladder li b{min-width:9.5rem}
+.ladder li span{color:var(--muted); font-size:.93rem}
+.ladder li.top{border-color:var(--peacock); background:var(--peacock-tint)}
+
+/* ---------- exam corner ---------- */
+.exam{border-top:3px double var(--rule); margin-top:3rem}
+.exam-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:1rem 0}
+button.toggle{font:inherit; font-weight:600; font-size:.92rem; padding:7px 14px; border-radius:999px; border:1px solid var(--peacock); background:var(--panel); color:var(--peacock); cursor:pointer}
+button.toggle[aria-pressed="true"]{background:var(--peacock); color:var(--panel)}
+.qa{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px 16px; margin:.8rem 0}
+.qa .q{font-weight:700}
+.qa .q small{font-weight:600; color:var(--saffron); margin-right:6px}
+.qa .a{margin-top:.5rem; padding-top:.5rem; border-top:1px solid var(--rule)}
+.qa .a p:first-child{margin-top:0}
+.qa .reveal{display:none; font:inherit; font-size:.88rem; margin-top:.5rem; border:0; background:none; color:var(--peacock); cursor:pointer; padding:0; font-weight:600}
+body.quiz .qa .a{display:none}
+body.quiz .qa .reveal{display:inline-block}
+body.quiz .qa.open .a{display:block}
+.mix{display:grid; grid-template-columns:1fr; gap:10px}
+.mix div{background:var(--panel); border:1px solid var(--rule); border-left:4px solid var(--papa); border-radius:8px; padding:10px 14px}
+.footer-note{margin-top:3rem; font-size:.88rem; color:var(--muted); max-width:var(--measure)}
+@media print{
+  .rail, .exam-tools, .qa .reveal{display:none !important}
+  .frame{display:block}
+  body{background:#fff}
+  .verse, .card, .qa, .diagram{break-inside:avoid}
+  body.quiz .qa .a{display:block}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Bhagavad-gītā As It Is · Lectures 36–37 · Page 6 of 6</div>
+    <h1>Conclusion</h1>
+    <p class="lede">The whole Gītā in one map, its final instruction (18.65–66), who surrenders and who doesn't (7.14–19), how the dialogue ends (18.67–78), and the last word on God and the soul.</p>
+    <div class="lecture-meta">
+      <span><b>Lecture 36</b> · notes of 22 Apr · the map of the Gītā and 18.65–66</span>
+      <span><b>Lecture 37</b> · notes of 24–25 Apr · who surrenders, the closing verses, God vs soul</span>
+    </div>
+    <nav class="chips" aria-label="Verses in these lectures">
+      <a class="chip" href="#v18-65">18.65–66</a>
+      <a class="chip" href="#v7-14">7.14–19</a>
+      <a class="chip" href="#v7-28">7.28–30</a>
+      <a class="chip" href="#v18-67">18.67–78</a>
+      <a class="chip" href="#godsoul">15.7, 15.15, 18.61</a>
+      <a class="chip" href="#who">10.8, 10.12–13, 11.18, 11.38</a>
+    </nav>
+
+  </div>
+</header>
+<div class="frame">
+  <details class="rail" id="rail" open>
+    <summary>Contents</summary>
+    <ul class="toc" id="toc">
+      <li class="lvl2"><a href="#l36">Lecture 36 · The map &amp; the final instruction</a></li>
+      <li class="lvl3"><a href="#map">The Gītā chapter by chapter</a></li>
+      <li class="lvl3"><a href="#v18-65">Bg 18.65 · Think of Me</a></li>
+      <li class="lvl3"><a href="#v18-66">Bg 18.66 · Surrender, don&#x27;t fear</a></li>
+      <li class="lvl2"><a href="#l37">Lecture 37 · Surrender &amp; the ending</a></li>
+      <li class="lvl3"><a href="#v7-14">Bg 7.14 · Taking shelter</a></li>
+      <li class="lvl3"><a href="#v7-15">Bg 7.15 · Four who don&#x27;t surrender</a></li>
+      <li class="lvl3"><a href="#v7-16">Bg 7.16–19 · Four who do</a></li>
+      <li class="lvl3"><a href="#v7-28">Bg 7.28–30 · Determined devotion</a></li>
+      <li class="lvl3"><a href="#v18-67">Bg 18.67–73 · Sharing &amp; Arjuna&#x27;s reply</a></li>
+      <li class="lvl3"><a href="#sanjaya">Bg 18.74–78 · Sañjaya&#x27;s closing</a></li>
+      <li class="lvl3"><a href="#godsoul">God vs soul: 15.7, 15.15, 18.61</a></li>
+      <li class="lvl3"><a href="#last-points">Three last lessons</a></li>
+      <li class="lvl3"><a href="#who">Who is Kṛṣṇa? 10.8, 10.12–13, 11.18, 11.38</a></li>
+      <li class="lvl2"><a href="#exam">Exam corner</a></li>
+      <li class="lvl3"><a href="#ex-defs">Definitions</a></li>
+      <li class="lvl3"><a href="#ex-lists">Lists to memorise</a></li>
+      <li class="lvl3"><a href="#ex-recall">Verse quick-recall</a></li>
+      <li class="lvl3"><a href="#ex-qa">Practice questions</a></li>
+      <li class="lvl3"><a href="#ex-mix">Common mix-ups</a></li>
+    </ul>
+  </details>
+  <main id="top">
+
+<section class="flow">
+  <div class="key"><span class="label">Both lectures in one line</span>
+    <p>All 18 chapters lead to one instruction: always think of Kṛṣṇa, become His devotee, worship and bow to Him (18.65), and give up everything else to surrender to Him, without fear (18.66) → the pious approach Him, the miscreants don't (7.15–19) → Arjuna's illusion is gone and he will act as told (18.73) → the soul never becomes God; it stays His eternal part, guided by Him from within (15.7, 18.61).</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 36 ======================= -->
+<div class="lecture-band"><h2 id="l36" data-toc="Lecture 36 · The map & the final instruction">Lecture 36: The map of the Gītā and its final instruction</h2><span class="when">Notes dated 22 Apr</span></div>
+
+<section>
+  <h3 id="map" data-toc="The Gītā chapter by chapter">The Gītā, chapter by chapter</h3>
+  <p>Your notes give this map of the whole book. Chapter 2 already summarises everything (Arjuna then keeps asking questions, so the Gītā continues), and Chapter 18 summarises it all again.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Ch</th><th>Theme</th><th>Note from class / where it's on these pages</th></tr></thead>
+    <tbody>
+      <tr><td class="v">1</td><td>Observing the armies</td><td>Arjuna's dilemma; the first verse is spoken by Dhṛtarāṣṭra.</td></tr>
+      <tr><td class="v">2</td><td>All topics of the Gītā in summary</td><td>If you finished Ch 2 you've seen the whole Gītā in brief.</td></tr>
+      <tr><td class="v">3, 5</td><td>Karma-yoga</td><td>Arjuna asks: "If knowledge is better, why fight? Let me leave the battlefield and get knowledge." Kṛṣṇa clarifies: do your duty, and cultivate knowledge while doing it. (Yoga page, Part 2)</td></tr>
+      <tr><td class="v">4</td><td>Jñāna-yoga</td><td>Transcendental knowledge; why the Lord descends. (Yoga page, Part 3)</td></tr>
+      <tr><td class="v">6</td><td>Aṣṭāṅga-yoga</td><td>(Yoga page, Part 4)</td></tr>
+      <tr><td class="v">7–11</td><td>Foundational principles of bhakti-yoga</td><td>Kṛṣṇa's opulences and details of the Lord; Ch 8: attaining the Supreme. (Universal Form page)</td></tr>
+      <tr><td class="v">12</td><td>Bhakti-yoga</td><td>(Yoga page, Part 5)</td></tr>
+      <tr><td class="v">13</td><td>Nature, the enjoyer and consciousness</td><td>13.22 on the Modes page.</td></tr>
+      <tr><td class="v">14</td><td>The three modes of nature</td><td>(Modes page)</td></tr>
+      <tr><td class="v">15</td><td>The yoga of the Supreme Person</td><td>15.7, 15.15 below.</td></tr>
+      <tr><td class="v">16</td><td>Divine and demoniac natures</td><td>Only 3 verses on the divine nature. (Page 3)</td></tr>
+      <tr><td class="v">17</td><td>Divisions of faith (by the modes)</td><td>(Modes page, Lecture 24)</td></tr>
+      <tr><td class="v">18</td><td>Longest and last chapter: the conclusion</td><td>Also summarises the whole Gītā like Ch 2; starts by describing the modes; ends with Sañjaya.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards">
+    <div class="card"><h4>18.65–66</h4><p>The conclusion of the Gītā.</p></div>
+    <div class="card"><h4>10.8–11</h4><p>The catuḥ-ślokī: four "seed verses" equal to the whole Gītā, its entire essence.</p></div>
+    <div class="card"><h4>9.34 ≈ 18.65</h4><p>The only instruction Kṛṣṇa gives <b>twice</b>, almost word for word. In many books the middle verse is the most important, and 9.34 sits in the middle of the Gītā.</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="v18-65" data-toc="Bg 18.65 · Think of Me">Bg 18.65: always think of Me</h3>
+  <div class="verse">
+    <div class="ref">BG 18.65 <span>"exam point of view" in your notes</span></div>
+    <p class="tr"><span>man-manā bhava mad-bhakto</span><span>mad-yājī māṁ namaskuru</span><span>mām evaiṣyasi satyaṁ te</span><span>pratijāne priyo ’si me</span></p>
+    <p class="meaning">Always think of Me, become My devotee, worship Me and offer your obeisances to Me. In this way you will certainly come to Me. I promise you this truly, because you are very dear to Me.</p>
+    <div class="words"><span><i>man-manāḥ</i> · thinking of Me</span><span><i>mat-bhaktaḥ</i> · My devotee</span><span><i>mat-yājī</i> · My worshipper</span><span><i>namaskuru</i> · bow down</span><span><i>satyam pratijāne</i> · I truly promise</span><span><i>priyaḥ asi me</i> · you are dear to Me</span></div>
+  </div>
+  <ul>
+    <li>Kṛṣṇa is already driving the chariot of our body: digestion, seeing, dreaming all go on under Him. He acts as our chariot driver too. <b>The difference between Arjuna and us is that we don't care about the chariot driver.</b></li>
+    <li><b>This verse is for everyone</b>, not just Arjuna.</li>
+    <li>Compared with 9.34, two words are new: <span class="sk">satyaṁ pratijāne</span> (I promise you truly) and <span class="sk">priyo ’si me</span> (you are dear to Me).</li>
+  </ul>
+  <div class="purport"><span class="label">Purport point</span>
+    <p>The most confidential knowledge is to become a pure devotee and always think of and act for Kṛṣṇa. One shouldn't become an "official meditator"; life should be arranged so that all daily activities connect with Kṛṣṇa, and one can't help thinking of Him all day.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v18-66" data-toc="Bg 18.66 · Surrender, don't fear">Bg 18.66: surrender to Me alone, and don't fear</h3>
+  <p>The immediate excuse anyone will have: "But I've done so much bad karma." So Kṛṣṇa says:</p>
+  <div class="verse">
+    <div class="ref">BG 18.66</div>
+    <p class="tr"><span>sarva-dharmān parityajya</span><span>mām ekaṁ śaraṇaṁ vraja</span><span>ahaṁ tvāṁ sarva-pāpebhyo</span><span>mokṣayiṣyāmi mā śucaḥ</span></p>
+    <p class="meaning">Give up all other kinds of dharma and simply surrender to Me alone. I will free you from all sinful reactions. Do not fear.</p>
+  </div>
+  <ul>
+    <li><b>Surrender means following the Bhagavad-gītā.</b> (your notes)</li>
+    <li>The purport: Kṛṣṇa has explained many processes (knowledge of Brahman and the Supersoul, varṇāśrama, renunciation, meditation…). In summary He says: give them all up and simply surrender. One might think one must first be free from sin before surrendering; no, <b>He personally promises to free you</b>.</li>
+  </ul>
+  <div class="eg"><span class="label">Class story · Arjuna's vow to kill Jayadratha <span class="tag class">from your notes</span></span>
+    <p>Jayadratha's father had worshipped and received a benediction from Lord Śiva: whoever made Jayadratha's head fall to the ground would have his own head burst. Jayadratha took part in killing Abhimanyu in the cakravyūha, violating the rules of war (many warriors shooting at one boy at once). Arjuna vowed: "I will kill Jayadratha before sunset tomorrow, or I will enter fire."</p>
+    <p>The next day the Kauravas hid Jayadratha behind an ocean of soldiers, so Arjuna couldn't reach him. Against such fierce warriors, <b>Kṛṣṇa helped Arjuna fight and win</b>. <span class="tag extra">added</span> In the Mahābhārata's telling, Kṛṣṇa made it look as if the sun had set; Jayadratha came out, and Arjuna's arrow carried his head into his father's lap, so the curse fell on the father.</p>
+    <p><b>The lesson (class):</b> our enemies (lust, anger, pride, false ego) seem invincible, hidden behind armies. "If you take shelter of Me, I will deliver you."</p>
+  </div>
+  <div class="eg"><span class="label">Class story · Saint Tukārām <span class="tag class">from your notes</span></span>
+    <p>Tukārām didn't die like an ordinary mortal. In front of the whole village, people saw Viṣṇudūtas and a celestial vimāna come, and Tukārām went with them. For a surrendered soul, <b>death becomes blissful</b>.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>18.65 batata hai <b>kya</b> karna hai (sochna, bhakt banna, pooja, pranaam). 18.66 <b>dar</b> hatata hai: "puraane paap ki chinta mat karo, main sambhal lunga." Exam mein ye do verses hamesha saath likho: ek instruction, ek promise.</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 37 ======================= -->
+<div class="lecture-band"><h2 id="l37" data-toc="Lecture 37 · Surrender & the ending">Lecture 37: Who surrenders, how the Gītā ends, God vs soul</h2><span class="when">Notes dated 24–25 Apr</span></div>
+
+<section>
+  <h3 id="v7-14" data-toc="Bg 7.14 · Taking shelter">Bg 7.14: taking shelter</h3>
+  <div class="verse">
+    <div class="ref">BG 7.14 <span>in your list</span></div>
+    <p class="tr"><span>daivī hy eṣā guṇa-mayī</span><span>mama māyā duratyayā</span><span>mām eva ye prapadyante</span><span>māyām etāṁ taranti te</span></p>
+    <p class="meaning">This divine energy of Mine, made of the three modes, is very hard to cross. But those who surrender to Me easily cross over it.</p>
+  </div>
+  <p>If you take His shelter, you can easily overcome the three modes (more on the Modes page). Slide: <b>māyā</b> means "that which is not a fact". Everyone thinks "I'll never die" while seeing people die every day. Theoretical knowledge can't remove this illusion; practical knowledge comes from hearing a devotee.</p>
+  <p>Then 7.15–7.19 sorts people into <b>four who don't approach God</b> (duṣkṛtinaḥ) and <b>four who do</b> (sukṛtinaḥ):</p>
+</section>
+
+<section>
+  <h3 id="v7-15" data-toc="Bg 7.15 · Four who don't surrender">Bg 7.15: the four who do not surrender</h3>
+  <div class="verse">
+    <div class="ref">BG 7.15</div>
+    <p class="tr"><span>na māṁ duṣkṛtino mūḍhāḥ</span><span>prapadyante narādhamāḥ</span><span>māyayāpahṛta-jñānā</span><span>āsuraṁ bhāvam āśritāḥ</span></p>
+    <p class="meaning">These miscreants do not surrender to Me: the grossly foolish, the lowest of mankind, those whose knowledge is stolen by illusion, and those who take shelter of the demoniac nature.</p>
+  </div>
+  <p><b>Duṣkṛtina</b> = those who have merit, achievement or power, but use it in the wrong direction.</p>
+  <div class="cards">
+    <div class="card papa"><div class="num">1</div><h4>Mūḍha · grossly foolish</h4><p>Animalistic: primary focus is eating, sleeping, mating, defending. Slide: a hard-working beast that doesn't know whom to work for.</p></div>
+    <div class="card papa"><div class="num">2</div><h4>Narādhama · lowest of mankind</h4><p>Has civilisation, rules and regulations, but the purpose of life is completely missed (still just eating… then dying). Slide: civilised godlessness; meat-eating, intoxication, illicit sex, gambling.</p></div>
+    <div class="card papa"><div class="num">3</div><h4>Māyayāpahṛta-jñāna · knowledge stolen by māyā</h4><p>Outwardly very learned, but their intelligence is stolen by the Lord's illusory energy. E.g. erudite atheistic scientists who can't grasp basics like body vs soul or that creation implies a creator; māyāvādīs who deny the Lord's form and call Him impersonal; they may quote scripture, but their knowledge is incomplete.</p></div>
+    <div class="card papa"><div class="num">4</div><h4>Āsuraṁ bhāvam āśritāḥ · demoniac</h4><p>Openly atheistic, committing heinous acts (Chapter 16, page 3).</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="v7-16" data-toc="Bg 7.16–19 · Four who do">Bg 7.16–19: the four who do approach God</h3>
+  <div class="verse">
+    <div class="ref">BG 7.16</div>
+    <p class="tr"><span>catur-vidhā bhajante māṁ</span><span>janāḥ sukṛtino ’rjuna</span><span>ārto jijñāsur arthārthī</span><span>jñānī ca bharatarṣabha</span></p>
+    <p class="meaning">Four kinds of pious people worship Me, Arjuna: the distressed, the inquisitive, the one who wants wealth, and the one with knowledge, best of the Bhāratas.</p>
+  </div>
+  <div class="cards">
+    <div class="card akarma"><div class="num">1</div><h4>Ārta · the distressed</h4><p>Comes to God in trouble.</p></div>
+    <div class="card akarma"><div class="num">2</div><h4>Arthārthī · seeker of wealth</h4><p>Comes for material benefit.</p></div>
+    <div class="card akarma"><div class="num">3</div><h4>Jijñāsu · the inquisitive</h4><p>"What is the purpose of life? What is yoga? What does the Gītā say? I just want to know."</p></div>
+    <div class="card akarma"><div class="num">4</div><h4>Jñānī · the one with knowledge</h4><p>Has understood that the purpose of human life is to get liberated by practising yoga and go back to the spiritual world. <b>Most dear to the Lord.</b></p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">7.17</td><td>Of these, the <b>jñānī</b> who is always united with Me in pure devotion is the best. I am very dear to him, and he is dear to Me. (Slide: he approaches selflessly, free from material desire.)</td></tr>
+      <tr><td class="v">7.18</td><td>All four are <b>magnanimous</b> (<i>udārāḥ</i>), because they did approach God, but the jñānī I consider to be My very self.</td></tr>
+      <tr><td class="v">7.19</td><td><span class="sk">bahūnāṁ janmanām ante…</span> After many births, the one in real knowledge surrenders to Me, knowing "Vāsudeva is everything". Such a great soul is very rare.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="label">Knowledge vs realisation (your notes)</span>
+    <p><b>Knowledge</b> = knowing "death can come any time". <b>Realisation</b> = actually living with that consciousness, that one can die any time.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v7-28" data-toc="Bg 7.28–30 · Determined devotion">Bg 7.28–30: determined devotion, and the "compre" of life</h3>
+  <div class="verse">
+    <div class="ref">BG 7.28 <span>in your list</span></div>
+    <p class="tr"><span>yeṣāṁ tv anta-gataṁ pāpaṁ</span><span>janānāṁ puṇya-karmaṇām</span><span>te dvandva-moha-nirmuktā</span><span>bhajante māṁ dṛḍha-vratāḥ</span></p>
+    <p class="meaning">But people of pious deeds, whose sins have come to an end, freed from the delusion of dualities, worship Me with firm resolve.</p>
+  </div>
+  <ul>
+    <li><b>7.29:</b> those who take shelter of Me to get free from old age and death know Brahman, the self, and all about action.</li>
+    <li><b>7.30:</b> those who know Me as the Lord of the material world, of the demigods and of all sacrifice can know Me <b>even at the time of death</b>, with a steady mind. This leads straight into Chapter 8 (attaining the Supreme).</li>
+  </ul>
+  <div class="eg"><span class="label">Class example · semester vs compre <span class="tag class">from your notes</span></span>
+    <p>Imagine the whole semester's grade was decided by a single 3-hour compre exam. Life is like that: whatever you do during life (practise the Gītā or not, remember the Lord or not), at the time of death <b>whatever you remember, that you become</b> (Ch 8). So practise the Gītā your whole life, and you'll pass the compre with flying colours. (Same idea as 8.5–8.6 on the Yoga page.)</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v18-67" data-toc="Bg 18.67–73 · Sharing & Arjuna's reply">Bg 18.67–73: who should hear the Gītā, and Arjuna's final answer</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">18.67</td><td>This confidential knowledge should be given only to those who are austere, devoted, engaged in service, and <b>not envious</b> of the Lord.</td></tr>
+      <tr><td class="v">18.68</td><td>One who explains this supreme secret to devotees is doing pure devotional service and will surely come to Me.</td></tr>
+      <tr><td class="v">18.69</td><td>No one is dearer to Me than him, and no one ever will be.</td></tr>
+      <tr><td class="v">18.70</td><td>One who <b>studies</b> this sacred conversation worships Me with his intelligence (<i>jñāna-yajña</i>).</td></tr>
+      <tr><td class="v">18.71</td><td>Even one who simply <b>listens</b> with faith and without envy is freed from sin and reaches the planets of the pious.</td></tr>
+      <tr><td class="v">18.72</td><td>"Arjuna, have you heard this attentively? Are your ignorance and illusion now gone?" Kṛṣṇa, like an ideal teacher, asks: "Is everything clear?"</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verse">
+    <div class="ref">BG 18.73 <span>Arjuna's last words</span></div>
+    <p class="tr"><span>arjuna uvāca</span><span>naṣṭo mohaḥ smṛtir labdhā</span><span>tvat-prasādān mayācyuta</span><span>sthito ’smi gata-sandehaḥ</span><span>kariṣye vacanaṁ tava</span></p>
+    <p class="meaning">Arjuna said: My illusion is destroyed, and by Your mercy I have regained my memory, O infallible one. I am now firm, free from doubt, and I will act on Your word.</p>
+  </div>
+  <ul>
+    <li><b>Smṛtir labdhā:</b> "memory regained" = remembering that I am a soul, an eternal part of God.</li>
+    <li><b>Tvat-prasādāt:</b> "by Your mercy", through the knowledge Kṛṣṇa gave.</li>
+    <li><b>Kariṣye vacanaṁ tava:</b> "I will do as You say." Arjuna doesn't take sannyāsa (giving up work); he takes up his bow in the mood of <b>tyāga</b>, giving up the fruitive mentality, which is better.</li>
+  </ul>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Chapter 1 mein Arjuna ne dhanush neeche rakh diya tha ("main nahi ladunga"). 18.73 mein woh kehta hai "aap jo kahenge, wahi karunga." Kaam wahi hai (yuddh), par consciousness poori badal gayi. Yahi poori Gītā ka result hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="sanjaya" data-toc="Bg 18.74–78 · Sañjaya's closing">Bg 18.74–78: Sañjaya's closing verses</h3>
+  <p>Now five verses spoken by <b>Sañjaya</b>, telling Dhṛtarāṣṭra what he understood:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">18.74</td><td>"I have heard this wonderful conversation between Kṛṣṇa and the great soul Arjuna, and my hair is standing on end."</td></tr>
+      <tr><td class="v">18.75</td><td><b>Vyāsa-prasāda</b>: "By the mercy of Vyāsa I heard these most confidential talks directly from Kṛṣṇa, the master of yoga, as He spoke to Arjuna." Sañjaya was Vyāsa's disciple, and Vyāsa gave him divine vision (<i>divya-dṛṣṭi</i>).</td></tr>
+      <tr><td class="v">18.76</td><td>"O King, as I remember this wonderful, holy dialogue again and again, I rejoice at every moment."</td></tr>
+      <tr><td class="v">18.77</td><td>"And remembering that most wonderful form of Lord Hari, I'm struck with ever greater wonder, and I rejoice again and again."</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verse">
+    <div class="ref">BG 18.78 <span>the last verse of the Gītā</span></div>
+    <p class="tr"><span>yatra yogeśvaraḥ kṛṣṇo</span><span>yatra pārtho dhanur-dharaḥ</span><span>tatra śrīr vijayo bhūtir</span><span>dhruvā nītir matir mama</span></p>
+    <p class="meaning">Wherever there is Kṛṣṇa, the master of yoga, and wherever there is Arjuna, the archer, there will surely be fortune, victory, power and righteousness. That is my opinion.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>First verse (1.1)</h4><p>Spoken by <b>Dhṛtarāṣṭra</b>.</p></div>
+    <div class="card"><h4>Last verse (18.78)</h4><p>Spoken by <b>Sañjaya</b>, answering Dhṛtarāṣṭra's hope of victory: victory is wherever Kṛṣṇa and His devotee are.</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="godsoul" data-toc="God vs soul: 15.7, 15.15, 18.61">God and the soul: the soul never becomes God</h3>
+  <p>25 Apr: your notes draw <b>ātmā → mahātmā → paramātmā</b> and cross it out: <b>wrong theory</b>. The soul doesn't merge into the Paramātmā or become Him. Even Arjuna, purified and perfected after hearing the whole Gītā, doesn't become Paramātmā; he says "I will do as You say".</p>
+  <div class="verse">
+    <div class="ref">BG 15.7 <span>in your list</span></div>
+    <p class="tr"><span>mamaivāṁśo jīva-loke</span><span>jīva-bhūtaḥ sanātanaḥ</span><span>manaḥ-ṣaṣṭhānīndriyāṇi</span><span>prakṛti-sthāni karṣati</span></p>
+    <p class="meaning">The living beings in this world are My eternal fragmental parts. In conditioned life they struggle hard with the six senses, the mind included, which belong to material nature.</p>
+    <div class="words"><span><i>mama eva aṁśaḥ</i> · My own part</span><span><i>sanātanaḥ</i> · eternal</span><span><i>manaḥ-ṣaṣṭhāni</i> · six, with the mind</span><span><i>karṣati</i> · struggles hard</span></div>
+  </div>
+  <div class="verse">
+    <div class="ref">BG 15.15 <span>in your list</span></div>
+    <p class="tr"><span>sarvasya cāhaṁ hṛdi sanniviṣṭo</span><span>mattaḥ smṛtir jñānam apohanaṁ ca</span><span>vedaiś ca sarvair aham eva vedyo</span><span>vedānta-kṛd veda-vid eva cāham</span></p>
+    <p class="meaning">I am seated in everyone's heart; from Me come memory, knowledge and forgetfulness. I am the one to be known through all the Vedas, the compiler of Vedānta and the knower of the Vedas.</p>
+  </div>
+  <div class="verse">
+    <div class="ref">BG 18.61 <span>in your list</span></div>
+    <p class="tr"><span>īśvaraḥ sarva-bhūtānāṁ</span><span>hṛd-deśe ’rjuna tiṣṭhati</span><span>bhrāmayan sarva-bhūtāni</span><span>yantrārūḍhāni māyayā</span></p>
+    <p class="meaning">The Lord lives in the heart of every being, Arjuna, and by His energy directs the wanderings of all beings, who are seated as if on a machine made of matter.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Jīvātmā (the soul)</th><th>Paramātmā (the Supersoul)</th></tr></thead>
+    <tbody>
+      <tr><td>A tiny eternal part of Kṛṣṇa (15.7)</td><td>Kṛṣṇa Himself, localised in every heart (15.15, 18.61)</td></tr>
+      <tr><td>In one body only</td><td>In every body, yet one and the same person</td></tr>
+      <tr><td>Forgets; struggles with the senses</td><td>Gives memory, knowledge and forgetfulness</td></tr>
+      <tr><td>Seated as if on a machine (the body)</td><td>Directs the wanderings of all beings</td></tr>
+      <tr><td>Can be purified and perfected</td><td>Never becomes the soul, and the soul never becomes Him</td></tr>
+    </tbody>
+  </table></div>
+  <div class="purport"><span class="label">The two birds (slide, Kaṭha Upaniṣad)</span>
+    <p>The soul and the Supersoul are like two birds on the same tree of the body. One eats the fruits (enjoys and suffers karma); the other just watches as a friend. The Paramātmā notes the jīva's desires, arranges situations to fulfil them, witnesses everything, awards bodies accordingly, and <b>patiently waits for the jīva to turn to Him</b>. He is our most intimate friend (9.18; also the peace formula, 5.29).</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Three aspects of the Absolute (slides)</th><th>Sun analogy</th><th>Realises</th></tr></thead>
+    <tbody>
+      <tr><td><b>Brahman</b>: impersonal, all-pervading effulgence (14.27: "I am the basis of Brahman")</td><td>The sunshine</td><td>sat (eternity): partial</td></tr>
+      <tr><td><b>Paramātmā</b>: localised in every heart</td><td>The sun globe</td><td>sat + cit: partial</td></tr>
+      <tr><td><b>Bhagavān</b>: the Supreme Person, Kṛṣṇa</td><td>The sun-god himself</td><td>sat, cit, ānanda: complete</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h3 id="last-points" data-toc="Three last lessons">Three last lessons from class</h3>
+  <div class="cards">
+    <div class="card"><h4>A drowning man can't save others</h4><p>Someone who is himself caught in the modes can't free anyone. Demigods, though powerful, are also jīvas within the material world.</p></div>
+    <div class="card"><h4>Water the root</h4><p>Watering the root nourishes the whole tree; serving the Lord satisfies everyone, the demigods included (3.10–12, 9.23). Demigod worship is like watering one branch: driven by material desire, with temporary results (7.20–23).</p></div>
+    <div class="card"><h4>Need for the right teacher</h4><p>Milk is pure, but touched by a poisonous snake it becomes poisonous. The Gītā heard from an unqualified or envious person can mislead, so hear it in disciplic succession (4.2, 4.34, 18.67).</p></div>
+  </div>
+</section>
+
+<section>
+  <h3 id="who" data-toc="Who is Kṛṣṇa? 10.8, 10.12–13, 11.18, 11.38">Who is Kṛṣṇa? The verses in your list</h3>
+  <div class="verse">
+    <div class="ref">BG 11.38 <span>in your list</span></div>
+    <p class="tr"><span>tvam ādi-devaḥ puruṣaḥ purāṇas</span><span>tvam asya viśvasya paraṁ nidhānam</span><span>vettāsi vedyaṁ ca paraṁ ca dhāma</span><span>tvayā tataṁ viśvam ananta-rūpa</span></p>
+    <p class="meaning">You are the original God, the ancient Person, the final resting place of this universe. You are the knower and the one to be known, the supreme abode. O form without end, this whole universe is pervaded by You.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Who says it</th><th>What it establishes</th></tr></thead>
+    <tbody>
+      <tr><td class="v">10.8</td><td>Kṛṣṇa</td><td>"I am the source of everything"; the wise worship Him with all their heart.</td></tr>
+      <tr><td class="v">10.12–13</td><td>Arjuna</td><td>"You are the Supreme Brahman, the supreme abode… Nārada, Asita, Devala and Vyāsa say so, and now You Yourself tell me."</td></tr>
+      <tr><td class="v">11.18</td><td>Arjuna</td><td>"You are the imperishable Supreme, the ultimate to be known, the protector of eternal dharma."</td></tr>
+      <tr><td class="v">11.38</td><td>Arjuna</td><td>"You are the original God, the oldest Person, the only shelter of the universe; all is pervaded by You."</td></tr>
+      <tr><td class="v">15.15</td><td>Kṛṣṇa</td><td>"I am in every heart; I am the one to be known by all the Vedas."</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hing"><span class="label">Seedhi baat: poori Gītā ek paragraph mein</span>
+    <p>Main body nahi, soul hoon, Kṛṣṇa ka eternal ansh (15.7). Material duniya mein karma aur teen modes mujhe baandhte hain (Karma &amp; Modes pages). Kaam chhodna solution nahi; kaam ko yajña banao (3.9), aur yoga ki seedhi se upar chadho, ya achhi sangat se seedha bhakti mein aa jao (6.47). Kṛṣṇa sabke source hain (10.8) aur dil mein dost bankar baithe hain (15.15). Unhe hamesha yaad karo (18.65), unki sharan lo, aur darna mat (18.66).</p>
+  </div>
+</section>
+
+<!-- ======================= EXAM CORNER ======================= -->
+<section class="exam wide">
+  <h2 id="exam" data-toc="Exam corner">Exam corner</h2>
+
+  <h3 id="ex-defs" data-toc="Definitions">Definitions</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><b>Śaraṇāgati</b> (surrender)</td><td>Taking shelter of Kṛṣṇa alone (18.66); practically, following the Gītā.</td></tr>
+      <tr><td><b>Duṣkṛtina / sukṛtina</b></td><td>Miscreants who misuse merit and don't surrender (7.15) / the pious who approach God (7.16).</td></tr>
+      <tr><td><b>Jīvātmā / Paramātmā</b></td><td>The individual soul, an eternal part of Kṛṣṇa (15.7) / the Supersoul in every heart (18.61).</td></tr>
+      <tr><td><b>Māyā</b></td><td>"That which is not": the Lord's energy of illusion, made of the three modes (7.14).</td></tr>
+      <tr><td><b>Vyāsa-prasāda</b></td><td>By Vyāsa's mercy Sañjaya heard the Gītā directly (18.75).</td></tr>
+      <tr><td><b>Brahman / Paramātmā / Bhagavān</b></td><td>Three phases of realising the one Absolute Truth: impersonal, localised, personal (complete).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-lists" data-toc="Lists to memorise">Lists to memorise</h3>
+  <div class="cards">
+    <div class="card"><h4>4 who don't surrender (7.15)</h4><p>Mūḍha · Narādhama · Māyayāpahṛta-jñāna · Āsuraṁ bhāvam āśritāḥ</p></div>
+    <div class="card"><h4>4 who do (7.16)</h4><p>Ārta (distressed) · Arthārthī (wealth) · Jijñāsu (inquisitive) · Jñānī (wise, the best: 7.17)</p></div>
+    <div class="card"><h4>18.65 · four instructions</h4><p>Think of Me · Be My devotee · Worship Me · Bow to Me</p></div>
+    <div class="card"><h4>18.78 · where Kṛṣṇa and Arjuna are</h4><p>Śrī (opulence) · Vijaya (victory) · Bhūti (power) · Nīti (morality)</p></div>
+    <div class="card"><h4>Fit to hear the Gītā (18.67)</h4><p>Austere · Devoted · Engaged in service · Not envious</p></div>
+    <div class="card"><h4>First and last speaker</h4><p>1.1 Dhṛtarāṣṭra · 18.78 Sañjaya</p></div>
+  </div>
+
+  <h3 id="ex-recall" data-toc="Verse quick-recall">Verse quick-recall</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Opening words</th><th>Gist</th></tr></thead>
+    <tbody>
+      <tr><td class="v">18.65</td><td class="sk">man-manā bhava mad-bhakto</td><td>Think of Me, be My devotee… I promise.</td></tr>
+      <tr><td class="v">18.66</td><td class="sk">sarva-dharmān parityajya</td><td>Surrender to Me alone; I'll free you; don't fear.</td></tr>
+      <tr><td class="v">7.14</td><td class="sk">daivī hy eṣā guṇa-mayī</td><td>Māyā is hard to cross; the surrendered cross easily.</td></tr>
+      <tr><td class="v">7.15</td><td class="sk">na māṁ duṣkṛtino mūḍhāḥ</td><td>Four kinds who don't surrender.</td></tr>
+      <tr><td class="v">7.16</td><td class="sk">catur-vidhā bhajante māṁ</td><td>Four kinds of pious who worship Me.</td></tr>
+      <tr><td class="v">7.19</td><td class="sk">bahūnāṁ janmanām ante</td><td>After many births the wise surrender: "Vāsudeva is all".</td></tr>
+      <tr><td class="v">7.28</td><td class="sk">yeṣāṁ tv anta-gataṁ pāpaṁ</td><td>The pious, freed of sin, worship with determination.</td></tr>
+      <tr><td class="v">18.73</td><td class="sk">naṣṭo mohaḥ smṛtir labdhā</td><td>Illusion gone, memory regained; I'll do as You say.</td></tr>
+      <tr><td class="v">18.78</td><td class="sk">yatra yogeśvaraḥ kṛṣṇo</td><td>Where Kṛṣṇa and Arjuna are, there is victory.</td></tr>
+      <tr><td class="v">15.7</td><td class="sk">mamaivāṁśo jīva-loke</td><td>The jīvas are My eternal parts.</td></tr>
+      <tr><td class="v">18.61</td><td class="sk">īśvaraḥ sarva-bhūtānāṁ</td><td>The Lord in the heart directs all beings.</td></tr>
+      <tr><td class="v">11.38</td><td class="sk">tvam ādi-devaḥ puruṣaḥ purāṇas</td><td>You are the original, oldest Person.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-qa" data-toc="Practice questions">Practice questions with model answers</h3>
+  <div class="exam-tools"><button class="toggle" id="quizToggle" type="button" aria-pressed="false">Hide answers (self-test)</button><span style="color:var(--muted);font-size:.9rem">Hide the answers, try each question, then reveal one at a time.</span></div>
+
+  <div class="qa"><div class="q"><small>Short</small>What is the conclusion of the Bhagavad-gītā?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>18.65–66. 18.65: always think of Kṛṣṇa, become His devotee, worship Him and offer obeisances; then one will surely come to Him (a promise to His dear friend). 18.66: give up all other kinds of dharma and surrender to Him alone; He will free one from all sinful reactions, so do not fear. 18.65 repeats 9.34, the only instruction Kṛṣṇa gives twice.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>What does Arjuna say in 18.73, and what does it show?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>"My illusion is destroyed; by Your mercy I have regained my memory; I am firm, free from doubt, and will act according to Your instructions." He remembers he is an eternal soul, a servant of Kṛṣṇa. He doesn't give up fighting (sannyāsa) but fights in the mood of tyāga, showing that the Gītā changes consciousness, not merely activity.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Who speaks the first and last verses of the Gītā? What does 18.78 say?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>The first verse (1.1) is spoken by Dhṛtarāṣṭra, the last (18.78) by Sañjaya. 18.78: wherever there is Kṛṣṇa, the master of yoga, and Arjuna, the archer, there will surely be opulence, victory, extraordinary power and morality. It answers Dhṛtarāṣṭra's hidden hope that his sons would win.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain the four kinds of people who don't surrender and the four who do (7.15–19).</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>7.14: māyā is hard to overcome, but the surrendered cross it easily. 7.15, the duṣkṛtinas (merit misused): (1) mūḍha, grossly foolish, animalistic (eating, sleeping, mating, defending); (2) narādhama, civilised but missing life's purpose, godless; (3) māyayāpahṛta-jñāna, outwardly learned but knowledge stolen by illusion (atheistic scholars, māyāvādīs who deny the Lord's form); (4) āsuraṁ bhāvam āśritāḥ, openly demoniac. 7.16, the sukṛtinas: the distressed, the seeker of wealth, the inquisitive, and the jñānī who knows the purpose of life is liberation and returning to God. 7.17: the jñānī in pure devotion is the best and most dear. 7.18: all four are magnanimous. 7.19: after many births the wise surrender knowing Vāsudeva is everything; such a soul is very rare.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Does the soul become God after liberation? Explain using 15.7, 15.15 and 18.61.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>No. The theory "ātmā → mahātmā → paramātmā" is wrong. 15.7: the living entities are Kṛṣṇa's eternal (sanātana) fragmental parts, struggling with the six senses in conditioned life; being eternal parts, they remain parts. 15.15: Kṛṣṇa is seated in every heart and gives memory, knowledge and forgetfulness; the soul receives these, it doesn't give them. 18.61: the Lord in the heart directs the wanderings of all beings, seated as on a machine. The soul and Supersoul are like two birds on one tree: one enjoys or suffers, the other witnesses as a friend. Even Arjuna, perfected after hearing the Gītā, says "I will act according to Your instructions" (18.73): he stays a servant and doesn't become the Paramātmā.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>"Surrender to Kṛṣṇa" can sound impractical. How does the Gītā make it practical?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Surrender means following the Gītā's instructions. 18.65 gives four concrete practices: think of Him, be His devotee, worship Him, bow to Him. One needn't first become sinless; 18.66 promises He will free one from all reactions. As in Arjuna's vow to kill Jayadratha, enemies like lust, anger and pride seem invincible, but Kṛṣṇa helps the one who takes His shelter. 7.28–30: those whose sins are ending worship Him with determination, and can remember Him even at death; life is like a compre exam where the final thought decides the result (8.6), so practise all life. Hearing in proper succession is essential (18.67–71); even hearing with faith and without envy purifies one (18.71).</p></div></div>
+
+  <h3 id="ex-mix" data-toc="Common mix-ups">Common mix-ups</h3>
+  <div class="mix">
+    <div><b>Your notes say "BG 16.65 & 16.66"; it's 18.65–66.</b> Chapter 16 has only 24 verses.</div>
+    <div><b>7.16 lists the four as: distressed, inquisitive, wealth-seeker, wise</b> (verse order: ārto jijñāsur arthārthī jñānī). The book's translation lists the wealth-seeker second.</div>
+    <div><b>All four sukṛtinas are magnanimous (7.18)</b>, but only the jñānī is called the best (7.17).</div>
+    <div><b>Paramātmā ≠ the soul made perfect.</b> The soul stays a part; Paramātmā is Kṛṣṇa.</div>
+    <div><b>18.75 "vyāsa-prasāda":</b> Sañjaya heard by Vyāsa's mercy, not by being on the battlefield.</div>
+  </div>
+
+  <p class="footer-note">Built from your handwritten notes (22–25 Apr), the course slide decks "Knowledge of the Absolute (Ch 7)" and "Supreme Personality of Godhead" (three aspects, Paramātmā, demigods), and <i>Bhagavad-gītā As It Is</i>. Verse meanings are in simple words for study; check the book for Prabhupāda's exact translation before quoting it. Previous: <b>Yoga: the complete ladder</b>. This is the last of the six pages.</p>
+</section>
+
+  </main>
+</div>
+<script>
+(function(){
+  // Collapse the contents rail by default on narrow screens.
+  var rail = document.getElementById('rail');
+  if (window.matchMedia('(max-width: 980px)').matches) rail.removeAttribute('open');
+  // Highlight the section being read.
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    for (var i=0;i<targets.length;i++){ if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  // Self-test mode: hide model answers until revealed.
+  var btn = document.getElementById('quizToggle');
+  if (btn){
+    btn.addEventListener('click', function(){
+      var on = document.body.classList.toggle('quiz');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Show all answers' : 'Hide answers (self-test)';
+      document.querySelectorAll('.qa.open').forEach(function(q){ q.classList.remove('open'); });
+    });
+  }
+  document.querySelectorAll('.qa .reveal').forEach(function(b){
+    b.addEventListener('click', function(){ b.closest('.qa').classList.add('open'); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karma (Gita Lectures 21–22)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: indigo ink on cool paper, saffron for verses, peacock teal for Hinglish explanations.
+   Layout: sticky contents rail on the left, one ~70ch reading column on the right. */
+:root{
+  --paper:#f5f6fa; --panel:#ffffff; --ink:#1b1f3a; --muted:#565c76; --rule:#dcdfeb;
+  --saffron:#a9520a; --saffron-fill:#e8892d; --saffron-tint:#fcf1e5;
+  --peacock:#0d6a70; --peacock-tint:#e4f2f2;
+  --punya:#8a6500; --punya-tint:#fbf3d9;
+  --papa:#9b2c2c; --papa-tint:#fbe9e7;
+  --font-display:"Alegreya", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --measure:70ch; --radius:10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+    --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+    --peacock:#6fcfd2; --peacock-tint:#122d30;
+    --punya:#e8c35a; --punya-tint:#2b2614;
+    --papa:#f19a92; --papa-tint:#331c1f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11132a; --panel:#191c37; --ink:#e7e8f3; --muted:#a4a9c4; --rule:#2d3158;
+  --saffron:#f2a65e; --saffron-fill:#d9802b; --saffron-tint:#2b2219;
+  --peacock:#6fcfd2; --peacock-tint:#122d30;
+  --punya:#e8c35a; --punya-tint:#2b2614;
+  --papa:#f19a92; --papa-tint:#331c1f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.62}
+a{color:var(--peacock)}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--saffron-fill); outline-offset:2px; border-radius:4px}
+h1,h2,h3,h4{font-family:var(--font-display); line-height:1.2; text-wrap:balance; margin:0}
+h2{font-size:1.75rem; margin-top:2.6rem; padding-top:.4rem}
+h3{font-size:1.32rem; margin-top:2rem}
+h4{font-size:1.08rem; margin-top:1.2rem; font-family:var(--font-body); font-weight:700}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem; margin:.6rem 0}
+li{margin:.25rem 0}
+strong{font-weight:700}
+.sk{font-family:var(--font-display); font-style:italic}
+
+/* ---------- page frame ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--panel)}
+.masthead-inner{max-width:1180px; margin:0 auto; padding:28px 20px 24px}
+.eyebrow{font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--saffron); font-weight:700}
+.masthead h1{font-size:clamp(2.2rem, 5vw, 3.2rem); margin:.3rem 0 .4rem}
+.masthead .lede{max-width:var(--measure); color:var(--muted); margin:0}
+.lecture-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:.92rem; color:var(--muted)}
+.lecture-meta b{color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{display:inline-block; font-size:.86rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--saffron); color:var(--saffron); text-decoration:none; background:var(--panel); font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--saffron-tint)}
+
+.frame{max-width:1180px; margin:0 auto; padding:0 20px 80px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:44px}
+.rail{position:sticky; top:0; align-self:start; max-height:100vh; overflow:auto; padding:24px 0 24px}
+.rail summary{font-weight:700; cursor:pointer; list-style:none; font-size:.9rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.rail summary::-webkit-details-marker{display:none}
+.toc{list-style:none; padding:0; margin:10px 0 0; font-size:.93rem}
+.toc li{margin:0}
+.toc a{display:block; padding:4px 10px; border-left:2px solid var(--rule); color:var(--muted); text-decoration:none; line-height:1.35}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--ink); border-left-color:var(--saffron-fill); font-weight:600}
+.toc .lvl2>a{font-weight:700; color:var(--ink); margin-top:10px}
+.toc .lvl3>a{padding-left:20px; font-size:.88rem}
+main{min-width:0; padding-top:8px}
+main > section, main > .flow{max-width:var(--measure)}
+.wide{max-width:none}
+
+@media (max-width: 980px){
+  .frame{grid-template-columns:1fr; gap:0}
+  .rail{position:static; max-height:none; padding:14px 0 0; border-bottom:1px solid var(--rule)}
+  .rail:not([open]) .toc{display:none}
+}
+
+/* ---------- lecture band ---------- */
+.lecture-band{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2.8rem; padding:14px 18px; background:var(--ink); color:var(--paper); border-radius:var(--radius)}
+.lecture-band h2{margin:0; padding:0; font-size:1.55rem; color:inherit}
+.lecture-band .when{font-size:.9rem; opacity:.85}
+
+/* ---------- verse card ---------- */
+.verse{background:var(--panel); border:1px solid var(--rule); border-left:5px solid var(--saffron-fill); border-radius:var(--radius); padding:16px 20px; margin:1.1rem 0}
+.verse .ref{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; color:var(--saffron); font-size:.92rem; letter-spacing:.03em}
+.verse .ref span{font-weight:600; color:var(--muted); letter-spacing:0}
+.verse .tr{font-family:var(--font-display); font-style:italic; font-size:1.12rem; line-height:1.5; margin:.6rem 0; color:var(--ink)}
+.verse .tr span{display:block}
+.verse .meaning{margin:.5rem 0 .2rem}
+.verse .meaning::before{content:"Meaning  "; font-weight:700; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.words{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:.86rem}
+.words span{background:var(--saffron-tint); border-radius:6px; padding:2px 8px}
+.words i{font-family:var(--font-display)}
+
+/* ---------- callouts ---------- */
+.hing, .eg, .key, .purport{border-radius:var(--radius); padding:12px 16px; margin:1rem 0}
+.hing{background:var(--peacock-tint); border:1px solid color-mix(in srgb, var(--peacock) 30%, transparent)}
+.label{display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px}
+.hing .label{color:var(--peacock)}
+.eg{background:var(--panel); border:1px dashed var(--rule)}
+.eg .label{color:var(--muted)}
+.key{background:var(--saffron-tint); border-left:4px solid var(--saffron-fill)}
+.key .label{color:var(--saffron)}
+.purport{background:var(--panel); border:1px solid var(--rule)}
+.purport .label{color:var(--muted)}
+.hing p:first-of-type, .eg p:first-of-type, .key p:first-of-type, .purport p:first-of-type{margin-top:0}
+.hing p:last-child, .eg p:last-child, .key p:last-child, .purport p:last-child{margin-bottom:0}
+.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:1px 7px; border-radius:4px; margin-left:6px; vertical-align:middle; letter-spacing:.03em}
+.tag.class{background:var(--ink); color:var(--paper)}
+.tag.extra{border:1px solid var(--muted); color:var(--muted)}
+
+/* ---------- cards & tables ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin:1rem 0}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:14px 16px}
+.card h4{margin:0 0 .3rem}
+.card p{margin:.35rem 0; font-size:.96rem}
+.card.punya{border-top:4px solid var(--punya)} .card.punya h4{color:var(--punya)}
+.card.papa{border-top:4px solid var(--papa)} .card.papa h4{color:var(--papa)}
+.card.akarma{border-top:4px solid var(--peacock)} .card.akarma h4{color:var(--peacock)}
+.card .num{font-family:var(--font-display); font-size:1.5rem; color:var(--saffron); line-height:1}
+.tbl{overflow-x:auto; margin:1rem 0; border:1px solid var(--rule); border-radius:var(--radius); background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--rule)}
+th{font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:color-mix(in srgb, var(--paper) 60%, var(--panel))}
+tr:last-child td{border-bottom:0}
+td.v{white-space:nowrap; font-weight:700; color:var(--saffron); font-variant-numeric:tabular-nums}
+
+/* ---------- diagrams ---------- */
+figure{margin:1.2rem 0}
+.diagram{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px; overflow-x:auto}
+.diagram svg{display:block; width:100%; height:auto; min-width:520px}
+figcaption{font-size:.88rem; color:var(--muted); margin-top:6px}
+svg text{font-family:var(--font-body); fill:var(--ink)}
+svg .t-muted{fill:var(--muted)}
+svg .t-sk{font-family:var(--font-display); font-style:italic}
+svg .box{fill:var(--panel); stroke:var(--rule); stroke-width:1.5}
+svg .box-s{fill:var(--saffron-tint); stroke:var(--saffron-fill); stroke-width:1.5}
+svg .box-p{fill:var(--peacock-tint); stroke:var(--peacock); stroke-width:1.5}
+svg .box-r{fill:var(--papa-tint); stroke:var(--papa); stroke-width:1.5}
+svg .box-g{fill:var(--punya-tint); stroke:var(--punya); stroke-width:1.5}
+svg .box-ink{fill:var(--ink)}
+svg .t-inv{fill:var(--paper)}
+svg .ln{stroke:var(--muted); stroke-width:1.6; fill:none}
+svg .ln-s{stroke:var(--saffron-fill); stroke-width:2; fill:none}
+svg .ln-p{stroke:var(--peacock); stroke-width:2; fill:none}
+svg .ah{fill:var(--muted)} svg .ah-s{fill:var(--saffron-fill)} svg .ah-p{fill:var(--peacock)}
+
+/* ladder */
+.ladder{list-style:none; padding:0; margin:1rem 0; display:grid; gap:6px}
+.ladder li{display:flex; align-items:center; gap:12px; margin:0; background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:7px 12px}
+.ladder li b{min-width:9.5rem}
+.ladder li span{color:var(--muted); font-size:.93rem}
+.ladder li.top{border-color:var(--peacock); background:var(--peacock-tint)}
+
+/* ---------- exam corner ---------- */
+.exam{border-top:3px double var(--rule); margin-top:3rem}
+.exam-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:1rem 0}
+button.toggle{font:inherit; font-weight:600; font-size:.92rem; padding:7px 14px; border-radius:999px; border:1px solid var(--peacock); background:var(--panel); color:var(--peacock); cursor:pointer}
+button.toggle[aria-pressed="true"]{background:var(--peacock); color:var(--panel)}
+.qa{background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:12px 16px; margin:.8rem 0}
+.qa .q{font-weight:700}
+.qa .q small{font-weight:600; color:var(--saffron); margin-right:6px}
+.qa .a{margin-top:.5rem; padding-top:.5rem; border-top:1px solid var(--rule)}
+.qa .a p:first-child{margin-top:0}
+.qa .reveal{display:none; font:inherit; font-size:.88rem; margin-top:.5rem; border:0; background:none; color:var(--peacock); cursor:pointer; padding:0; font-weight:600}
+body.quiz .qa .a{display:none}
+body.quiz .qa .reveal{display:inline-block}
+body.quiz .qa.open .a{display:block}
+.mix{display:grid; grid-template-columns:1fr; gap:10px}
+.mix div{background:var(--panel); border:1px solid var(--rule); border-left:4px solid var(--papa); border-radius:8px; padding:10px 14px}
+.footer-note{margin-top:3rem; font-size:.88rem; color:var(--muted); max-width:var(--measure)}
+@media print{
+  .rail, .exam-tools, .qa .reveal{display:none !important}
+  .frame{display:block}
+  body{background:#fff}
+  .verse, .card, .qa, .diagram{break-inside:avoid}
+  body.quiz .qa .a{display:block}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Bhagavad-gītā As It Is · Lectures 21–22 · Page 1 of 6</div>
+    <h1>Karma</h1>
+    <p class="lede">What karma is, how its law works with complete precision, and how the very same work turns into <i>akarma</i>: action that leaves no reaction behind.</p>
+    <div class="lecture-meta">
+      <span><b>Lecture 21</b> · notes of 18 Mar · what karma is and how its law works</span>
+      <span><b>Lecture 22</b> · notes of 20–21 Mar · how karma traps us, and the way out</span>
+    </div>
+    <nav class="chips" aria-label="Verses in this lecture">
+      <a class="chip" href="#v8-3">8.3</a>
+      <a class="chip" href="#v4-17">4.17</a>
+      <a class="chip" href="#v3-9">3.9</a>
+      <a class="chip" href="#v3-8">3.8</a>
+      <a class="chip" href="#v2-47">2.47</a>
+      <a class="chip" href="#v3-30">3.30</a>
+      <a class="chip" href="#v3-27">3.27</a>
+      <a class="chip" href="#v5-29">5.29</a>
+      <a class="chip" href="#v18-13">18.13–16</a>
+    </nav>
+
+  </div>
+</header>
+<div class="frame">
+  <details class="rail" id="rail" open>
+    <summary>Contents</summary>
+    <ul class="toc" id="toc">
+      <li class="lvl2"><a href="#l21">Lecture 21 · What karma is</a></li>
+      <li class="lvl3"><a href="#why">Why this topic</a></li>
+      <li class="lvl3"><a href="#v8-3">Bg 8.3 · Definition of karma</a></li>
+      <li class="lvl3"><a href="#bewildered">Bg 4.16 · Even the wise are confused</a></li>
+      <li class="lvl3"><a href="#v4-17">Bg 4.17 · Karma, vikarma, akarma</a></li>
+      <li class="lvl3"><a href="#reactions">The 4 kinds of reactions</a></li>
+      <li class="lvl3"><a href="#fine-law">The law is very fine</a></li>
+      <li class="lvl2"><a href="#l22">Lecture 22 · Trapped, and the way out</a></li>
+      <li class="lvl3"><a href="#x-kills-b">X kills B: whose karma?</a></li>
+      <li class="lvl3"><a href="#trapped">Trapped at every level</a></li>
+      <li class="lvl3"><a href="#stop-working">Why not stop working? (3.4–3.8)</a></li>
+      <li class="lvl3"><a href="#v3-9">Bg 3.9 · Yajña = akarma</a></li>
+      <li class="lvl3"><a href="#four-conditions">The 4 conditions of akarma</a></li>
+      <li class="lvl3"><a href="#v2-47">Bg 2.47 · No attachment to fruits</a></li>
+      <li class="lvl3"><a href="#v3-27">Bg 3.27 · I am not the doer</a></li>
+      <li class="lvl3"><a href="#v18-13">Bg 18.13–16 · Five factors of action</a></li>
+      <li class="lvl3"><a href="#v3-30">Bg 3.30 · Offer the results</a></li>
+      <li class="lvl3"><a href="#v5-29">Bg 5.29 · The peace formula</a></li>
+      <li class="lvl3"><a href="#wrap">Putting it together</a></li>
+      <li class="lvl2"><a href="#exam">Exam corner</a></li>
+      <li class="lvl3"><a href="#ex-defs">Definitions</a></li>
+      <li class="lvl3"><a href="#ex-lists">Lists to memorise</a></li>
+      <li class="lvl3"><a href="#ex-recall">Verse quick-recall</a></li>
+      <li class="lvl3"><a href="#ex-qa">Practice questions</a></li>
+      <li class="lvl3"><a href="#ex-mix">Common mix-ups</a></li>
+    </ul>
+  </details>
+  <main id="top">
+
+<section class="flow">
+  <div class="key"><span class="label">Both lectures in one line</span>
+    <p>Karma binds the soul to new bodies → its law is exact, and no one escapes it → yet you cannot stop working either → so do your duty as <i>yajña</i> for Kṛṣṇa, which is <b>akarma</b> → knowing Kṛṣṇa as enjoyer, owner and friend is the <b>peace formula</b>.</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 21 ======================= -->
+<div class="lecture-band"><h2 id="l21" data-toc="Lecture 21 · What karma is">Lecture 21: What karma is, and how its law works</h2><span class="when">Notes dated 18 Mar</span></div>
+
+<section>
+  <h3 id="why" data-toc="Why this topic">Why this topic: the law works behind the scenes</h3>
+  <div class="eg"><span class="label">Class example · the phone call <span class="tag class">from your notes</span></span>
+    <p>A dials B and they talk. That is all A sees. Behind the scene there are towers, routing, switching and billing, a whole network that makes the call connect. Karma works the same way: we see the result, not the machinery that delivered it.</p>
+  </div>
+  <p>The lecture opened with three points (also on the first slide):</p>
+  <ul>
+    <li><b>People talk more about karma and less about Kṛṣṇa.</b> Karma gets discussed as if it runs by itself. The Gītā shows who stands behind the law.</li>
+    <li><b>Karma concerns conditioned souls only.</b> It applies to those who rebelled against the Lord and want to enjoy independently of Him.</li>
+    <li><b>Action does not necessarily mean karma.</b> The spiritual world is full of activity, but that activity creates no reaction. Activity becomes karma when it is done for one's own enjoyment.</li>
+  </ul>
+
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 300" role="img" aria-labelledby="d1t">
+        <title id="d1t">Spiritual world compared to a free city, material world compared to a jail</title>
+        <defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-s" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="box-p" x="20" y="14" width="640" height="94" rx="10"/>
+        <text x="40" y="44" font-weight="700" font-size="18">Spiritual world · like a free city</text>
+        <text x="40" y="70" font-size="14">Every facility is used for Kṛṣṇa. Lots of activity, but no karma.</text>
+        <text x="40" y="92" font-size="14" class="t-muted">Nobody misuses the facilities, so nobody is restricted.</text>
+        <circle class="box-s" cx="612" cy="60" r="24"/>
+        <line class="ln-s" x1="300" y1="110" x2="300" y2="184" marker-end="url(#m1)"/>
+        <text x="320" y="138" font-size="14"><tspan font-weight="700" class="t-sk">icchā</tspan> · the desire to enjoy separately from Kṛṣṇa</text>
+        <text x="320" y="160" font-size="14"><tspan font-weight="700" class="t-sk">dveṣa</tspan> · envy of Kṛṣṇa (Bg 7.27)</text>
+        <rect class="box-r" x="20" y="190" width="640" height="94" rx="10"/>
+        <text x="40" y="220" font-weight="700" font-size="18">Material world · like a jail</text>
+        <text x="40" y="246" font-size="14">Food, work, family all exist here too, but everything runs under rules.</text>
+        <text x="40" y="268" font-size="14" font-weight="700">The jail's rule book = the law of karma.</text>
+        <g class="ln"><line x1="560" y1="200" x2="560" y2="276"/><line x1="576" y1="200" x2="576" y2="276"/><line x1="592" y1="200" x2="592" y2="276"/><line x1="608" y1="200" x2="608" y2="276"/><line x1="624" y1="200" x2="624" y2="276"/><line x1="640" y1="200" x2="640" y2="276"/></g>
+      </svg>
+    </div>
+    <figcaption>From the diagram in your notes: the soul falls from the spiritual world because of icchā and dveṣa, and the same rules then apply to it as to any prisoner.</figcaption>
+  </figure>
+
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Spiritual world ek free city jaisa hai. Wahan sab apni facilities Kṛṣṇa ke liye use karte hain, isliye kisi pe koi restriction nahi. Jab jīva ke andar <i>icchā</i> (khud enjoy karne ki ichha) aur <i>dveṣa</i> (Bhagavān se envy) aa jaati hai, tab woh material world mein aata hai, jo ek jail jaisa hai. Jail mein bhi khana, kaam, rehna sab milta hai, bas sab rules ke andar. Wahi rules <b>law of karma</b> hain.</p>
+  </div>
+  <p>Gītā backing: <b>Bg 7.27</b> says every living being enters this world bewildered by the dualities that arise from <span class="sk">icchā</span> and <span class="sk">dveṣa</span>.</p>
+</section>
+
+<section>
+  <h3 id="v8-3" data-toc="Bg 8.3 · Definition of karma">Bg 8.3: the definition of karma</h3>
+  <p>In 8.1 Arjuna asks Kṛṣṇa a list of questions, among them: what is Brahman, what is the self, and what is karma? Kṛṣṇa answers all three in this one verse.</p>
+  <div class="verse">
+    <div class="ref">BG 8.3 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>śrī-bhagavān uvāca</span><span>akṣaraṁ brahma paramaṁ</span><span>svabhāvo ’dhyātmam ucyate</span><span>bhūta-bhāvodbhava-karo</span><span>visargaḥ karma-saṁjñitaḥ</span></p>
+    <p class="meaning">The Lord said: the indestructible living being is called Brahman, and its own eternal nature is called <i>adhyātma</i>, the self. The activity that causes material bodies to be produced for living beings is called <i>karma</i>, fruitive action.</p>
+    <div class="words"><span><i>akṣaram</i> · indestructible</span><span><i>brahma</i> · the living entity</span><span><i>svabhāvaḥ</i> · eternal nature</span><span><i>adhyātmam</i> · the self</span><span><i>bhūta-bhāva-udbhava-karaḥ</i> · producing the bodies of beings</span><span><i>visargaḥ</i> · creation</span><span><i>karma-saṁjñitaḥ</i> · is called karma</span></div>
+  </div>
+  <p><b>The three terms, unpacked:</b></p>
+  <ul>
+    <li><b>Brahman</b> here means the <b>jīva</b>, which is indestructible. Kṛṣṇa is <b>Parabrahman</b>, the Supreme. The jīva is called Brahman, but never Parabrahman.</li>
+    <li><b>Adhyātma</b> is the jīva's <i>svabhāva</i>, its real nature. The purport says that in spiritual consciousness the jīva's position is to <b>serve</b>. In material consciousness it tries to be the <b>lord of matter</b>.</li>
+    <li><b>Karma</b> is activity that produces material bodies. While the jīva tries to lord it over matter, it keeps getting bodies according to its karma, any of the <b>8,400,000 species</b>: human, demigod, animal, bird. In the spiritual nature it has only one, eternal body.</li>
+  </ul>
+  <div class="purport"><span class="label">Purport point (Prabhupāda)</span>
+    <p>Even pious sacrifice only takes the jīva to heavenly planets. When the merit is used up, it comes back to earth in a human body. So karma, good or bad, keeps the jīva moving up and down inside the material world.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Karma (slide definition)</h4><p>Actions that lead to the development of future bodies, i.e. activities that bring some reaction.</p></div>
+    <div class="card akarma"><h4>Akarma (slide definition)</h4><p>Actions that do not bring any reaction.</p></div>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Karma ka matlab sirf "kaam" nahi hai. Gītā ki definition mein karma woh activity hai jo <b>naya material body banwaati hai</b>. Jab bhi hum apne enjoyment ke liye kuch karte hain, ek reaction banta hai, aur us reaction ko bhogne ke liye ek aur body leni padti hai. Yahi chakkar 84 lakh yoniyon mein chalta rehta hai. Isliye notes mein likha hai: karma "keeps you trapped in the birth–death cycle".</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="bewildered" data-toc="Bg 4.16 · Even the wise are confused">Bg 4.16: even the intelligent are confused</h3>
+  <div class="verse">
+    <div class="ref">BG 4.16 <span>supporting verse (slide 6)</span></div>
+    <p class="tr"><span>kiṁ karma kim akarmeti</span><span>kavayo ’py atra mohitāḥ</span><span>tat te karma pravakṣyāmi</span><span>yaj jñātvā mokṣyase ’śubhāt</span></p>
+    <p class="meaning">Even wise people are confused about what action is and what inaction is. So I will explain action to you; knowing it, you will be freed from everything inauspicious.</p>
+  </div>
+  <p>Your notes call this <b>"discrimination is not easy"</b>. The purport explains why: religion cannot be manufactured by speculation. One has to follow the great authorities (Brahmā, Śiva, Nārada, Manu, Prahlāda, Janaka and others) in disciplic succession. That is why Kṛṣṇa explains karma to Arjuna directly.</p>
+
+  <h4>Important things to understand (from class)</h4>
+  <ol>
+    <li><b>No one else is responsible for the reactions I get.</b> Not God, not other people. They are the result of my own past desires and acts.</li>
+    <li><b>We have free will.</b> A question from class: "If the Lord created alcohol and drugs, isn't He responsible?" No. He gave us free will. Use a facility properly and it moves you toward the spiritual world. Misuse it and you suffer.</li>
+    <li><b>Icchā and dveṣa keep this world restless.</b> Every jīva here wants to be the best and to grab as much as it can. Resources are limited, so jīvas fight, hurt and harm each other, and then the reactions come. Example from class: a country trying to grab land from every one of its neighbours. A world full of such jīvas can never be fully peaceful.</li>
+    <li><b>The law of karma is God's mercy (compassion), not His revenge.</b> See the father-and-ten-sons example below.</li>
+    <li><b>The Lord is not a "punishment-giver".</b> That is a wrong concept. The law of karma is administered by the demigods, and the Lord does not interfere with it.</li>
+    <li><b>"I didn't know" is no excuse, and neither is "I am very famous or powerful".</b> Fire burns a child and an adult alike. A child should learn from its parents not to touch fire. In the same way, we learn the law from śāstra.</li>
+    <li><b>A law means a law-maker.</b> If there is law, there is a law-maker. If the law is imposed, there is someone imposing it. So the precision of karma itself points to God's existence.</li>
+  </ol>
+  <div class="eg"><span class="label">Class example · the father and ten sons <span class="tag class">from your notes</span></span>
+    <p>A father buys ten apples and gives one to each of his ten sons. One son snatches the apples of two or three brothers and beats them. The father punishes that son, <b>not out of envy, but out of love</b>. He still loves that son as much as the others; the punishment is meant to correct him. The law of karma is that kind of correction.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Jo bhi milta hai, usme <b>desire</b> aur <b>deserve</b> dono ka role hai: humne kya chaaha, aur hum kis cheez ke laayak bane. Bhagavān baith ke saza nahi de rahe; law apne aap kaam karta hai, jaise aag ko chhuoge toh jalega hi, chahe tumhe pata ho ya na ho. Aur jahan itna perfect law hai, wahan law-maker bhi hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v4-17" data-toc="Bg 4.17 · Karma, vikarma, akarma">Bg 4.17: three kinds of action</h3>
+  <div class="verse">
+    <div class="ref">BG 4.17 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>karmaṇo hy api boddhavyaṁ</span><span>boddhavyaṁ ca vikarmaṇaḥ</span><span>akarmaṇaś ca boddhavyaṁ</span><span>gahanā karmaṇo gatiḥ</span></p>
+    <p class="meaning">The way action works is deep and hard to grasp. So one must clearly understand three things: what action (<i>karma</i>) is, what forbidden action (<i>vikarma</i>) is, and what inaction (<i>akarma</i>) is.</p>
+    <div class="words"><span><i>boddhavyam</i> · should be understood</span><span><i>gahanā</i> · very difficult, deep</span><span><i>karmaṇaḥ gatiḥ</i> · the way action works</span></div>
+  </div>
+  <div class="cards">
+    <div class="card punya"><h4>Karma / sakarma · puṇya</h4>
+      <p><b>What:</b> action driven by the three modes, but <b>according to scriptural rules</b>.</p>
+      <p><b>Examples:</b> doing one's prescribed duty, charity, feeding cows, bathing in the Gaṅgā (Gaṅgā-snān), feeding the poor and brāhmaṇas.</p>
+      <p><b>Result:</b> good reaction (pleasant body, heaven), <b>but still bondage</b>.</p></div>
+    <div class="card papa"><h4>Vikarma · pāpa</h4>
+      <p><b>What (two kinds):</b></p>
+      <p>① action driven by the modes <b>against scriptural injunctions</b>: cheating, exploiting, abortion, meat-eating, intoxication, stealing, relationships outside marriage.</p>
+      <p>② <b>not doing your prescribed duty</b>, for example not taking care of old parents.</p>
+      <p><b>Result:</b> suffering, lower bodies.</p></div>
+    <div class="card akarma"><h4>Akarma · no reaction</h4>
+      <p><b>What:</b> action done <b>only for the pleasure of Kṛṣṇa</b>.</p>
+      <p><b>Example:</b> Arjuna fighting because Kṛṣṇa wants it.</p>
+      <p><b>Result:</b> no new reaction, and it burns up the old ones. This is the way out.</p></div>
+  </div>
+  <div class="purport"><span class="label">Purport point (4.17 and 2.47)</span>
+    <p>4.17: every jīva is an eternal servant of the Lord, so any action against that consciousness is <i>vikarma</i>, and one must learn this from authorities. 2.47 purport: not doing one's duty is itself sinful. That is why "not doing your prescribed duty" is the second kind of vikarma.</p>
+  </div>
+  <div class="key"><span class="label">Puṇya vs pāpa: three facts</span>
+    <ul>
+      <li><b>Both bind.</b> Karma (puṇya) and vikarma (pāpa) both bring reactions <b>in the form of a future body</b>. Slide analogy: dry stool vs wet stool. One is less messy, but both are stool.</li>
+      <li><b>Puṇya is not spiritual.</b> It is only relatively better than pāpa. Pāpa is really bad.</li>
+      <li><b>They do not cancel each other.</b> You cannot neutralise pāpa with puṇya, or the other way round. Each has its own separate reactions to be experienced (the two separate S and V bars in your notes).</li>
+    </ul>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Socho do alag bank accounts hain: ek <b>puṇya</b> ka, ek <b>pāpa</b> ka. Puṇya account mein kitna bhi jama karo, pāpa account ka bill phir bhi aayega, aur dono ka "payment" ek nayi body mein hi hoga. Akarma teesra raasta hai: isme na naya credit banta hai na debit. Ulta, purane accounts bhi dheere-dheere close hone lagte hain.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="reactions" data-toc="The 4 kinds of reactions">The four kinds of reactions: prārabdha, aprārabdha, kūṭa, bīja</h3>
+  <p>Any act, sakarma or vikarma, produces reactions in four forms:</p>
+  <div class="cards">
+    <div class="card"><div class="num">1</div><h4>Prārabdha · manifested reaction</h4><p>Already visible in this life: bodily features (short or tall, beautiful or ugly, intelligence dull or sharp) and the situation one is born into (rich or poor). <b>Hard to change.</b></p></div>
+    <div class="card"><div class="num">2</div><h4>Aprārabdha · unmanifested reaction</h4><p>Reactions in stock, not yet manifested. When there is such stock, one feels distress and anxiety <b>for no visible reason</b>. Your notes link this to mental disorders being common in Kali-yuga.</p></div>
+    <div class="card"><div class="num">3</div><h4>Kūṭa · inclination</h4><p>A sinful or pious inclination. When one does an activity, it creates a tendency to do it again. Such tendencies accumulate and form a desire. <b>Kūṭa grows through association (saṅga).</b></p></div>
+    <div class="card"><div class="num">4</div><h4>Bīja · desire (seed)</h4><p>The desire to do a pious or sinful act. Once one has the desire, he makes plans and efforts to fulfil it. Keep repeating a kūṭa and it becomes a strong bīja.</p></div>
+  </div>
+
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 390" role="img" aria-labelledby="d2t">
+        <title id="d2t">The cycle of reactions: desire leads to action, action leaves stored reactions and tendencies, tendencies become new desires</title>
+        <defs>
+          <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="m2s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-s" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <rect class="box-s" x="20" y="150" width="160" height="74" rx="10"/>
+        <text x="100" y="180" text-anchor="middle" font-weight="700" font-size="17" class="t-sk">Bīja</text>
+        <text x="100" y="202" text-anchor="middle" font-size="13">desire → plans, efforts</text>
+        <rect class="box-ink" x="255" y="155" width="170" height="64" rx="10"/>
+        <text x="340" y="183" text-anchor="middle" font-weight="700" font-size="17" class="t-inv">Action</text>
+        <text x="340" y="204" text-anchor="middle" font-size="13" class="t-inv">sakarma or vikarma</text>
+        <rect class="box" x="490" y="30" width="170" height="74" rx="10"/>
+        <text x="575" y="60" text-anchor="middle" font-weight="700" font-size="17" class="t-sk">Aprārabdha</text>
+        <text x="575" y="82" text-anchor="middle" font-size="13">stored, not yet visible</text>
+        <rect class="box" x="490" y="270" width="170" height="90" rx="10"/>
+        <text x="575" y="298" text-anchor="middle" font-weight="700" font-size="17" class="t-sk">Prārabdha</text>
+        <text x="575" y="320" text-anchor="middle" font-size="13">body, birth, situation;</text>
+        <text x="575" y="338" text-anchor="middle" font-size="13">happiness &amp; distress</text>
+        <rect class="box" x="255" y="300" width="170" height="74" rx="10"/>
+        <text x="340" y="330" text-anchor="middle" font-weight="700" font-size="17" class="t-sk">Kūṭa</text>
+        <text x="340" y="352" text-anchor="middle" font-size="13">tendency to repeat</text>
+        <line class="ln" x1="180" y1="187" x2="252" y2="187" marker-end="url(#m2)"/>
+        <path class="ln" d="M425,170 C 460,150 470,110 488,82" marker-end="url(#m2)"/>
+        <line class="ln" x1="575" y1="104" x2="575" y2="266" marker-end="url(#m2)"/>
+        <text x="585" y="190" font-size="12.5" class="t-muted">when the</text>
+        <text x="585" y="206" font-size="12.5" class="t-muted">time comes</text>
+        <line class="ln" x1="340" y1="219" x2="340" y2="297" marker-end="url(#m2)"/>
+        <path class="ln-s" d="M255,345 C 140,350 100,300 100,228" marker-end="url(#m2s)"/>
+        <text x="40" y="300" font-size="12.5" font-weight="700">repeated +</text>
+        <text x="40" y="316" font-size="12.5" font-weight="700">saṅga (association)</text>
+      </svg>
+    </div>
+    <figcaption>Prārabdha and aprārabdha run out once they are suffered or enjoyed. Kūṭa and bīja keep producing new action, so the wheel never stops on its own.</figcaption>
+  </figure>
+
+  <div class="key"><span class="label">Why karma alone can never end karma (slides 12 &amp; 15)</span>
+    <ul>
+      <li>Prārabdha and aprārabdha <b>finish with time</b>, but kūṭa and bīja <b>cannot be ended by one's own endeavour</b>. Desires lead to further activities, so once karma starts, it goes on endlessly.</li>
+      <li>The original karma started with the jīva <b>envying the Supreme Lord</b>. Everything it does afterwards carries that tendency, so no amount of karma can overcome it.</li>
+      <li><b>Akarma is required.</b> Action done only for Viṣṇu's pleasure has the potency to uproot <b>all four</b>: prārabdha, aprārabdha, kūṭa and bīja.</li>
+    </ul>
+  </div>
+  <div class="purport"><span class="label">Scriptural backing</span>
+    <p><b>Bg 9.2, purport:</b> sinful acts are compared to a seed. Sown today, it takes time to sprout, grow, flower and finally give fruit. Some sins are still seeds, some are stored, some are already giving fruit as distress. For a person engaged in devotional service, all of them gradually vanish. That is why devotional service is called <span class="sk">pavitram uttamam</span>, the purest.</p>
+    <p><b>Padma Purāṇa</b> (quoted by Rūpa Gosvāmī in <i>Bhakti-rasāmṛta-sindhu</i>) names the stages directly:<br>
+    <span class="sk">aprārabdha-phalaṁ pāpaṁ kūṭaṁ bījaṁ phalonmukham / krameṇaiva pralīyeta viṣṇu-bhakti-ratātmanām</span><br>
+    For those devoted to Viṣṇu, sin in every stage (unmanifested, inclination, seed, and the reaction already fructifying) is destroyed one after another.</p>
+  </div>
+  <div class="eg"><span class="label">Class example · killing an animal <span class="tag class">from your notes</span></span>
+    <p>If you kill an animal, you don't get the reaction immediately. It is stored as aprārabdha. Later you are born into that scenario, in that animal's kind of body, and you get killed. <b>The result of a reaction is not random</b>: it matches your desire and what you deserve.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Chaar stages ko ek line mein yaad rakho: <b>bīja</b> (ichha) → action → reaction <b>stock</b> mein jaata hai (<b>aprārabdha</b>) → time aane pe <b>dikhta</b> hai (<b>prārabdha</b>). Saath hi har action ek <b>aadat</b> chhod jaata hai (<b>kūṭa</b>), jo saṅga se aur strong hoke nayi ichha (bīja) ban jaati hai. Pehle do toh bhog ke khatam ho jaate hain; problem last do hain, kyunki woh naye karma ko janm dete rehte hain.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="fine-law" data-toc="The law is very fine">The law is very fine and very complicated</h3>
+  <div class="eg"><span class="label">Dhṛtarāṣṭra's hundred sons <span class="tag class">class &amp; slide 7</span></span>
+    <p>A hundred lives earlier, Dhṛtarāṣṭra had killed the hundred babies of a bird on a tree. To suffer the matching reaction, he first had to go through a hundred lives collecting enough puṇya to get a hundred sons. Then all hundred sons were killed at Kurukṣetra. The reaction waited a hundred lives for the right setting.</p>
+  </div>
+  <div class="eg"><span class="label">A child commits a sin <span class="tag class">from your notes</span></span>
+    <p>Up to about 14 years of age, children don't have much power of discrimination. So the reaction for a young child's sin goes to the <b>parents</b>, for not training the child properly.</p>
+  </div>
+  <div class="eg"><span class="label">Giving money that gets misused <span class="tag class">from your notes</span></span>
+    <p>X gives money to Y, and Y misuses it. X also gets part of the reaction for that misuse. So even charity must be given carefully, to the right person, at the right place and time. Chapter 17 covers charity in the three modes.</p>
+  </div>
+  <div class="eg"><span class="label">The library book: human life is a facility <span class="tag class">from your notes</span></span>
+    <p>A book issued from a library comes with a purpose and a time limit. If you burn it, the library won't issue you another one easily. Human life is given in the same way: a facility, with a fixed span, to fulfil a purpose. Class used this to explain why ending one's own life is a grave misuse. As taught, such a soul does not get a new gross body for the rest of that allotted span, and stays with desires it cannot fulfil.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Law of karma itna fine hai ki chhoti se chhoti cheez ka hisaab hota hai: kisne kiya, kisne karwaaya, kisne paisa diya, kis umar mein kiya. Aur reaction kab aayega, yeh bhi fixed hai; kabhi turant, kabhi sau janam baad.</p>
+  </div>
+</section>
+
+<!-- ======================= LECTURE 22 ======================= -->
+<div class="lecture-band"><h2 id="l22" data-toc="Lecture 22 · Trapped, and the way out">Lecture 22: How karma traps us, and the way out</h2><span class="when">Notes dated 20–21 Mar</span></div>
+
+<section>
+  <h3 id="x-kills-b" data-toc="X kills B: whose karma?">If it was B's karma, why is X punished?</h3>
+  <p>The lecture opened with this puzzle. X kills B. Isn't it simply B's karma to die that way? Then why should X get any reaction?</p>
+  <div class="key"><span class="label">Answer from class</span>
+    <ul>
+      <li><b>B had karma:</b> you cannot enjoy or suffer more than what is in your karma. B's death came from B's own past reactions.</li>
+      <li><b>X had desire:</b> X still used free will to do a wrong deed with a wrong desire. So X gets the reaction for <b>his desire and deed</b>.</li>
+      <li>In one line: <b>"X had desire, and B had karma."</b> The law decides <i>what</i> reaches B; X's free will decides whether <i>X</i> becomes the instrument, and X pays for that choice.</li>
+    </ul>
+  </div>
+  <div class="eg"><span class="label">Class example · matchbox and matchstick <span class="tag class">from your notes</span></span>
+    <p>Firewood or a plain stick doesn't burn by itself. It ignites only when a matchstick is struck. Stored reactions (aprārabdha) are like that firewood: they sit quietly until an opportunity comes along to strike them.</p>
+  </div>
+  <div class="eg"><span class="label">Class example · the cracker and the sleeping dog <span class="tag class">from your notes</span></span>
+    <p>Someone bursts a cracker next to a sleeping dog, laughs at it, and the dog goes through a lot of suffering. That act is stored in aprārabdha. After many lives, this person gets a dog's body and goes through similar suffering.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>B ke saath jo hua woh B ka karma tha, lekin X ko kisi ne majboor nahi kiya tha. X ne apni free will se galat ichha rakhi aur galat kaam kiya, toh uska reaction X ke account mein jaayega. "Uska karma tha" bolke koi bhi galat kaam justify nahi ho sakta.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="trapped" data-toc="Trapped at every level">Trapped at every level of existence</h3>
+  <p>As long as the jīva is in the material world, it is trapped. Your notes trace this through every level:</p>
+  <h4>Heaven is not an exit</h4>
+  <div class="verse">
+    <div class="ref">BG 9.21 <span>supporting verse</span></div>
+    <p class="tr"><span>te taṁ bhuktvā svarga-lokaṁ viśālaṁ</span><span>kṣīṇe puṇye martya-lokaṁ viśanti</span><span>evaṁ trayī-dharmam anuprapannā</span><span>gatāgataṁ kāma-kāmā labhante</span></p>
+    <p class="meaning">After enjoying the vast heavenly world, they return to the world of mortals once their merit is used up. Those who follow the Vedic rituals for the sake of enjoyment keep coming and going.</p>
+  </div>
+  <p>Very good sakarma can take you to heavenly planets: better facilities, no old age, few troubles. But after the quota of puṇya is finished, you fall back to earth. And there is always the chance of falling into bad association again.</p>
+
+  <h4>Animals don't create new karma</h4>
+  <p>Except for humans, other species <b>do not generate new karma</b>. Their free will is very much curtailed: sleeping time is fixed, the mating season is fixed. Their individuality is limited, so they are <b>only reaping</b> the reactions of past sakarma and vikarma. The same holds at the higher end: demigods mostly enjoy the results of past puṇya.</p>
+  <div class="key"><span class="label">Karma-yoni</span>
+    <p>In higher species (demigods) and lower species (animals, plants) you only reap reactions. <b>New karma can be done only in the human form of life</b>, which is why it is called the <i>karma-yoni</i>. It is also the only form in which akarma, and so liberation, is possible.</p>
+  </div>
+
+  <h4>The ladder back up</h4>
+  <p>Your notes rank the species like this. If a human falls, the soul has to go through each species in sequence, taking thousands and thousands of years before it gets a human body again.</p>
+  <ol class="ladder" reversed>
+    <li class="top"><b>Humans</b><span>karma-yoni: the only place to make new karma, or to get out</span></li>
+    <li><b>Animals</b><span>only reaping</span></li>
+    <li><b>Reptiles</b><span>only reaping</span></li>
+    <li><b>Birds</b><span>only reaping</span></li>
+    <li><b>Insects</b><span>only reaping</span></li>
+    <li><b>Trees</b><span>only reaping</span></li>
+    <li><b>Sea plants</b><span>the lowest: not even sunlight</span></li>
+  </ol>
+  <div class="eg"><span class="label">Extra · where "84 lakh" comes from <span class="tag extra">added</span></span>
+    <p>Padma Purāṇa gives the count: aquatics 9 lakh, plants and trees 20 lakh, insects and worms 11 lakh, birds 10 lakh, beasts 30 lakh, humans 4 lakh. Total <b>84 lakh (8,400,000)</b>, the number Prabhupāda mentions in the 8.3 purport.</p>
+  </div>
+
+  <h4>Three things out of your control</h4>
+  <div class="cards">
+    <div class="card"><h4>The exam paper</h4><p>Once you submit it, the ball is in the examiner's court.</p></div>
+    <div class="card"><h4>Your dreams</h4><p>Once you sleep, what you dream is not in your control.</p></div>
+    <div class="card"><h4>Your next life</h4><p>Once you die, which body you get next is not in your control. Your karma decides it.</p></div>
+  </div>
+
+  <h4>Leaders share the reactions</h4>
+  <p>As taught in class, a king receives <b>one-sixth of the pious reactions and one-sixth of the sinful reactions</b> of his citizens, because he is the facilitator of their lives. So it is the leader's duty to stop and punish sinful activities.</p>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Upar jao (heaven) toh puṇya khatam hote hi wapas. Neeche jao (animal, plant) toh sirf bhogna hai, naya kuch nahi kar sakte. Sirf <b>human body</b> mein hi choice hai: aur karma banao, ya akarma karke bahar niklo. Isliye human life ko itna "rare" bola gaya hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="stop-working" data-toc="Why not stop working? (3.4–3.8)">Then why not just stop working? (Bg 3.4–3.8)</h3>
+  <p>If every activity has stringent reactions, some people conclude it's better not to work at all: leave everything and go to the forest. Class answer: <b>the nature we have is accumulated over many past lives, so it can't change in one night.</b> Go to the forest and you get bored and come back. The slide adds that even in a forest cave, you develop attachment to the cave. Work and its reactions can't be avoided this way. Chapter 3 says the same:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Point</th></tr></thead>
+    <tbody>
+      <tr><td class="v">3.4</td><td>Neither by simply not working, nor by renunciation alone, does one reach freedom from reaction or perfection.</td></tr>
+      <tr><td class="v">3.5</td><td>Everyone is forced to act by the qualities born of the modes of nature. No one can stay without doing something even for a moment.</td></tr>
+      <tr><td class="v">3.6</td><td>Restraining the senses while the mind keeps dwelling on sense objects makes one a pretender (<span class="sk">mithyācāra</span>). Your notes: restrain the senses, and you still can't stop thinking about it.</td></tr>
+      <tr><td class="v">3.7</td><td>Far better is the sincere person who controls the senses with the mind and works without attachment. That is <b>karma-yoga</b>. Purport: a sincere street sweeper is better than a fake meditator.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verse" id="v3-8">
+    <div class="ref">BG 3.8 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>niyataṁ kuru karma tvaṁ</span><span>karma jyāyo hy akarmaṇaḥ</span><span>śarīra-yātrāpi ca te</span><span>na prasiddhyed akarmaṇaḥ</span></p>
+    <p class="meaning">Do your prescribed duty, for working is better than not working. Without work you cannot even keep your body going.</p>
+    <div class="words"><span><i>niyatam</i> · prescribed</span><span><i>jyāyaḥ</i> · better</span><span><i>akarmaṇaḥ</i> · than no work</span><span><i>śarīra-yātrā</i> · maintaining the body</span></div>
+  </div>
+  <div class="purport"><span class="label">Purport point</span>
+    <p>Arjuna was a householder and a military general, a kṣatriya. Kṛṣṇa did not want him to become a pretender renunciate. Prescribed duties gradually clean the heart. "Renunciation" as a way to live off others is never approved.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Kaam chhodna solution nahi hai, kyunki soul ka nature hi active rehna hai. Body baith bhi jaaye toh mind chalta rehta hai. Isliye Kṛṣṇa kehte hain: apna <b>prescribed duty</b> karo. Bas kaam karne ka <b>reason</b> badal do. Wahi agle verse (3.9) ka point hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v3-9" data-toc="Bg 3.9 · Yajña = akarma">Bg 3.9: work done as yajña is the work that doesn't bind</h3>
+  <div class="verse">
+    <div class="ref">BG 3.9 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>yajñārthāt karmaṇo ’nyatra</span><span>loko ’yaṁ karma-bandhanaḥ</span><span>tad-arthaṁ karma kaunteya</span><span>mukta-saṅgaḥ samācara</span></p>
+    <p class="meaning">Apart from work done as a sacrifice (<i>yajña</i>) for Viṣṇu, all work in this world binds a person. So, son of Kuntī, do your work for His sake, free from attachment, and you will stay free from bondage.</p>
+    <div class="words"><span><i>yajña-arthāt</i> · done for Yajña (Viṣṇu)</span><span><i>karma-bandhanaḥ</i> · bondage by work</span><span><i>tat-artham</i> · for His sake</span><span><i>mukta-saṅgaḥ</i> · free from attachment</span></div>
+  </div>
+  <ul>
+    <li><b>Work for the Lord → akarma. Work for the fruits → sakarma.</b> (your notes)</li>
+    <li><b>Yajña means Viṣṇu.</b> The Vedas say <span class="sk">yajño vai viṣṇuḥ</span>. Viṣṇu is called <i>Yajña-puruṣa</i>, the person for whom every sacrifice is meant. So yajña = any activity done for Viṣṇu's pleasure.</li>
+    <li><b>3.9 is a "sacrifice of the fruitive mentality".</b> Whenever we act, we want to enjoy the result. Action done to please the Lord is called a sacrifice because we are sacrificing that "I want to enjoy" desire.</li>
+    <li><b>It needs selflessness, which is not easy.</b> So it needs guidance from a spiritual master (slide 16, and the 3.9 purport).</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Same person, three ways</th><th>Which kind of action?</th></tr></thead>
+    <tbody>
+      <tr><td>Arjuna (a kṣatriya) <b>begs</b> for a living instead of fighting</td><td><b style="color:var(--papa)">Vikarma</b> · gives up his prescribed duty</td></tr>
+      <tr><td>Arjuna <b>fights</b> as his duty, for kingdom and fame</td><td><b style="color:var(--punya)">Karma</b> · pious, but binding</td></tr>
+      <tr><td>Arjuna fights <b>for the pleasure of Viṣṇu</b></td><td><b style="color:var(--peacock)">Akarma</b> · no reaction</td></tr>
+      <tr><td>You study the Gītā <b>to finish hours or get a grade</b></td><td><b style="color:var(--punya)">Sakarma</b> · a pious activity, still for yourself</td></tr>
+      <tr><td>You study the Gītā <b>to get free from birth and death</b> and to please Kṛṣṇa</td><td><b style="color:var(--peacock)">Akarma</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="eg"><span class="label">Class example · offering grapes <span class="tag class">from your notes</span></span>
+    <p>"These are such beautiful grapes, let me offer them to the Lord." It's not that God is short of grapes. But offering them without the tendency to enjoy them yourself <b>strengthens your relationship with Him</b>.</p>
+  </div>
+  <div class="cards">
+    <div class="card punya"><h4>Sakarma</h4><p>The focus is on <b>"I"</b>: my result, my enjoyment.</p></div>
+    <div class="card akarma"><h4>Akarma</h4><p>The focus is on <b>the Supreme Lord</b>, and on going back to the spiritual world. You won't lose out materially by thinking this way.</p></div>
+  </div>
+  <div class="purport"><span class="label">Slide 17 · how yajña runs the world (Bg 3.14)</span>
+    <p>Living beings live on food grains; grains come from rain; rain comes from yajña; yajña comes from prescribed duties. Duties done as yajña keep the whole cycle running. The purport adds that when Kṛṣṇa is worshipped, the demigods who supply rain, light and air are automatically satisfied.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Kaam wahi rehta hai, sirf <b>intention</b> badalti hai. Apne liye kiya toh karma (bandhan). Kṛṣṇa ke liye kiya toh yajña, yaani akarma (mukti). Akarma itna powerful hai ki yeh sakarma aur vikarma dono ke reactions ko jala deta hai. Par "sirf Kṛṣṇa ke liye" karna aasaan nahi, isliye guru ki guidance chahiye.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="four-conditions" data-toc="The 4 conditions of akarma">When does work become akarma? The four conditions</h3>
+  <p>Your notes list four conditions. Work becomes yajña (akarma) only when <b>all four</b> are met. Each one is backed by a verse in your list:</p>
+  <div class="cards">
+    <div class="card"><div class="num">1</div><h4>Prescribed duty</h4><p>Bg 3.8, 16.23, 4.17</p></div>
+    <div class="card"><div class="num">2</div><h4>No attachment to results</h4><p>Bg 2.47</p></div>
+    <div class="card"><div class="num">3</div><h4>"I am not the doer"</h4><p>Bg 3.27, 18.13–16</p></div>
+    <div class="card"><div class="num">4</div><h4>For the Lord's pleasure</h4><p>Bg 3.9, 3.30, 5.29</p></div>
+  </div>
+
+  <h4 id="cond1">Condition 1 · It must be prescribed duty</h4>
+  <p>You can't drink alcohol "to please the Lord", or kill people "to please the Lord". The act itself must be sanctioned by scripture.</p>
+  <div class="eg"><span class="label">Class example · the soldier <span class="tag class">from your notes</span></span>
+    <p>A soldier who kills an enemy at the border gets a <b>medal</b>. The same act of killing inside the country gets him <b>prison</b>. Whether an act is right depends on whether it is your prescribed duty in that position.</p>
+  </div>
+  <div class="verse">
+    <div class="ref">BG 16.23 <span>cited in your notes</span></div>
+    <p class="tr"><span>yaḥ śāstra-vidhim utsṛjya</span><span>vartate kāma-kārataḥ</span><span>na sa siddhim avāpnoti</span><span>na sukhaṁ na parāṁ gatim</span></p>
+    <p class="meaning">One who throws aside the rules of scripture and acts on his own whims reaches neither perfection, nor happiness, nor the supreme goal.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v2-47" data-toc="Bg 2.47 · No attachment to fruits">Condition 2 · Bg 2.47: perform the duty, don't be attached to the fruit</h3>
+  <div class="verse">
+    <div class="ref">BG 2.47 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>karmaṇy evādhikāras te</span><span>mā phaleṣu kadācana</span><span>mā karma-phala-hetur bhūr</span><span>mā te saṅgo ’stv akarmaṇi</span></p>
+    <p class="meaning">Your right is only to do your duty, never to its fruits. Don't see yourself as the cause of the results, and don't become attached to not doing your duty either.</p>
+  </div>
+  <p><b>Four instructions packed into one verse:</b></p>
+  <ol>
+    <li><b>Karmaṇy evādhikāras te:</b> you have a right to your prescribed duty.</li>
+    <li><b>Mā phaleṣu kadācana:</b> you have no claim on the fruits.</li>
+    <li><b>Mā karma-phala-hetur bhūḥ:</b> don't think of yourself as the cause of the results (this leads into condition 3).</li>
+    <li><b>Mā te saṅgo ’stv akarmaṇi:</b> don't be attached to <i>not working</i> either.</li>
+  </ol>
+  <div class="purport"><span class="label">Purport point</span>
+    <p>Whoever is attached to the result becomes the cause of the action, and so has to enjoy or suffer its result. Arjuna's refusal to fight was <b>another kind of attachment</b>. Any attachment, positive or negative, causes bondage. Not doing one's duty is sinful.</p>
+  </div>
+  <div class="eg"><span class="label">Class example · the bank cashier <span class="tag class">your notes + 3.30 purport</span></span>
+    <p>A cashier counts lakhs of rupees every day, but he isn't attached to that money, or to the bank's profit or loss. "Aaj kam gina, aaj zyada gina": it makes no difference to him. He just does his job honestly. Prabhupāda uses the same example in the 3.30 purport: the cashier counts millions for his employer and claims not a cent for himself.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Mehnat poori karo, result pe haq mat jamao. Result pe attachment hoga toh tum us result ke "owner" ban jaate ho, aur owner ko hi uska reaction bhogna padta hai. Aur dhyaan rahe, "result se attached nahi hoon, isliye kaam hi nahi karunga" bhi galat hai. Yeh bhi attachment hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v3-27" data-toc="Bg 3.27 · I am not the doer">Condition 3 · Bg 3.27: don't take the credit</h3>
+  <div class="verse">
+    <div class="ref">BG 3.27 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>prakṛteḥ kriyamāṇāni</span><span>guṇaiḥ karmāṇi sarvaśaḥ</span><span>ahaṅkāra-vimūḍhātmā</span><span>kartāham iti manyate</span></p>
+    <p class="meaning">Deluded by false ego, the soul thinks "I am the doer", while in fact every activity is being carried out by the modes of material nature.</p>
+    <div class="words"><span><i>ahaṅkāra</i> · false ego</span><span><i>vimūḍha-ātmā</i> · bewildered soul</span><span><i>kartā aham</i> · "I am the doer"</span></div>
+  </div>
+  <p>Your notes: <b>don't take the credit</b>. Because of false ego, we think we did it, but the activities are carried out by the three modes. The purport adds that the body is made by material nature, which works under the Lord's supervision. The Lord is <i>Hṛṣīkeśa</i>, master of the senses. Two people can do the same work side by side; one is in false ego, the other in Kṛṣṇa consciousness, and the gap between them is huge.</p>
+</section>
+
+<section>
+  <h3 id="v18-13" data-toc="Bg 18.13–16 · Five factors of action">Bg 18.13–16: the five factors of action (added in Lecture 22)</h3>
+  <p>This is why you shouldn't claim to be the only doer: <b>five factors cooperate</b> in every action, right or wrong.</p>
+  <div class="verse">
+    <div class="ref">BG 18.13–14 <span>in your list for L22</span></div>
+    <p class="tr"><span>pañcaitāni mahā-bāho</span><span>kāraṇāni nibodha me</span><span>sāṅkhye kṛtānte proktāni</span><span>siddhaye sarva-karmaṇām</span><span>adhiṣṭhānaṁ tathā kartā</span><span>karaṇaṁ ca pṛthag-vidham</span><span>vividhāś ca pṛthak ceṣṭā</span><span>daivaṁ caivātra pañcamam</span></p>
+    <p class="meaning">Mighty-armed one, learn from Me the five causes behind the completion of every action, as taught in Sāṅkhya (Vedānta): the place of action, the doer, the various senses, the many kinds of endeavour, and fifth, the divine factor, the Supersoul.</p>
+    <div class="words"><span><i>adhiṣṭhānam</i> · place (the body)</span><span><i>kartā</i> · the doer</span><span><i>karaṇam</i> · instruments (senses)</span><span><i>ceṣṭā</i> · endeavours</span><span><i>daivam</i> · the Supreme (Supersoul)</span></div>
+  </div>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 290" role="img" aria-labelledby="d3t">
+        <title id="d3t">Five factors combining to produce an action</title>
+        <defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="box" x="20" y="14" width="300" height="42" rx="8"/><text x="36" y="41" font-size="15"><tspan font-weight="700">1 · Place of action</tspan> · the body</text>
+        <rect class="box" x="20" y="68" width="300" height="42" rx="8"/><text x="36" y="95" font-size="15"><tspan font-weight="700">2 · Performer</tspan> · the doer, the soul</text>
+        <rect class="box" x="20" y="122" width="300" height="42" rx="8"/><text x="36" y="149" font-size="15"><tspan font-weight="700">3 · Senses</tspan> · the instruments</text>
+        <rect class="box" x="20" y="176" width="300" height="42" rx="8"/><text x="36" y="203" font-size="15"><tspan font-weight="700">4 · Endeavours</tspan> · not only yours</text>
+        <rect class="box-p" x="20" y="230" width="300" height="42" rx="8"/><text x="36" y="257" font-size="15"><tspan font-weight="700">5 · Supersoul</tspan> · the final sanction</text>
+        <path class="ln" d="M320,35 C 400,35 410,130 466,140" marker-end="url(#m3)"/>
+        <path class="ln" d="M320,89 C 390,89 410,135 466,142" marker-end="url(#m3)"/>
+        <line class="ln" x1="320" y1="143" x2="466" y2="143" marker-end="url(#m3)"/>
+        <path class="ln" d="M320,197 C 390,197 410,150 466,145" marker-end="url(#m3)"/>
+        <path class="ln-p" d="M320,251 C 400,251 410,155 466,148" marker-end="url(#m3)"/>
+        <rect class="box-ink" x="470" y="108" width="190" height="72" rx="10"/>
+        <text x="565" y="139" text-anchor="middle" font-weight="700" font-size="18" class="t-inv">Action</text>
+        <text x="565" y="161" text-anchor="middle" font-size="13" class="t-inv">right or wrong (18.15)</text>
+      </svg>
+    </div>
+    <figcaption>Even for a single act, only one of the five factors is "you". The last factor, the Supersoul's sanction, decides whether anything happens at all.</figcaption>
+  </figure>
+  <div class="verse">
+    <div class="ref">BG 18.15 – 18.16 <span>in your list for L22</span></div>
+    <p class="tr"><span>śarīra-vāṅ-manobhir yat · karma prārabhate naraḥ</span><span>nyāyyaṁ vā viparītaṁ vā · pañcaite tasya hetavaḥ</span><span>tatraivaṁ sati kartāram · ātmānaṁ kevalaṁ tu yaḥ</span><span>paśyaty akṛta-buddhitvān · na sa paśyati durmatiḥ</span></p>
+    <p class="meaning">Whatever a person does with body, speech or mind, right or wrong, these five are its causes (18.15). So one who sees himself as the only doer, ignoring the five, lacks real understanding. Such a dull-minded person doesn't see things as they are (18.16).</p>
+  </div>
+  <div class="eg"><span class="label">Class examples · factor 4, "endeavours, not only yours" <span class="tag class">from your notes</span></span>
+    <ul>
+      <li>The <b>mess workers</b> cooked your food, so you had the energy to write your exam.</li>
+      <li>Someone from the <b>staff set up the mic</b>, so sir could deliver the lecture.</li>
+      <li>With relative grading, if others didn't get lower marks, how would you get an A? So <b>your A has the contribution of many people</b>.</li>
+    </ul>
+  </div>
+  <div class="purport"><span class="label">Purport point (18.13–14, 18.16)</span>
+    <p>The ultimate will lies with the Supersoul, seated in the heart as a friend (<span class="sk">sarvasya cāhaṁ hṛdi</span>, Bg 15.15). Acts done under His direction yield no reaction. A foolish person sees only the four material causes and forgets the supreme cause. The slide adds Bg 18.18: knowledge, the object of knowledge and the knower <b>motivate</b> action, while the senses, the work and the doer are its <b>constituents</b>.</p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>"Maine kiya" bolna aadha sach bhi nahi hai. Body nature ki di hui, senses nature ke, doosron ki mehnat saath mein, aur sabse upar Paramātmā ki permission. Paanch mein se sirf ek factor tum ho. Isliye credit lena (aur result pe haq jamana) ignorance hai. 18.16 aise insaan ko <i>durmati</i> kehta hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v3-30" data-toc="Bg 3.30 · Offer the results">Condition 4 · Bg 3.30: offer the results of work to Him</h3>
+  <div class="verse">
+    <div class="ref">BG 3.30 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>mayi sarvāṇi karmāṇi</span><span>sannyasyādhyātma-cetasā</span><span>nirāśīr nirmamo bhūtvā</span><span>yudhyasva vigata-jvaraḥ</span></p>
+    <p class="meaning">So, Arjuna, give up all your works to Me, with your mind fixed on Me, free from hopes of gain and from the sense of "mine", and without feverish anxiety. Fight.</p>
+    <div class="words"><span><i>mayi</i> · unto Me</span><span><i>sannyasya</i> · giving up completely</span><span><i>nirāśīḥ</i> · without desire for gain</span><span><i>nirmamaḥ</i> · without "mine"</span><span><i>vigata-jvaraḥ</i> · without fever (lethargy, anxiety)</span></div>
+  </div>
+  <p>Your notes: the jīva can hardly offer anything to God, since everything is already His. <b>What pleases the Lord is the affection the jīva shows Him.</b></p>
+  <div class="eg"><span class="label">Class example · the child's painting <span class="tag class">from your notes</span></span>
+    <p>A child runs up: "See, papa, I made a painting!" The father says "Arre waah!" even though it's just a few rough lines. What pleases the father isn't the drawing. It's the affection the child has for him.</p>
+  </div>
+  <div class="purport"><span class="label">Purport point</span>
+    <p>3.30 shows the purpose of the whole Gītā: do your duty in full Kṛṣṇa consciousness, like a soldier under a commander, without claiming ownership. The jīva can't be happy independently of the Lord, because its constitutional position is to be subordinate to His desire.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="v5-29" data-toc="Bg 5.29 · The peace formula">Bg 5.29: the peace formula</h3>
+  <div class="verse">
+    <div class="ref">BG 5.29 <span>in your list for L21 &amp; L22</span></div>
+    <p class="tr"><span>bhoktāraṁ yajña-tapasāṁ</span><span>sarva-loka-maheśvaram</span><span>suhṛdaṁ sarva-bhūtānāṁ</span><span>jñātvā māṁ śāntim ṛcchati</span></p>
+    <p class="meaning">One who knows Me as the enjoyer of all sacrifices and austerities, the supreme Lord of all the worlds, and the well-wishing friend of every living being, attains peace from material misery.</p>
+  </div>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 680 270" role="img" aria-labelledby="d4t">
+        <title id="d4t">The jīva and the Supersoul together in the heart, with Kṛṣṇa's three attributes from the peace formula</title>
+        <path class="box-s" d="M170 238 C 55 165, 35 92, 92 60 C 132 38, 164 58, 170 82 C 176 58, 208 38, 248 60 C 305 92, 285 165, 170 238 Z"/>
+        <circle class="box" cx="132" cy="128" r="26"/><text x="132" y="133" text-anchor="middle" font-size="13" font-weight="700">jīva</text>
+        <circle class="box-p" cx="208" cy="128" r="30"/><text x="208" y="125" text-anchor="middle" font-size="12" font-weight="700">Param-</text><text x="208" y="140" text-anchor="middle" font-size="12" font-weight="700">ātmā</text>
+        <text x="170" y="196" text-anchor="middle" font-size="12.5" class="t-muted">your actual best friend</text>
+        <text x="330" y="40" font-size="15" font-weight="700">Know Kṛṣṇa as…</text>
+        <text x="330" y="76" font-size="15"><tspan class="t-sk" font-weight="700">bhoktā</tspan> · the enjoyer and beneficiary</text>
+        <text x="330" y="96" font-size="13.5" class="t-muted">of every sacrifice and austerity</text>
+        <text x="330" y="132" font-size="15"><tspan class="t-sk" font-weight="700">sarva-loka-maheśvara</tspan> · the owner</text>
+        <text x="330" y="152" font-size="13.5" class="t-muted">and controller of all planets and demigods</text>
+        <text x="330" y="188" font-size="15"><tspan class="t-sk" font-weight="700">suhṛt</tspan> · the well-wishing friend</text>
+        <text x="330" y="208" font-size="13.5" class="t-muted">of every living being</text>
+        <text x="330" y="246" font-size="15" font-weight="700">→ śāntim ṛcchati: one attains peace</text>
+      </svg>
+    </div>
+    <figcaption>The heart diagram in your notes: you and the Supersoul sit together. Acknowledge your actual best friend, and thank Him.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Attribute</th><th>What it means (slide 32)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Ultimate beneficiary</b> of all sacrifices and austerities</td><td>No activity can happen without Kṛṣṇa's sanction. If He permits an activity, He has a purpose in it, so for any activity the real beneficiary is Kṛṣṇa.</td></tr>
+      <tr><td><b>Controller and proprietor</b> of all planets</td><td>One can claim ownership only of something he owned in the past, owns now and will own in the future. Only the Supreme Lord can claim that.</td></tr>
+      <tr><td><b>Benefactor and well-wisher</b> of all living beings</td><td>He is the friend of everyone, and He sits in everyone's heart.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><span class="label">Why it's called a peace formula</span>
+    <p>Lecture 21 showed why this world is never peaceful: everyone is grabbing as owner and enjoyer (icchā, dveṣa). The purport says peace is impossible, individually or collectively, until we accept the bare fact that <b>Kṛṣṇa is the owner, the enjoyer and the friend</b>. The slides add <b>Śrī Īśopaniṣad, Mantra 1</b>: everything belongs to the Lord, so accept only your quota, what you need to do your duty. Taking more than necessary is dishonesty, and everything done with that dishonesty is bad karma.</p>
+  </div>
+  <div class="key"><span class="label">Slide 33 · the fine print on akarma</span>
+    <p>Inaction (akarma) means prescribed activity done without attachment to results, only for Viṣṇu's pleasure. An action is not strictly akarma if one is not aware of these three attributes of the Lord. <b>Knowing is different from being aware.</b></p>
+  </div>
+  <div class="hing"><span class="label">Seedhi baat</span>
+    <p>Duniya mein jhagda isliye hai kyunki har koi khud ko <b>owner</b> aur <b>enjoyer</b> samajhta hai. Peace formula simple hai: owner Kṛṣṇa, enjoyer Kṛṣṇa, aur sabka sachcha dost bhi Kṛṣṇa. Yeh sirf "pata hona" kaafi nahi; har kaam karte waqt yeh <b>aware</b> rehna hai. Tab kaam akarma banta hai.</p>
+  </div>
+</section>
+
+<section>
+  <h3 id="wrap" data-toc="Putting it together">Putting it together: from a fruitive mindset to "work is worship"</h3>
+  <p>Your notes end Lecture 22 by pulling the threads together:</p>
+  <ul>
+    <li><b>The jīva sees everything with a fruitive mindset</b> (food, the opposite sex, everything is "for my enjoyment"). We came into the material world with the desire to enjoy separately from the Lord, so this mindset is very hard to change.</li>
+    <li><b>The Gītā's message makes the change possible.</b> Once one understands that the human form is rare and that birth and death keep repeating, the conclusion is: "Let me work to please the Supreme Lord." We <b>dovetail</b> our endeavours so they take us closer to Him.</li>
+    <li><b>Why the jīva is "very, very trapped"</b> (your addiction example): a seed becomes a plant, the plant gives more seeds, and those give more plants. Every satisfied desire plants more desires.</li>
+  </ul>
+  <div class="eg"><span class="label">From your notes · Kali-yuga in your pocket</span>
+    <p>Satya, Tretā, Dvāpara, <b>Kali</b>: today Kali-yuga sits in your pocket as your phone. It's the perfect bīja-and-kūṭa machine. Every scroll is a small action that strengthens the tendency to scroll again.</p>
+  </div>
+  <div class="key"><span class="label">"Work is worship" (karm hī pūjā hai) · when is it true?</span>
+    <p>Only when it is <b>prescribed duty</b> done with <b>the only motivation of pleasing Lord Viṣṇu</b>. Claiming ownership of the results doesn't make work worship. This is exactly the four conditions: prescribed, unattached, not the doer, for the Lord.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Platforms of worship (slide 37)</th><th>Motive</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fear</b></td><td>Worship so that nothing goes wrong.</td></tr>
+      <tr><td><b>Desire</b></td><td>Worship expecting material results in return.</td></tr>
+      <tr><td><b>Duty</b></td><td>Worship out of scriptural obligation.</td></tr>
+      <tr><td><b>Love</b></td><td>Worship out of selfless love, only to give happiness to the Lord. This is the platform of akarma.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="purport"><span class="label">Preview of Karma-yoga (slide 38) · sannyāsa vs tyāga</span>
+    <p><b>Sannyāsa</b> is giving up one's work. <b>Tyāga</b> is giving up the fruits of work. They aim at the same thing, but <b>tyāga is better</b>, because an embodied being can't give up all activity. Cultivate the mood of tyāga. This comes back in Lectures 30–31 on the Yoga page.</p>
+  </div>
+</section>
+
+<!-- ======================= EXAM CORNER ======================= -->
+<section class="exam wide">
+  <h2 id="exam" data-toc="Exam corner">Exam corner</h2>
+
+  <h3 id="ex-defs" data-toc="Definitions">Definitions to write word-perfect</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><b>Karma</b> (Bg 8.3)</td><td>Activity pertaining to the development of material bodies; fruitive action that brings a reaction and so a future body.</td></tr>
+      <tr><td><b>Sakarma / karma (puṇya)</b></td><td>Action impelled by the three modes but according to scriptural regulations.</td></tr>
+      <tr><td><b>Vikarma (pāpa)</b></td><td>Action impelled by the modes against scriptural injunctions; also, not doing one's prescribed duty.</td></tr>
+      <tr><td><b>Akarma</b></td><td>Action without reaction: prescribed duty done without attachment to results, only for the pleasure of the Supreme Lord.</td></tr>
+      <tr><td><b>Yajña</b></td><td>Any activity done for the pleasure of Viṣṇu (Yajña-puruṣa).</td></tr>
+      <tr><td><b>Brahman / adhyātma</b> (8.3)</td><td>Brahman = the indestructible living entity; adhyātma = its eternal nature, the self.</td></tr>
+      <tr><td><b>Prārabdha</b></td><td>Manifested reaction: bodily features and circumstances of birth.</td></tr>
+      <tr><td><b>Aprārabdha</b></td><td>Unmanifested reaction in stock; felt as distress or anxiety without apparent reason.</td></tr>
+      <tr><td><b>Kūṭa</b></td><td>Sinful or pious inclination created by repeating an activity; strengthened by association.</td></tr>
+      <tr><td><b>Bīja</b></td><td>The desire to perform a pious or sinful act, leading to plans and efforts.</td></tr>
+      <tr><td><b>Karma-yoni</b></td><td>The human form of life, the only species that generates new karma.</td></tr>
+      <tr><td><b>False ego (ahaṅkāra)</b> (3.27)</td><td>The illusion that "I am the doer", while activities are actually carried out by the modes of nature.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-lists" data-toc="Lists to memorise">Lists to memorise</h3>
+  <div class="cards">
+    <div class="card"><h4>3 kinds of action (4.17)</h4><p>Karma · Vikarma · Akarma</p></div>
+    <div class="card"><h4>4 kinds of reactions</h4><p>Prārabdha · Aprārabdha · Kūṭa · Bīja</p></div>
+    <div class="card"><h4>5 factors of action (18.14)</h4><p>Body (place) · Doer · Senses · Endeavours · Supersoul</p></div>
+    <div class="card"><h4>4 conditions of akarma</h4><p>Prescribed duty · No attachment to results · Not the doer · For the Lord's pleasure</p></div>
+    <div class="card"><h4>3 attributes, peace formula (5.29)</h4><p>Enjoyer of all sacrifice · Lord of all worlds · Friend of all beings</p></div>
+    <div class="card"><h4>4 instructions in 2.47</h4><p>Right to duty · No right to fruits · Not the cause of results · Not attached to inaction</p></div>
+    <div class="card"><h4>2 kinds of vikarma</h4><p>Acting against scripture · Not doing prescribed duty</p></div>
+    <div class="card"><h4>4 platforms of worship</h4><p>Fear · Desire · Duty · Love</p></div>
+  </div>
+
+  <h3 id="ex-recall" data-toc="Verse quick-recall">Verse quick-recall</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Verse</th><th>Opening words</th><th>Gist</th></tr></thead>
+    <tbody>
+      <tr><td class="v">8.3</td><td class="sk">akṣaraṁ brahma paramaṁ</td><td>Defines Brahman (jīva), adhyātma (self) and karma (body-producing action).</td></tr>
+      <tr><td class="v">4.16</td><td class="sk">kiṁ karma kim akarmeti</td><td>Even the wise are confused about action and inaction.</td></tr>
+      <tr><td class="v">4.17</td><td class="sk">karmaṇo hy api boddhavyaṁ</td><td>Understand karma, vikarma and akarma; the way of action is deep.</td></tr>
+      <tr><td class="v">3.8</td><td class="sk">niyataṁ kuru karma tvaṁ</td><td>Do your prescribed duty; work is better than no work.</td></tr>
+      <tr><td class="v">3.9</td><td class="sk">yajñārthāt karmaṇo ’nyatra</td><td>Work as yajña for Viṣṇu frees; all other work binds.</td></tr>
+      <tr><td class="v">2.47</td><td class="sk">karmaṇy evādhikāras te</td><td>Right to duty, not to fruits; don't be attached to inaction.</td></tr>
+      <tr><td class="v">3.27</td><td class="sk">prakṛteḥ kriyamāṇāni</td><td>False ego makes one think "I am the doer".</td></tr>
+      <tr><td class="v">18.14</td><td class="sk">adhiṣṭhānaṁ tathā kartā</td><td>The five factors of action.</td></tr>
+      <tr><td class="v">18.16</td><td class="sk">tatraivaṁ sati kartāram</td><td>One who sees himself as the only doer is durmati.</td></tr>
+      <tr><td class="v">3.30</td><td class="sk">mayi sarvāṇi karmāṇi</td><td>Surrender all works to Me, without desire or "mine"; fight.</td></tr>
+      <tr><td class="v">5.29</td><td class="sk">bhoktāraṁ yajña-tapasāṁ</td><td>The peace formula: enjoyer, owner, friend.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ex-qa" data-toc="Practice questions">Practice questions with model answers</h3>
+  <div class="exam-tools"><button class="toggle" id="quizToggle" type="button" aria-pressed="false">Hide answers (self-test)</button><span style="color:var(--muted);font-size:.9rem">Hide the answers, try each question, then reveal one at a time.</span></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Define karma according to Bhagavad-gītā 8.3.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>In 8.3 Kṛṣṇa defines karma as activity pertaining to the development of the material bodies of living entities, i.e. fruitive action. Such action produces a reaction which has to be experienced in a future body, keeping the jīva in the cycle of birth and death among the 8.4 million species. The same verse defines Brahman as the indestructible living entity and adhyātma as its eternal nature.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>What are the two kinds of vikarma? Give an example of each.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>(1) Action impelled by the modes but against scriptural injunctions, e.g. cheating, meat-eating, intoxication. (2) Not doing one's prescribed duty, e.g. not taking care of old parents, or Arjuna begging instead of fighting. The 2.47 purport confirms that not doing one's duty is sinful.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Why doesn't the law of karma create new karma for animals?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Animals have very curtailed free will: their sleep and mating seasons are fixed, and their individuality is limited. So they only reap the reactions of past sakarma and vikarma. Demigods likewise mostly enjoy past puṇya. New karma (and akarma) is possible only in the human form, the karma-yoni.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>State the peace formula.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Bg 5.29: one who knows Kṛṣṇa as (1) the ultimate enjoyer and beneficiary of all sacrifices and austerities, (2) the Supreme Lord and proprietor of all planets and demigods, and (3) the benefactor and well-wisher of all living entities, attains peace from material miseries.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Short</small>Name the five factors of action.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Bg 18.14: the place of action (the body), the performer (the soul), the senses, the various kinds of endeavour, and the Supersoul. Bg 18.15: every right or wrong action by body, mind or speech comes from these five. Bg 18.16: one who thinks himself the only doer is not intelligent.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain karma, vikarma and akarma with examples. Why can't puṇya cancel pāpa?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a">
+      <p><b>Basis:</b> Bg 4.17. The intricacies of action are hard to understand, so one must know action, forbidden action and inaction.</p>
+      <p><b>Karma (sakarma):</b> action impelled by the modes but per scripture: prescribed duty, charity, feeding cows and brāhmaṇas. It gives a pleasant reaction (good birth, heaven) but still binds; when the merit is exhausted one returns (9.21).</p>
+      <p><b>Vikarma:</b> action against scripture (cheating, intoxication, meat-eating) or neglect of prescribed duty. It brings suffering and lower births.</p>
+      <p><b>Akarma:</b> prescribed duty done without attachment, only for the Lord's pleasure (3.9). It brings no reaction and uproots past reactions. Example: Arjuna begging = vikarma; fighting for the kingdom = karma; fighting for Viṣṇu's pleasure = akarma.</p>
+      <p><b>Why no cancelling:</b> karma and vikarma both bring reactions in the form of a future body (dry stool vs wet stool). Each has its own separate reactions to be experienced; puṇya is not spiritual, only relatively better. Only akarma frees.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain the four kinds of reactions. Why is akarma needed to end them?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a">
+      <p><b>Prārabdha</b> (manifested): body and birth circumstances, e.g. tall or short, rich or poor. <b>Aprārabdha</b> (unmanifested): reactions in stock, felt as unexplained anxiety; they manifest when the opportunity comes, like firewood waiting for a match. <b>Kūṭa</b> (inclination): repeated action creates a tendency, strengthened by association. <b>Bīja</b> (desire): a strong desire that leads to plans and efforts, i.e. new action.</p>
+      <p>Prārabdha and aprārabdha finish once experienced, but kūṭa and bīja keep producing new action, so karma never ends on its own. Its root is the jīva's original envy of the Lord, which every action carries. Hence no amount of karma can end karma. Akarma (yajña for Viṣṇu) uproots all four. Bg 9.2 purport: all reactions, fructified, stored or in seed form, vanish for one in devotional service; Padma Purāṇa: <span class="sk">aprārabdha-phalaṁ pāpaṁ kūṭaṁ bījaṁ phalonmukham…</span></p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>"Work is worship." When is this statement true? Explain using verses.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a">
+      <p>Work becomes worship (yajña, akarma) only when four conditions are met:</p>
+      <ol><li><b>Prescribed duty</b> (3.8, 16.23): one can't worship through forbidden acts; a soldier's killing at the border earns a medal, the same act at home earns prison.</li>
+      <li><b>Without attachment to results</b> (2.47): like a bank cashier who counts lakhs but claims none.</li>
+      <li><b>Without false ego</b> (3.27, 18.13–16): the modes act; five factors produce every action, the final one being the Supersoul.</li>
+      <li><b>For the Lord's pleasure</b> (3.9, 3.30): what pleases Him is our affection, like a father pleased by his child's rough painting.</li></ol>
+      <p>Done in awareness of Kṛṣṇa as enjoyer, owner and friend (5.29), such work brings peace. Claiming ownership of the results does not make work worship.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>If B's death was in B's karma, why does X get a reaction for killing him?</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>One cannot suffer or enjoy more than what is in one's karma, so B's death came from B's own past reactions. But X was not forced; X used free will with a wrong desire and committed a wrong deed. Reactions follow desire and deed, so X earns a fresh reaction (stored as aprārabdha, to fructify later). Class summary: "X had desire, B had karma." "It was his karma" can never justify a wrong act.</p></div></div>
+
+  <div class="qa"><div class="q"><small>Long</small>Explain why one cannot avoid karma by simply giving up work.</div>
+    <button class="reveal" type="button">Show answer</button><div class="a"><p>Bg 3.4: perfection doesn't come from merely abstaining from work or from renunciation alone. 3.5: everyone is forced to act by the modes; no one can be inactive even for a moment. 3.6: restraining the senses while the mind dwells on sense objects is pretence. 3.8: work is better than no work, and even the body can't be maintained without it. Our nature is accumulated over many lives; one who runs to the forest gets bored and returns, or becomes attached to the cave. 2.47 also warns against attachment to inaction. The solution is not to stop work but to change its purpose: work as yajña (3.9).</p></div></div>
+
+  <h3 id="ex-mix" data-toc="Common mix-ups">Common mix-ups</h3>
+  <div class="mix">
+    <div><b>Akarma ≠ not working.</b> Akarma is work without reaction. Not doing your duty is vikarma.</div>
+    <div><b>Puṇya ≠ spiritual.</b> Pious karma still binds; it is only better than pāpa.</div>
+    <div><b>"Brahman" in 8.3 is the jīva,</b> not Kṛṣṇa. Kṛṣṇa is Parabrahman.</div>
+    <div><b>The Lord is not "the punisher".</b> The law is administered by demigods; the Lord is the law-<i>maker</i>, and the law itself is His compassion.</div>
+    <div><b>Prārabdha vs aprārabdha:</b> prārabdha = already visible (body, birth); aprārabdha = in stock, not yet visible.</div>
+    <div><b>Kūṭa vs bīja:</b> kūṭa = tendency created by repetition; bīja = a full desire that drives planning and effort.</div>
+    <div><b>Sannyāsa vs tyāga:</b> sannyāsa = giving up work; tyāga = giving up the fruits. Tyāga is recommended.</div>
+  </div>
+
+  <p class="footer-note">Built from your handwritten notes (Karma lectures, 18–21 Mar), the course slide deck "Karma", and <i>Bhagavad-gītā As It Is</i>. Verse meanings are written in simple words for study; check the book for Prabhupāda's exact translation before quoting it in an exam. Next page: <b>Modes of Material Nature</b> (Lectures 23–25).</p>
+</section>
+
+  </main>
+</div>
+<script>
+(function(){
+  // Collapse the contents rail by default on narrow screens.
+  var rail = document.getElementById('rail');
+  if (window.matchMedia('(max-width: 980px)').matches) rail.removeAttribute('open');
+  // Highlight the section being read.
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    for (var i=0;i<targets.length;i++){ if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  // Self-test mode: hide model answers until revealed.
+  var btn = document.getElementById('quizToggle');
+  if (btn){
+    btn.addEventListener('click', function(){
+      var on = document.body.classList.toggle('quiz');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Show all answers' : 'Hide answers (self-test)';
+      document.querySelectorAll('.qa.open').forEach(function(q){ q.classList.remove('open'); });
+    });
+  }
+  document.querySelectorAll('.qa .reveal').forEach(function(b){
+    b.addEventListener('click', function(){ b.closest('.qa').classList.add('open'); });
+  });
+})();
+</script>
+</body>
+</html>
