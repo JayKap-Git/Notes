@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMAT Prep Manual</title>
+<meta name="claude:search" content="A study manual for the GMAT Focus Edition covering Quantitative Reasoning, Verbal Reasoning and Data Insights topic by topic and pattern by pattern, with explanations in English and Hinglish. It has an exam-format map, timing checkpoints, a 12-week study plan, interactive Data Insights demos and a practice question bank with solutions. Looks like a test-centre noteboard with grid paper, marker colours and a highlighter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study manual: calm, dense, exact
+   IDEA the GMAT test-centre noteboard: laminated grid sheet, marker ink, a highlighter
+   PICTURE exam map: three 45-minute columns of question squares + a 205-805 score ruler with the target marked
+   COLOUR white ground, near-black ink, marker blue (Quant), brick (Verbal), green (Data Insights), highlighter yellow
+   TYPE Schibsted Grotesk display + Inter text + JetBrains Mono for formulas
+   LAYOUT title and language switch across the top, exam map beneath; then sticky sidebar of topics + content column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--grid:light-dark(#e6ecf5,#1b212a);--ink:light-dark(#14171c,#e8eaee);--mute:light-dark(#566070,#9ba4b3);--line:light-dark(#dbe0e8,#2a313c);--panel:light-dark(#f7f9fc,#151a21);--q:light-dark(#1f5fd6,#86b4ff);--qs:light-dark(#eaf1fd,#142440);--v:light-dark(#b9361f,#ff9580);--vs:light-dark(#fcede9,#3a1b15);--d:light-dark(#0b7f54,#62d6a6);--ds:light-dark(#e5f4ed,#11302a);--hl:light-dark(#ffe14d,#d9bd2f);--hib:light-dark(#fffae0,#232011);--hik:light-dark(#7a5d00,#e8cf6a);--ok:light-dark(#0b7f54,#62d6a6);--bad:light-dark(#c0321b,#ff8f78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Schibsted Grotesk",Inter,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+code,.m{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.92em}
+mark{background:var(--hl);color:#14171c;padding:0 .2em;border-radius:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-lang="both">
+
+<style>
+.top{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.head h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-wrap:balance}
+.head p{margin:10px 0 0;max-width:62ch;color:var(--mute);font-size:17px;background:var(--bg)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--bg)}
+.lang button{font:600 15px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:0 16px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--hl);outline-offset:-3px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sec{background:var(--bg);border:1.5px solid var(--c);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.sec h2{font-size:22px;color:var(--c)}
+.sec .facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
+.sec .facts span{white-space:nowrap}
+.sq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.sq i{display:block;aspect-ratio:1;border-radius:3px;background:var(--c)}
+.sq i.alt{background:transparent;border:1.5px solid var(--c)}
+.sec ul{margin:0;padding-left:18px;color:var(--mute);font-size:14.5px}
+.sec .key{font-size:13.5px;color:var(--mute)}
+.ruler{margin-top:22px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.ruler h3{font-size:18px;margin-bottom:8px}
+.rl{position:relative;height:118px}
+.rl .bar{position:absolute;left:0;right:0;top:52px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--qs),var(--q))}
+.rl .mk{position:absolute;transform:translateX(-50%);font-size:13.5px;text-align:center;white-space:nowrap;line-height:1.25}
+.rl .mk.up{top:0}.rl .mk.dn{top:74px}
+.rl .mk b{display:block;font-size:15px}
+.rl .tick{position:absolute;top:44px;width:2px;height:30px;background:var(--ink);transform:translateX(-1px)}
+.rl .zone{position:absolute;top:46px;height:26px;border:2px solid var(--ink);border-radius:5px;background:color-mix(in srgb,var(--hl) 70%,transparent)}
+.rl .tgt{background:var(--v);width:3px;top:40px;height:36px}
+.rl .end{position:absolute;top:74px;font-size:13.5px;color:var(--mute)}
+@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr)}.sq{grid-template-columns:repeat(16,minmax(0,1fr))}}
+@media(max-width:520px){.rl .mk{font-size:12.5px}.rl .mk b{font-size:13.5px}.rl .hide-s{display:none}}
+</style>
+<header class="top band">
+ <div class="in">
+  <div class="head">
+   <div>
+    <h1>GMAT prep manual</h1>
+    <p>Quant, Verbal and Data Insights, topic by topic and pattern by pattern. Every concept is explained in English and in Hinglish, and there is a practice bank with full solutions at the end.</p>
+   </div>
+   <div class="lang" role="group" aria-label="Explanation language">
+    <button type="button" id="lg-both" data-l="both" aria-pressed="true">Both</button>
+    <button type="button" id="lg-en" data-l="en" aria-pressed="false">English</button>
+    <button type="button" id="lg-hi" data-l="hi" aria-pressed="false">Hinglish</button>
+   </div>
+  </div>
+
+  <div class="map" aria-label="Exam map: three sections, 45 minutes each">
+   <div class="sec" style="--c:var(--q)">
+    <h2>Quantitative Reasoning</h2>
+    <div class="facts"><span>21 questions</span><span>45 min</span><span>≈2:08 each</span></div>
+    <div class="sq" id="sq-q"></div>
+    <ul><li>Problem Solving only: arithmetic and algebra</li><li>No geometry, no Data Sufficiency here</li><li>No calculator</li></ul>
+    <div class="key">Section score 60–90</div>
+   </div>
+   <div class="sec" style="--c:var(--v)">
+    <h2>Verbal Reasoning</h2>
+    <div class="facts"><span>23 questions</span><span>45 min</span><span>≈1:57 each</span></div>
+    <div class="sq" id="sq-v"></div>
+    <ul><li>Critical Reasoning (filled squares)</li><li>Reading Comprehension (outlined), about 4 passages</li><li>No Sentence Correction</li></ul>
+    <div class="key">Section score 60–90 · CR/RC split varies by test; shown roughly</div>
+   </div>
+   <div class="sec" style="--c:var(--d)">
+    <h2>Data Insights</h2>
+    <div class="facts"><span>20 questions</span><span>45 min</span><span>2:15 each</span></div>
+    <div class="sq" id="sq-d"></div>
+    <ul><li>Data Sufficiency (filled squares)</li><li>Table, Graphics, Two-Part, Multi-Source (outlined)</li><li>On-screen calculator allowed</li></ul>
+    <div class="key">Section score 60–90 · type mix varies by test; shown roughly</div>
+   </div>
+  </div>
+
+  <div class="ruler">
+   <h3>Total score 205–805: where your target sits</h3>
+   <div class="rl" id="ruler">
+    <div class="bar"></div>
+    <div class="end" style="left:0">205</div><div class="end" style="right:0">805</div>
+    <div class="tick" style="left:58.3%"></div>
+    <div class="mk up" style="left:58.3%"><b>≈555</b>average test-taker</div>
+    <div class="zone" style="left:78.5%;width:2.3%"></div>
+    <div class="mk up" style="left:79.6%"><b>676–690</b><span class="hide-s">top-school </span>class averages</div>
+    <div class="tick tgt" style="left:83.3%"></div>
+    <div class="mk dn" style="left:83.3%"><b>705+</b>your target</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.bar2{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.bar2{position:sticky;top:0}}
+.bar2 .in{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto;max-width:none}
+.bar2 a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:0 14px;min-height:40px;display:flex;align-items:center;border-radius:999px;border:1.5px solid transparent}
+.bar2 a:hover{border-color:var(--line)}
+.bar2 a.q{color:var(--q)}.bar2 a.v{color:var(--v)}.bar2 a.d{color:var(--d)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:1040px){.wrap{grid-template-columns:250px minmax(0,1fr)}}
+nav.side{display:none}
+@media(min-width:1040px){nav.side{display:block;position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:28px 4px 28px 0;font-size:14.5px}}
+nav.side h4{font-size:14px;margin:18px 0 6px;color:var(--mute)}
+nav.side a{display:flex;gap:8px;align-items:baseline;text-decoration:none;padding:3px 6px;border-radius:6px;line-height:1.35}
+nav.side a:hover{background:var(--panel)}
+nav.side a .c{font:600 12.5px "JetBrains Mono",monospace;color:var(--mute);flex:none;width:2.6em}
+nav.side a.done .t::after{content:" ✓";color:var(--ok);font-weight:700}
+main{padding-block:28px 80px}
+</style>
+<div class="bar2"><div class="in">
+ <a href="#format">Format</a><a href="#strategy">Strategy</a><a href="#plan">Study plan</a>
+ <a class="q" href="#quant">Quant</a><a class="v" href="#verbal">Verbal</a><a class="d" href="#di">Data Insights</a><a href="#practice">Practice</a>
+</div></div>
+
+<style>
+.part{padding-top:24px}
+.part>h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:28px 0 8px;text-wrap:balance}
+.part>.lead{font-size:17px;max-width:70ch;color:var(--mute);margin:0 0 8px}
+.topic{border-top:1.5px solid var(--line);padding:32px 0 8px;scroll-margin-top:72px}
+.topic>h3{font-size:clamp(24px,3vw,32px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.topic>h3 .tag{font:600 14px "JetBrains Mono",monospace;padding:4px 8px;border-radius:6px;background:var(--pc-s,var(--panel));color:var(--pc,var(--ink))}
+.topic>h3 .dn{margin-left:auto;font:600 14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.topic>h3 .dn[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.part.q{--pc:var(--q);--pc-s:var(--qs)}.part.v{--pc:var(--v);--pc-s:var(--vs)}.part.d{--pc:var(--d);--pc-s:var(--ds)}
+p{margin:0 0 12px;max-width:74ch}
+.hi{background:var(--hib);border-radius:10px;padding:10px 14px;max-width:74ch}
+.hi::before{content:"Hinglish";display:block;font-size:13px;font-weight:700;color:var(--hik);margin-bottom:2px}
+body[data-lang=en] .hi{display:none}
+body[data-lang=hi] .en{display:none}
+body[data-lang=hi] .hi::before{display:none}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0 18px;font:14.5px/1.75 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto}
+.f div{white-space:nowrap}
+.f .k{color:var(--mute);font-family:Inter,sans-serif;font-size:13.5px}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin:8px 0 18px}
+.pat{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.pat h4{font-size:19px;color:var(--pc,var(--ink));margin-bottom:4px}
+.pat p{margin:0 0 6px}
+.pat .hi{margin-bottom:6px}
+.ex{margin-top:auto;background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.ex .s{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.ex .s b:first-child{color:var(--ok)}
+.trap{border-left:0;background:var(--vs);border-radius:12px;padding:12px 16px 12px 16px;margin:10px 0 18px;max-width:80ch}
+.trap h4{font-size:17px;color:var(--v);margin-bottom:6px}
+.trap ul{margin:0;padding-left:20px}
+.trap li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;margin:10px 0 18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 28px}
+ul.tight{padding-left:20px;margin:6px 0 14px}ul.tight li{margin:4px 0}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+
+<div class="wrap">
+<nav class="side" id="side" aria-label="Topics"></nav>
+<main id="main">
+
+<section class="part" id="overview">
+<h2>The exam, how it scores, and how to prepare</h2>
+
+<div class="topic" id="format">
+<h3><span class="tag">O1</span>Exam format</h3>
+<p class="en">The current GMAT (launched as the "Focus Edition" in late 2023; the older version was retired in January 2024) has three sections of 45 minutes each: 64 questions in 2 hours 15 minutes, with one optional 10-minute break that you can take after the first or the second section. You choose the section order before you start.</p>
+<p class="hi">Abhi wala GMAT (jo pehle "Focus Edition" kehlata tha) mein teen sections hain, har ek 45 minute ka. Total 64 questions, 2 ghante 15 minute. Ek optional 10 minute ka break milta hai, pehle ya doosre section ke baad. Sections ka order aap khud choose karte ho.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Section</th><th class="n">Questions</th><th class="n">Time</th><th>Question types</th><th>Calculator</th><th class="n">Score</th></tr></thead>
+<tbody>
+<tr><td><b style="color:var(--q)">Quantitative Reasoning</b></td><td class="n">21</td><td class="n">45 min</td><td>Problem Solving (5 choices): arithmetic, algebra, word problems, statistics, counting, probability</td><td>No</td><td class="n">60–90</td></tr>
+<tr><td><b style="color:var(--v)">Verbal Reasoning</b></td><td class="n">23</td><td class="n">45 min</td><td>Critical Reasoning (short arguments) and Reading Comprehension (passages with 3–4 questions each)</td><td>No</td><td class="n">60–90</td></tr>
+<tr><td><b style="color:var(--d)">Data Insights</b></td><td class="n">20</td><td class="n">45 min</td><td>Data Sufficiency, Multi-Source Reasoning, Table Analysis, Graphics Interpretation, Two-Part Analysis</td><td>Yes, on-screen</td><td class="n">60–90</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h4 style="font-size:18px;margin:6px 0">Rules that change how you play</h4>
+<ul class="tight en">
+<li><b>Adaptive by question.</b> Each section adjusts difficulty to your answers, so the early questions are not "worth more", but a run of careless misses pulls you into easier questions with a lower ceiling.</li>
+<li><b>Bookmark and edit.</b> You can bookmark any question and review it at the end of the section, but you can change at most 3 answers per section. If time runs out, the review screen is skipped.</li>
+<li><b>Never leave blanks.</b> Unanswered questions are penalised more heavily than wrong ones. With 2 minutes left, guess on everything remaining.</li>
+<li><b>Multi-part DI questions are all-or-nothing.</b> A Two-Part or Table question with one wrong part scores as wrong.</li>
+<li><b>No essay, no separate IR, no Sentence Correction, no geometry.</b> Ignore old-GMAT material on those.</li>
+</ul>
+<div class="hi">Har section adaptive hai: aapke answers ke hisaab se agla question easy ya tough aata hai. End mein bookmarked questions review kar sakte ho, lekin sirf 3 answers change kar sakte ho per section. Koi question blank mat chhodo, kyunki blank ki penalty galat answer se zyada hai. DI ke multi-part questions mein ek bhi part galat matlab poora galat. Purane GMAT ka SC, geometry aur essay ab exam mein nahi hai, unpe time waste mat karna.</div>
+</div>
+<div>
+<h4 style="font-size:18px;margin:6px 0">Scoring</h4>
+<p class="en">The total runs from 205 to 805 in steps of 10, built from the three section scores (each 60–90), all weighted equally. Recent class averages at top US programs sit around 676–690 (for example Wharton 676, Stanford 689, Columbia 690). For deferred-MBA applications in your final year, where you have no work experience to lean on, aim for <mark>705+</mark> so the score is a clear strength. The score stays valid for 5 years, which comfortably covers a deferred start.</p>
+<p class="hi">Total score 205 se 805 tak hota hai, teeno sections barabar weight ke saath. Top colleges ka average lagbhag 676–690 hai. Deferred MBA mein aapke paas work experience nahi hoga, isliye 705+ ka target rakho taaki score aapki strength bane. Score 5 saal valid rehta hai.</p>
+</div>
+</div>
+</div>
+
+<div class="topic" id="strategy">
+<h3><span class="tag">O2</span>Timing and test-day strategy</h3>
+<p class="en">Pace with checkpoints, not per-question stopwatches. Glance at the clock only at these question numbers; if you are behind, make one fast guess to catch up rather than rushing everything.</p>
+<p class="hi">Har question pe ghadi mat dekho. Sirf in checkpoints pe time check karo. Agar peeche ho, toh ek tough question pe smart guess maar ke aage badho, saare questions mein jaldi mat karo.</p>
+<div class="tw"><table>
+<thead><tr><th>Section</th><th class="n">After question</th><th class="n">Time left should be about</th><th class="n">After question</th><th class="n">Time left should be about</th></tr></thead>
+<tbody>
+<tr><td style="color:var(--q);font-weight:700">Quant (21)</td><td class="n">7</td><td class="n">30 min</td><td class="n">14</td><td class="n">15 min</td></tr>
+<tr><td style="color:var(--v);font-weight:700">Verbal (23)</td><td class="n">8</td><td class="n">29 min</td><td class="n">16</td><td class="n">13 min</td></tr>
+<tr><td style="color:var(--d);font-weight:700">Data Insights (20)</td><td class="n">7</td><td class="n">29 min</td><td class="n">14</td><td class="n">13 min</td></tr>
+</tbody></table></div>
+<div class="cols">
+<ul class="tight en">
+<li><b>The 2.5-minute rule.</b> If you have no plan after 60 seconds, or you're past 2.5 minutes, eliminate what you can, guess, bookmark, move on.</li>
+<li><b>Use the 3 edits on bookmarked questions you nearly cracked,</b> not on ones you had no idea about.</li>
+<li><b>Section order.</b> Try two orders in mocks (for example Quant → DI → Verbal, or Verbal first while fresh) and keep the one where your total is higher.</li>
+<li><b>Break.</b> Take the 10 minutes. Water, a short walk, no re-thinking the last section.</li>
+<li><b>Noteboard habits.</b> Write A B C D E for every question and cross out eliminated choices; for DS write the AD/BCE grid.</li>
+</ul>
+<div class="hi">Agar 60 second mein approach clear nahi hai ya 2.5 minute ho gaye, toh guess karo, bookmark karo, aage chalo. 3 edits unhi questions pe use karo jo almost solve ho gaye the. Mocks mein do alag section orders try karo aur jisme score zyada aaye wahi rakho. Break zaroor lo. Har question ke liye noteboard pe A–E likho aur galat options kaato.</div>
+</div>
+</div>
+
+<div class="topic" id="plan">
+<h3><span class="tag">O3</span>12-week study plan</h3>
+<p class="en">About 2–2.5 hours on weekdays and 4 hours on weekend days. Start with one official practice exam as a diagnostic so you know your baseline, then follow the blocks below. Move faster through topics the diagnostic shows you already own; your Quant base from engineering will make the first block quick, so give the saved time to Verbal.</p>
+<p class="hi">Weekdays 2–2.5 ghante, weekend pe 4 ghante. Pehle ek official mock diagnostic ke liye do, taaki pata chale aap kahan khade ho. Engineering background ki wajah se Quant jaldi niklega, toh jo time bache woh Verbal ko do.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th class="n">Week</th><th>Focus</th><th>Pages here</th><th>Output by end of week</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>Diagnostic mock; Quant toolkit; number properties</td><td>O1–O3, Q0–Q1</td><td>Baseline score, error log started</td></tr>
+<tr><td class="n">2</td><td>Fractions/percents, ratios and mixtures, exponents</td><td>Q2–Q4</td><td>Pattern examples solved without looking</td></tr>
+<tr><td class="n">3</td><td>Algebra, inequalities, absolute value, functions, sequences</td><td>Q5–Q6</td><td>30 mixed algebra questions under time</td></tr>
+<tr><td class="n">4</td><td>Rates, work, interest, profit; statistics</td><td>Q7–Q9</td><td>Formula sheet memorised</td></tr>
+<tr><td class="n">5</td><td>Counting, probability, overlapping sets; Quant mixed sets</td><td>Q10–Q12, practice bank</td><td>Quant practice set at 80%+</td></tr>
+<tr><td class="n">6</td><td>Argument structure; Assumption, Strengthen, Weaken</td><td>V0–V4</td><td>Find the conclusion in under 20 s</td></tr>
+<tr><td class="n">7</td><td>Evaluate, Inference, Paradox, Boldface, Flaw, Complete</td><td>V5–V10</td><td>CR at 75%+ in timed sets</td></tr>
+<tr><td class="n">8</td><td>Reading Comprehension method and question types</td><td>V11–V12</td><td>Passage map in under 3 min</td></tr>
+<tr><td class="n">9</td><td>Data Sufficiency in depth</td><td>D0–D1</td><td>DS grid automatic; value vs yes/no clear</td></tr>
+<tr><td class="n">10</td><td>Table, Graphics, Two-Part, Multi-Source</td><td>D2–D5</td><td>All demo questions right; timed DI set</td></tr>
+<tr><td class="n">11</td><td>Full mocks 2–3, deep review of every miss</td><td>Error log</td><td>Section pacing on target</td></tr>
+<tr><td class="n">12</td><td>Mocks 4–5, weakest patterns, test-day routine</td><td>Weak topics</td><td>Two mocks at or near target</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h4 style="font-size:18px;margin:6px 0">The error log (most important habit)</h4>
+<p class="en">For every question you miss or guess, log: source, section, topic, <b>pattern</b>, why it went wrong (concept gap, misread, careless, timing), and a one-line rule for next time. Re-solve logged questions a week later. Your score moves when the same pattern stops costing you twice.</p>
+<p class="hi">Har galat ya guess kiye question ko log karo: kahan se aaya, kaunsa topic, kaunsa pattern, galti kyun hui (concept, misread, careless, timing), aur agli baar ke liye ek line ka rule. Ek hafte baad wahi questions dubara solve karo. Score tab badhta hai jab ek hi pattern pe do baar galti band ho jaati hai.</p>
+</div>
+<div>
+<h4 style="font-size:18px;margin:6px 0">Material to use alongside this page</h4>
+<ul class="tight">
+<li><b>GMAT Official Guide</b> (current edition) plus the Quant and Verbal review books: real questions, the best practice there is.</li>
+<li><b>Official Practice Exams</b> from mba.com: the only mocks that use the real scoring algorithm. Save them for weeks 1, 11 and 12.</li>
+<li><b>GMAT Club forum</b>: search any Official Guide question to see several solution approaches.</li>
+<li>Book the exam date early (around week 8) so the plan has a deadline, and leave room for one retake before your application rounds.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="part q" id="quant">
+<h2 style="color:var(--q)">Quantitative Reasoning</h2>
+<p class="lead">21 Problem Solving questions in 45 minutes, no calculator. Only arithmetic and algebra are tested, but the questions reward spotting the pattern over grinding the algebra. Each topic below gives the core rules, then the recurring question patterns with a worked example, then the traps.</p>
+<p class="hi">Quant mein 21 questions, 45 minute, calculator nahi. Sirf arithmetic aur algebra aata hai. Har topic mein pehle rules, phir baar-baar aane wale patterns example ke saath, aur end mein traps diye hain.</p>
+
+<div class="topic" id="q-toolkit">
+<h3><span class="tag">Q0</span>Toolkit: solving without full algebra</h3>
+<p class="en">Five techniques cut solving time in half across every topic. Before writing equations, ask: can I plug in a choice, pick a number, test a case, estimate, or check the last digit?</p>
+<p class="hi">Har question pe seedha equation likhne se pehle socho: kya answer choices plug kar sakte hain? Koi easy number maan sakte hain? Estimate ya last digit se answer nikal sakta hai? Yeh 5 tricks time aadha kar deti hain.</p>
+<div class="pats">
+<div class="pat"><h4>Backsolving</h4>
+<p class="en"><b>Spot it:</b> the choices are plain numbers and the question asks for one unknown. <b>Do this:</b> choices are in order, so start with the middle one (C); if it's too big, go smaller, and vice versa.</p>
+<p class="hi">Jab options simple numbers hon, toh middle wala option (C) daal ke check karo. Bada aaya toh chhote option pe jao, chhota aaya toh bade pe.</p>
+<div class="ex">A number is increased by 20% and then 15 is subtracted, giving 33. What is the number? (A) 30 (B) 35 (C) 40 (D) 45 (E) 50
+<div class="s"><b>Answer C.</b> Try 40: 40 × 1.2 = 48, 48 − 15 = 33. Done in one try.</div></div></div>
+<div class="pat"><h4>Smart numbers</h4>
+<p class="en"><b>Spot it:</b> fractions or percents of an unknown whole, or variables in the answer choices. <b>Do this:</b> pick a number that divides cleanly (100 for percents, the LCM of denominators for fractions).</p>
+<p class="hi">Jab total diya hi na ho, sirf fraction ya percent ho, toh apna convenient number maan lo: percent ke liye 100, fraction ke liye denominators ka LCM.</p>
+<div class="ex">Ravi spends 1/4 of his salary on rent and 1/3 of the remainder on food. What fraction of his salary is left?
+<div class="s"><b>1/2.</b> Let salary = 12. Rent 3, remainder 9, food 3, left 6. 6/12 = 1/2.</div></div></div>
+<div class="pat"><h4>Testing cases</h4>
+<p class="en"><b>Spot it:</b> "must be true", "could be true", inequalities, signs. <b>Do this:</b> test numbers that break assumptions: a negative, 0, a fraction between 0 and 1, and 1.</p>
+<p class="hi">"Must be true" wale questions mein alag-alag type ke numbers try karo: negative, 0, fraction (0 aur 1 ke beech), aur 1. Jo option kisi case mein fail ho, woh gaya.</p>
+<div class="ex">If xy &lt; 0 and y &lt; x, which must be true? (A) x &lt; 0 (B) y &gt; 0 (C) x &gt; 0 (D) x + y &gt; 0 (E) x + y &lt; 0
+<div class="s"><b>Answer C.</b> xy &lt; 0 means opposite signs; y &lt; x forces y negative, x positive. Test x = 1, y = −5: x + y &lt; 0, so D is out. Test x = 5, y = −1: x + y &gt; 0, so E is out. Only C survives.</div></div></div>
+<div class="pat"><h4>Estimation</h4>
+<p class="en"><b>Spot it:</b> "approximately", "closest to", or choices far apart. <b>Do this:</b> round to friendly numbers and keep track of whether you rounded up or down.</p>
+<p class="hi">"Approximately" ya "closest to" dikhe, ya options door-door hon, toh numbers ko round karo aur jaldi answer nikaalo.</p>
+<div class="ex">Which is closest to (0.49 × 802) ÷ 19.8? (A) 2 (B) 8 (C) 20 (D) 40 (E) 80
+<div class="s"><b>Answer C.</b> ≈ (0.5 × 800) ÷ 20 = 400 ÷ 20 = 20.</div></div></div>
+<div class="pat"><h4>Last digit and parity checks</h4>
+<p class="en"><b>Spot it:</b> a big product or sum with choices that differ in the last digit or in odd/even. <b>Do this:</b> compute only the units digit, or only the parity.</p>
+<p class="hi">Bada multiplication ho aur options ka last digit alag ho, toh sirf units digit nikaalo. Poora multiply karne ki zaroorat nahi.</p>
+<div class="ex">37 × 43 × 52 = ? (A) 82,731 (B) 82,732 (C) 82,733 (D) 82,734 (E) 82,736
+<div class="s"><b>Answer B.</b> Units digits: 7 × 3 = 21 → 1, then 1 × 2 = 2. Only B ends in 2.</div></div></div>
+</div>
+<div class="f">
+<div class="k">Memorise (saves seconds on every question)</div>
+<div>1/2=50%  1/3=33.3%  1/4=25%  1/5=20%  1/6=16.7%  1/7≈14.3%  1/8=12.5%  1/9≈11.1%</div>
+<div>1/11≈9.09%  1/12≈8.33%  1/16=6.25%  3/8=37.5%  5/8=62.5%  7/8=87.5%</div>
+<div>11²=121 12²=144 13²=169 14²=196 15²=225 16²=256 17²=289 18²=324 19²=361 25²=625</div>
+<div>2³=8 3³=27 4³=64 5³=125 6³=216 7³=343 8³=512 9³=729 · 2¹⁰=1024</div>
+<div>√2≈1.41  √3≈1.73  √5≈2.24</div>
+</div>
+</div>
+
+<div class="topic" id="q-np">
+<h3><span class="tag">Q1</span>Number properties</h3>
+<p class="en">The most tested Quant area. It is about integers: primes and factors, divisibility, remainders, odd/even, positive/negative, and digits. Almost every question reduces to prime factorisation or to testing a small case.</p>
+<p class="hi">Yeh sabse zyada aane wala topic hai: primes, factors, divisibility, remainder, odd/even, sign aur digits. Zyadatar questions prime factorisation se ya chhote number try karke solve ho jaate hain.</p>
+<div class="f">
+<div class="k">Divisibility</div>
+<div>by 3 or 9: digit sum divisible by 3 or 9 · by 4: last two digits · by 8: last three digits · by 11: alternating digit sum</div>
+<div class="k">Primes under 50 (15 of them)</div>
+<div>2 3 5 7 11 13 17 19 23 29 31 37 41 43 47</div>
+<div class="k">Factors, HCF, LCM, remainders</div>
+<div>n = pᵃ·qᵇ·rᶜ  →  number of factors = (a+1)(b+1)(c+1)</div>
+<div>HCF(a,b) × LCM(a,b) = a × b</div>
+<div>n = d·q + r, with 0 ≤ r &lt; d</div>
+<div class="k">Units digit cycles</div>
+<div>2: 2,4,8,6 · 3: 3,9,7,1 · 7: 7,9,3,1 · 8: 8,4,2,6 · 4: 4,6 · 9: 9,1 · 0,1,5,6 never change</div>
+<div class="k">Factorials</div>
+<div>trailing zeros of n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + …   (same method for any prime p)</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Count the factors</h4>
+<p class="en"><b>Spot it:</b> "how many positive divisors/factors". <b>Do this:</b> prime-factorise, add 1 to each exponent, multiply.</p>
+<p class="hi">Number ko prime factors mein todo, har power mein 1 jodo, aur sab multiply kar do. Bas itna hi.</p>
+<div class="ex">How many positive factors does 360 have?
+<div class="s"><b>24.</b> 360 = 2³ · 3² · 5¹ → (3+1)(2+1)(1+1) = 24.</div></div></div>
+<div class="pat"><h4>Two remainder conditions</h4>
+<p class="en"><b>Spot it:</b> "leaves remainder r₁ when divided by a and r₂ when divided by b". <b>Do this:</b> list numbers fitting the first rule until one fits the second; the general answer repeats every LCM(a,b).</p>
+<p class="hi">Pehli condition wale numbers likhte jao jab tak doosri condition bhi fit na ho jaaye. Phir answer har LCM ke baad repeat hota hai.</p>
+<div class="ex">n leaves remainder 3 when divided by 5 and remainder 2 when divided by 4. What is the remainder when n is divided by 20?
+<div class="s"><b>18.</b> Remainder 3 by 5: 3, 8, 13, 18 … Check by 4: 3→3, 8→0, 13→1, 18→2 ✓. So n = 18 + 20k, remainder 18.</div></div></div>
+<div class="pat"><h4>Units digit of a power</h4>
+<p class="en"><b>Spot it:</b> "units digit of 7⁴³" or of a product of powers. <b>Do this:</b> find the cycle length (usually 4), take the exponent mod cycle (remainder 0 means the last term of the cycle).</p>
+<p class="hi">Cycle pehchano (zyadatar 4 ka hota hai), power ko cycle length se divide karo, remainder batayega cycle ka kaunsa digit. Remainder 0 ho toh cycle ka last digit.</p>
+<div class="ex">What is the units digit of 7⁴³?
+<div class="s"><b>3.</b> Cycle of 7: 7, 9, 3, 1. 43 ÷ 4 leaves 3 → third term = 3.</div></div></div>
+<div class="pat"><h4>Powers of a prime inside n!</h4>
+<p class="en"><b>Spot it:</b> trailing zeros, or "greatest k such that 3ᵏ divides 30!". <b>Do this:</b> divide n by p, p², p³ … and add the whole-number parts. Zeros come from 5s (2s are always more plentiful).</p>
+<p class="hi">n ko baar-baar p, p², p³ se divide karo aur quotients jod do. Trailing zeros ke liye 5 count karo, kyunki 2 hamesha zyada hote hain.</p>
+<div class="ex">How many trailing zeros does 50! have? Highest power of 3 dividing 30!?
+<div class="s"><b>12 and 14.</b> 50/5 = 10, 50/25 = 2 → 12. For 3 in 30!: 10 + 3 + 1 = 14.</div></div></div>
+<div class="pat"><h4>Odd/even and sign logic</h4>
+<p class="en"><b>Spot it:</b> "if xy is odd", "if x³y² &lt; 0". <b>Do this:</b> odd × odd is the only odd product; even powers hide sign, odd powers keep it.</p>
+<p class="hi">Product odd tabhi hoga jab dono odd hon. Even power sign chhupa deti hai (x² hamesha ≥ 0), odd power sign rakhti hai.</p>
+<div class="ex">If x³y² &lt; 0, what must be true?
+<div class="s"><b>x &lt; 0 and y ≠ 0.</b> y² &gt; 0 whenever y ≠ 0, so x³ must be negative, which means x &lt; 0. The sign of y is unknown.</div></div></div>
+<div class="pat"><h4>HCF × LCM = product</h4>
+<p class="en"><b>Spot it:</b> two numbers with given HCF and LCM, one number known. <b>Do this:</b> other = HCF × LCM ÷ known.</p>
+<p class="hi">Do numbers ke liye HCF × LCM = dono numbers ka product. Ek number pata ho toh doosra seedha nikal jaata hai.</p>
+<div class="ex">Two numbers have HCF 6 and LCM 72. One is 18. Find the other.
+<div class="s"><b>24.</b> 6 × 72 ÷ 18 = 24. Check: HCF(18, 24) = 6, LCM = 72 ✓.</div></div></div>
+<div class="pat"><h4>Consecutive integers</h4>
+<p class="en"><b>Spot it:</b> n(n+1)(n+2), "sum of k consecutive integers". <b>Do this:</b> product of k consecutive integers is divisible by k!; sum of k consecutive integers = k × (middle value).</p>
+<p class="hi">k consecutive integers ka product hamesha k! se divisible hota hai. Unka sum = k × beech wala number.</p>
+<div class="ex">The sum of 7 consecutive integers is 91. What is the largest?
+<div class="s"><b>16.</b> Middle = 91 ÷ 7 = 13, so the numbers are 10 to 16.</div></div></div>
+<div class="pat"><h4>Divisibility of squares</h4>
+<p class="en"><b>Spot it:</b> "n² is divisible by 72; what must divide n?" <b>Do this:</b> in a perfect square every prime has an even exponent, so n needs at least half of each exponent, rounded up.</p>
+<p class="hi">Perfect square mein har prime ki power even hoti hai. Toh n mein har prime ki power, n² wali power ka aadha (upar round karke) honi chahiye.</p>
+<div class="ex">n² is divisible by 50. Must n be divisible by 10?
+<div class="s"><b>Yes.</b> 50 = 2 · 5². n² needs a 2, so n has a 2 (then n² has 2²). n² needs 5², so n has a 5. n is divisible by 2 · 5 = 10.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>0 is even, and 0 is neither positive nor negative. 1 is not prime; 2 is the only even prime.</li>
+<li>"Integer" does not mean positive. If integers aren't stated, fractions are allowed.</li>
+<li>A remainder is always at least 0 and less than the divisor.</li>
+<li>Perfect squares are the only numbers with an odd number of factors.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-fdp">
+<h3><span class="tag">Q2</span>Fractions, decimals and percents</h3>
+<p class="en">These appear everywhere, often inside word problems. The skill is translating words into multipliers: "increase by 20%" is ×1.2, "20% less" is ×0.8, and chained changes multiply.</p>
+<p class="hi">Percent ko multiplier mein badlo: 20% badha matlab ×1.2, 20% kam matlab ×0.8. Ek ke baad ek change ho toh multipliers multiply karo, add nahi.</p>
+<div class="f">
+<div>% change = (new − old) ÷ old × 100</div>
+<div>successive a% then b%: net = a + b + ab/100   (use negatives for decreases)</div>
+<div>original = final ÷ (1 + r)   e.g. after +25%, divide by 1.25</div>
+<div>x% of y = y% of x   (8% of 50 = 50% of 8 = 4)</div>
+<div>a fraction in lowest terms terminates as a decimal ⇔ denominator = 2ᵐ·5ⁿ</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Successive changes</h4>
+<p class="en"><b>Spot it:</b> two or more percentage changes in a row. <b>Do this:</b> multiply the multipliers, or use a + b + ab/100.</p>
+<p class="hi">Do baar percent change ho toh multipliers multiply karo. +20% aur −20% se wapas same nahi aata, 4% kam ho jaata hai.</p>
+<div class="ex">A price rises 20%, then falls 20%. Net change?
+<div class="s"><b>4% decrease.</b> 1.2 × 0.8 = 0.96. Or 20 − 20 + (20)(−20)/100 = −4.</div></div></div>
+<div class="pat"><h4>Reverse percentage</h4>
+<p class="en"><b>Spot it:</b> you're given the value after a change and asked for the original. <b>Do this:</b> divide by the multiplier. Never subtract the percent from the new value.</p>
+<p class="hi">Badhne ke baad ki value di ho aur original poocha ho, toh multiplier se divide karo. 500 ka 25% ghata dena galat hai.</p>
+<div class="ex">After a 25% increase a price is $500. What was it before?
+<div class="s"><b>$400.</b> 500 ÷ 1.25 = 400. (Subtracting 25% of 500 gives 375, the classic wrong answer.)</div></div></div>
+<div class="pat"><h4>"More than" vs "less than"</h4>
+<p class="en"><b>Spot it:</b> "A is what percent more than B?" <b>Do this:</b> the base is the thing after "than". The two directions give different percents.</p>
+<p class="hi">"Than" ke baad jo hai, wahi base hai. A, B se 25% zyada ho sakta hai, jabki B, A se sirf 20% kam.</p>
+<div class="ex">A = 60, B = 48. A is what % more than B? B is what % less than A?
+<div class="s"><b>25% and 20%.</b> 12/48 = 25%; 12/60 = 20%.</div></div></div>
+<div class="pat"><h4>Percentage points vs percent</h4>
+<p class="en"><b>Spot it:</b> a rate that changes, like an interest rate going from 4% to 5%. <b>Do this:</b> the difference is 1 percentage point, but the rate rose by 25%.</p>
+<p class="hi">4% se 5% hona 1 percentage point ka badlaav hai, lekin percent change 25% hai. CR aur DI mein yeh trap bahut aata hai.</p>
+<div class="ex">Unemployment falls from 8% to 6%. By what percent did it fall?
+<div class="s"><b>25%.</b> It fell 2 percentage points; 2/8 = 25%.</div></div></div>
+<div class="pat"><h4>Terminating decimals</h4>
+<p class="en"><b>Spot it:</b> "which of these is a terminating decimal?" <b>Do this:</b> reduce the fraction first, then check whether the denominator has any prime other than 2 and 5.</p>
+<p class="hi">Pehle fraction ko simplify karo, phir dekho denominator mein 2 aur 5 ke alawa koi prime hai ya nahi. Nahi hai toh decimal terminate hoga.</p>
+<div class="ex">Does 21 / (2² · 3 · 5³) terminate?
+<div class="s"><b>Yes.</b> The 3 cancels with 21 = 3 · 7, leaving 7 / (2² · 5³).</div></div></div>
+<div class="pat"><h4>Compare fractions fast</h4>
+<p class="en"><b>Spot it:</b> "which is greatest/least". <b>Do this:</b> cross-multiply pairs, or compare each with a benchmark like 1/2.</p>
+<p class="hi">Do fractions compare karne ke liye cross-multiply karo, ya dono ko 1/2 jaise benchmark se compare karo.</p>
+<div class="ex">Which is larger, 7/12 or 5/8?
+<div class="s"><b>5/8.</b> 7 × 8 = 56 versus 5 × 12 = 60.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>Adding successive percentages (20% then 10% off is 28% off, not 30%).</li>
+<li>Using the wrong base: profit percent is usually on cost price unless the question says otherwise.</li>
+<li>Reducing before testing for a terminating decimal.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-ratio">
+<h3><span class="tag">Q3</span>Ratios, proportions and mixtures</h3>
+<p class="en">A ratio a : b means the quantities are a·k and b·k for some k. Write every ratio that way and most problems become one equation in k. Mixtures are weighted averages in disguise.</p>
+<p class="hi">Ratio a : b ka matlab quantities ak aur bk hain. Har ratio ko aise likho, phir ek hi equation k mein ban jaati hai. Mixture ke questions asal mein weighted average hi hain.</p>
+<div class="f">
+<div>a : b with total T  →  parts = aT/(a+b) and bT/(a+b)</div>
+<div>combine a:b and b:c → make b equal using LCM</div>
+<div>alligation: mix c₁ and c₂ to get c → ratio = (c₂ − c) : (c − c₁)</div>
+<div>replacement: remove x from V and refill, n times → original left = V(1 − x/V)ⁿ</div>
+<div>direct: y = kx · inverse: xy = k · work = workers × time × rate</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Parts method</h4>
+<p class="en"><b>Spot it:</b> a ratio and a total. <b>Do this:</b> total ÷ (sum of ratio parts) = value of one part.</p>
+<p class="hi">Total ko ratio ke parts ke sum se divide karo, ek part ki value mil jaayegi.</p>
+<div class="ex">Split 64 in the ratio 3 : 5.
+<div class="s"><b>24 and 40.</b> One part = 64 ÷ 8 = 8.</div></div></div>
+<div class="pat"><h4>Chain two ratios</h4>
+<p class="en"><b>Spot it:</b> a:b and b:c given separately. <b>Do this:</b> scale both so the shared term matches.</p>
+<p class="hi">Common term (b) ko dono ratios mein barabar karo, LCM leke.</p>
+<div class="ex">a : b = 2 : 3 and b : c = 4 : 5. Find a : b : c.
+<div class="s"><b>8 : 12 : 15.</b> Make b = 12: a : b = 8 : 12, b : c = 12 : 15.</div></div></div>
+<div class="pat"><h4>Ratio after a change</h4>
+<p class="en"><b>Spot it:</b> people or items added or removed, new ratio given. <b>Do this:</b> write the old amounts as 3k and 2k, apply the change, set up the new ratio.</p>
+<p class="hi">Purani quantities ko 3k, 2k likho, change apply karo, aur nayi ratio ke barabar rakh do.</p>
+<div class="ex">Boys : girls = 3 : 2. After 10 girls join, the ratio is 1 : 1. How many boys?
+<div class="s"><b>30.</b> 3k = 2k + 10 → k = 10.</div></div></div>
+<div class="pat"><h4>Alligation for mixtures</h4>
+<p class="en"><b>Spot it:</b> mixing two concentrations or prices to hit a target. <b>Do this:</b> the ratio of amounts is the opposite of the distances to the target.</p>
+<p class="hi">Do concentrations mix karni hon, toh target se dono ki doori nikaalo. Amounts ka ratio ulta hota hai: jo target ke paas hai, woh zyada lagega.</p>
+<div class="ex">Mix a 20% solution with a 50% solution to get 30%. Ratio of 20% : 50%?
+<div class="s"><b>2 : 1.</b> Distances: 30 − 20 = 10 and 50 − 30 = 20. Amounts are reversed: 20 : 10 = 2 : 1.</div></div></div>
+<div class="pat"><h4>Adding a pure component</h4>
+<p class="en"><b>Spot it:</b> "how much pure acid/water must be added". <b>Do this:</b> track the amount of the component, not the percent: (old amount + x) ÷ (old total + x) = new %.</p>
+<p class="hi">Percent ki jagah actual quantity track karo. Acid ki quantity + x, divided by total + x, barabar naya percent.</p>
+<div class="ex">30 L of 20% acid. How much pure acid makes it 40%?
+<div class="s"><b>10 L.</b> (6 + x)/(30 + x) = 0.4 → 6 + x = 12 + 0.4x → x = 10.</div></div></div>
+<div class="pat"><h4>Proportional work</h4>
+<p class="en"><b>Spot it:</b> machines/workers, time and output. <b>Do this:</b> find output per machine per hour, then scale.</p>
+<p class="hi">Ek machine ek ghante mein kitna banati hai, woh nikaalo. Phir naye machines aur ghante se multiply karo.</p>
+<div class="ex">8 machines make 240 parts in 6 hours. How many parts do 10 machines make in 4 hours?
+<div class="s"><b>200.</b> Per machine-hour: 240 ÷ 48 = 5. Then 10 × 4 × 5 = 200.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>A ratio is not an actual number: 3 : 2 could be 30 and 20.</li>
+<li>In replacement problems, each removal takes out a mix, not just the original liquid.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-exp">
+<h3><span class="tag">Q4</span>Exponents and roots</h3>
+<p class="en">Rewrite everything with prime bases (4 = 2², 27 = 3³) and most exponent questions collapse into simple equations about the exponents. When terms are added, factor out the smallest power.</p>
+<p class="hi">Har base ko prime mein likho (4 = 2², 27 = 3³). Phir sirf powers compare karni hain. Jab terms plus ho rahe hon, toh sabse chhoti power common nikaalo.</p>
+<div class="f">
+<div>aᵐ·aⁿ = aᵐ⁺ⁿ · aᵐ/aⁿ = aᵐ⁻ⁿ · (aᵐ)ⁿ = aᵐⁿ · (ab)ⁿ = aⁿbⁿ</div>
+<div>a⁰ = 1 · a⁻ⁿ = 1/aⁿ · a^(m/n) = ⁿ√(aᵐ)</div>
+<div>√(x²) = |x| · √a·√b = √(ab) · (−1)^even = 1, (−1)^odd = −1</div>
+<div>0 &lt; x &lt; 1  →  x³ &lt; x² &lt; x &lt; √x &lt; 1 &lt; 1/x</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Same base, equate exponents</h4>
+<p class="en"><b>Spot it:</b> different bases built from the same prime. <b>Do this:</b> convert to that prime, then set exponents equal.</p>
+<p class="hi">9 aur 27 dono 3 ki power hain. Dono ko 3 mein likho aur powers barabar kar do.</p>
+<div class="ex">9ˣ = 27ˣ⁻¹. Find x.
+<div class="s"><b>3.</b> 3²ˣ = 3³ˣ⁻³ → 2x = 3x − 3.</div></div></div>
+<div class="pat"><h4>Factor out the common power</h4>
+<p class="en"><b>Spot it:</b> sums or differences of powers. <b>Do this:</b> pull out the smallest power. You can't add exponents across a plus sign.</p>
+<p class="hi">Plus/minus wale powers mein sabse chhoti power bahar nikaalo. 2ˣ⁺² − 2ˣ = 2ˣ(4 − 1).</p>
+<div class="ex">2ˣ⁺² − 2ˣ = 48. Find x.
+<div class="s"><b>4.</b> 2ˣ(4 − 1) = 48 → 2ˣ = 16.</div></div></div>
+<div class="pat"><h4>Compare big powers</h4>
+<p class="en"><b>Spot it:</b> "which is larger, 2³⁰ or 3²⁰?" <b>Do this:</b> rewrite with the same exponent and compare bases.</p>
+<p class="hi">Dono ki power barabar karo (yahan 10), phir sirf base compare karo.</p>
+<div class="ex">Which is larger: 2³⁰ or 3²⁰?
+<div class="s"><b>3²⁰.</b> 2³⁰ = 8¹⁰ and 3²⁰ = 9¹⁰.</div></div></div>
+<div class="pat"><h4>Simplify and rationalise roots</h4>
+<p class="en"><b>Spot it:</b> surds in the answer choices. <b>Do this:</b> pull out perfect squares; multiply by the conjugate to clear a root in a denominator.</p>
+<p class="hi">Root ke andar se perfect square bahar nikaalo. Denominator mein root ho toh conjugate se multiply karo.</p>
+<div class="ex">Simplify √72 and 1/(√3 − √2).
+<div class="s"><b>6√2 and √3 + √2.</b> √72 = √(36·2). Multiply top and bottom by √3 + √2: denominator 3 − 2 = 1.</div></div></div>
+<div class="pat"><h4>Numbers between 0 and 1</h4>
+<p class="en"><b>Spot it:</b> "if 0 &lt; x &lt; 1, which is greatest/least". <b>Do this:</b> powers shrink, roots grow, reciprocals exceed 1. Test x = 1/4.</p>
+<p class="hi">0 aur 1 ke beech ka number square karne se chhota hota hai, root lene se bada. x = 1/4 rakh ke check kar lo.</p>
+<div class="ex">If x = 1/4, order x, x², √x, 1/x.
+<div class="s"><b>x² &lt; x &lt; √x &lt; 1/x</b>: 1/16 &lt; 1/4 &lt; 1/2 &lt; 4.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>x² = 16 gives x = 4 or −4, but √16 is only 4.</li>
+<li>(a + b)² ≠ a² + b², and 2³ + 2³ = 2⁴ (not 2⁶).</li>
+<li>A negative base with an even power is positive: (−2)⁴ = 16, but −2⁴ = −16.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-alg">
+<h3><span class="tag">Q5</span>Algebra: equations, quadratics, inequalities, absolute value</h3>
+<p class="en">GMAT algebra is rarely about long manipulation. Look for the shortcut: a combination of equations that gives the asked expression directly, a special product, or a sign rule.</p>
+<p class="hi">GMAT algebra mein lambi calculation kam hoti hai. Shortcut dhundo: equations ko add/subtract karke seedha poocha hua expression, ya koi special identity.</p>
+<div class="f">
+<div>(a+b)² = a² + 2ab + b² · (a−b)² = a² − 2ab + b² · a² − b² = (a+b)(a−b)</div>
+<div>ax² + bx + c = 0: sum of roots = −b/a, product = c/a, discriminant b² − 4ac</div>
+<div>|x − a| &lt; b  ⇔  a − b &lt; x &lt; a + b</div>
+<div>|x − a| &gt; b  ⇔  x &lt; a − b or x &gt; a + b</div>
+<div>multiply/divide an inequality by a negative → flip the sign</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Combo: ask for the expression, not the variables</h4>
+<p class="en"><b>Spot it:</b> two equations and the question asks for x + y or x − y. <b>Do this:</b> add or subtract the equations first.</p>
+<p class="hi">Agar x + y poocha hai toh x aur y alag-alag nikaalne ki zaroorat nahi. Equations ko add/subtract karke seedha nikaalo.</p>
+<div class="ex">2x + 3y = 12 and 3x + 2y = 13. Find x + y.
+<div class="s"><b>5.</b> Add: 5x + 5y = 25.</div></div></div>
+<div class="pat"><h4>Square the given expression</h4>
+<p class="en"><b>Spot it:</b> given x ± 1/x, asked x² + 1/x². <b>Do this:</b> square both sides; the cross term is a constant.</p>
+<p class="hi">x − 1/x diya ho aur x² + 1/x² poocha ho, toh dono side square karo. Beech wala term constant ban jaata hai.</p>
+<div class="ex">x − 1/x = 3. Find x² + 1/x².
+<div class="s"><b>11.</b> x² − 2 + 1/x² = 9.</div></div></div>
+<div class="pat"><h4>Quadratic roots: sum and product</h4>
+<p class="en"><b>Spot it:</b> one root known, or "sum of the roots". <b>Do this:</b> use sum = −b/a and product = c/a instead of solving.</p>
+<p class="hi">Roots ka sum −b/a aur product c/a hota hai. Ek root pata ho toh doosra product se nikal jaata hai.</p>
+<div class="ex">One root of x² − kx + 12 = 0 is 3. Find k.
+<div class="s"><b>7.</b> Product = 12, so the other root is 4. Sum = 7 = k.</div></div></div>
+<div class="pat"><h4>Extreme values from ranges</h4>
+<p class="en"><b>Spot it:</b> ranges for x and y, asked max/min of xy or x − y. <b>Do this:</b> test the corner combinations.</p>
+<p class="hi">x aur y ki range di ho toh unke corner values (min/max) ke saare combinations try karo. Product mein negative × negative bada positive deta hai.</p>
+<div class="ex">−3 ≤ x ≤ 2 and 1 ≤ y ≤ 4. Max and min of xy?
+<div class="s"><b>Max 8, min −12.</b> Corners: −3, −12, 2, 8.</div></div></div>
+<div class="pat"><h4>Absolute value equations</h4>
+<p class="en"><b>Spot it:</b> |expression| = number. <b>Do this:</b> split into two cases, then check each solution.</p>
+<p class="hi">|kuch| = number ho toh do cases banao: andar wala = +number aur = −number.</p>
+<div class="ex">|2x − 3| = 7. Find x.
+<div class="s"><b>x = 5 or x = −2.</b> 2x − 3 = 7 or 2x − 3 = −7.</div></div></div>
+<div class="pat"><h4>Quadratic inequalities</h4>
+<p class="en"><b>Spot it:</b> x² + bx + c &lt; 0 or &gt; 0. <b>Do this:</b> factor; "&lt; 0" is between the roots, "&gt; 0" is outside them.</p>
+<p class="hi">Factor karo. "&lt; 0" ho toh answer roots ke beech mein, "&gt; 0" ho toh roots ke bahar.</p>
+<div class="ex">Solve x² − x − 6 &lt; 0.
+<div class="s"><b>−2 &lt; x &lt; 3.</b> (x − 3)(x + 2) &lt; 0.</div></div></div>
+<div class="pat"><h4>Hidden quadratics</h4>
+<p class="en"><b>Spot it:</b> x⁴ and x², or 4ˣ and 2ˣ. <b>Do this:</b> substitute u = x² (or u = 2ˣ) and solve a normal quadratic.</p>
+<p class="hi">x⁴ aur x² saath hon toh x² = u maan lo. Normal quadratic ban jaayegi.</p>
+<div class="ex">How many real solutions does x⁴ − 13x² + 36 = 0 have?
+<div class="s"><b>4.</b> (x² − 4)(x² − 9) = 0 → x = ±2, ±3.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>Dividing both sides by a variable can lose a solution (x² = 3x has x = 0 too) or flip an inequality if the variable is negative.</li>
+<li>Two equations may be the same equation in disguise (2x + 4y = 8 and x + 2y = 4), giving no unique solution.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-func">
+<h3><span class="tag">Q6</span>Functions, sequences and custom symbols</h3>
+<p class="en">These look strange but are pure substitution. Read the definition, plug in carefully, and work from the inside out.</p>
+<p class="hi">Yeh questions naye lagte hain, lekin sirf substitution hai. Definition dhyan se padho, values daalo, aur andar se bahar ki taraf solve karo.</p>
+<div class="f">
+<div>arithmetic: aₙ = a₁ + (n − 1)d · sum = n × (first + last)/2</div>
+<div>geometric: aₙ = a₁·rⁿ⁻¹</div>
+<div>count of integers from a to b inclusive = b − a + 1</div>
+<div>count of multiples of k from first to last = (last − first)/k + 1</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Custom symbol</h4>
+<p class="en"><b>Spot it:</b> "a # b = ab − a + b". <b>Do this:</b> evaluate the innermost bracket first, then apply the rule again.</p>
+<p class="hi">Naya symbol bas ek formula hai. Pehle bracket ke andar wala solve karo, phir bahar wala.</p>
+<div class="ex">a # b = ab − a + b. Find 3 # (2 # 1).
+<div class="s"><b>1.</b> 2 # 1 = 2 − 2 + 1 = 1. Then 3 # 1 = 3 − 3 + 1 = 1.</div></div></div>
+<div class="pat"><h4>Composite functions</h4>
+<p class="en"><b>Spot it:</b> f(g(x)). <b>Do this:</b> compute g first, feed the result into f. Order matters.</p>
+<p class="hi">f(g(x)) mein pehle g nikaalo, phir uska answer f mein daalo. Order badloge toh answer badal jaayega.</p>
+<div class="ex">f(x) = 2x + 1, g(x) = x². Find f(g(3)) and g(f(3)).
+<div class="s"><b>19 and 49.</b> g(3) = 9, f(9) = 19. f(3) = 7, g(7) = 49.</div></div></div>
+<div class="pat"><h4>Arithmetic sequence sum</h4>
+<p class="en"><b>Spot it:</b> sum of multiples, evenly spaced terms. <b>Do this:</b> find first, last and count; sum = count × average of first and last.</p>
+<p class="hi">Pehla term, aakhri term aur kitne terms hain, yeh nikaalo. Sum = terms ki ginti × (pehla + aakhri)/2.</p>
+<div class="ex">Sum of all multiples of 7 from 1 to 100?
+<div class="s"><b>735.</b> 7 to 98, count = 14, sum = 14 × (7 + 98)/2 = 735.</div></div></div>
+<div class="pat"><h4>Recursive sequences</h4>
+<p class="en"><b>Spot it:</b> aₙ defined using aₙ₋₁. <b>Do this:</b> write out terms one by one; look for a pattern if n is large.</p>
+<p class="hi">Har term pichle term se banta hai. Ek-ek karke likho; n bada ho toh pattern dhundo.</p>
+<div class="ex">a₁ = 3, aₙ = 2aₙ₋₁ − 1. Find a₅.
+<div class="s"><b>33.</b> 3, 5, 9, 17, 33.</div></div></div>
+<div class="pat"><h4>Inclusive counting</h4>
+<p class="en"><b>Spot it:</b> "how many multiples of 4 between 10 and 90". <b>Do this:</b> find the first and last multiple inside the range, then (last − first)/k + 1.</p>
+<p class="hi">Range ke andar pehla aur aakhri multiple dhundo. Ginti = (aakhri − pehla)/k + 1. Woh "+1" bhoolna sabse common galti hai.</p>
+<div class="ex">How many multiples of 4 lie between 10 and 90?
+<div class="s"><b>20.</b> 12 to 88: (88 − 12)/4 + 1 = 20.</div></div></div>
+<div class="pat"><h4>Geometric growth</h4>
+<p class="en"><b>Spot it:</b> each term is a fixed multiple of the previous (doubling, growth by a factor). <b>Do this:</b> aₙ = a₁·rⁿ⁻¹.</p>
+<p class="hi">Har term pichle ka fixed multiple ho (jaise double), toh aₙ = a₁ × rⁿ⁻¹.</p>
+<div class="ex">3, 6, 12, … What is the 8th term?
+<div class="s"><b>384.</b> 3 × 2⁷ = 3 × 128.</div></div></div>
+</div>
+</div>
+
+<div class="topic" id="q-rate">
+<h3><span class="tag">Q7</span>Rates: speed, distance, time and work</h3>
+<p class="en">Everything is one relationship: amount = rate × time. For travel the amount is distance; for work it is "jobs". Rates add when people or machines work together, and speeds add when objects move toward each other.</p>
+<p class="hi">Sab kuch ek hi formula hai: kaam = rate × time. Travel mein kaam distance hai, work mein "job". Saath kaam karein toh rates add hote hain; ek doosre ki taraf chalein toh speeds add hoti hain.</p>
+<div class="f">
+<div>D = R × T · average speed = total distance ÷ total time</div>
+<div>equal distances at a and b: average speed = 2ab/(a + b)</div>
+<div>toward each other: relative speed = a + b · same direction: a − b</div>
+<div>A alone in a hours, B alone in b hours → together ab/(a + b) hours</div>
+<div>km/h → m/s: × 5/18</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Average speed (the trap)</h4>
+<p class="en"><b>Spot it:</b> a round trip at two speeds. <b>Do this:</b> it is never the simple average; use 2ab/(a + b), or pick a distance.</p>
+<p class="hi">Aana-jaana do speeds pe ho toh average speed simple average nahi hoti. 2ab/(a+b) lagao, ya distance khud maan lo.</p>
+<div class="ex">120 miles at 40 mph, back at 60 mph. Average speed?
+<div class="s"><b>48 mph.</b> Times 3 h + 2 h = 5 h for 240 miles.</div></div></div>
+<div class="pat"><h4>Combined work</h4>
+<p class="en"><b>Spot it:</b> two or more workers on one job. <b>Do this:</b> add rates (jobs per hour), then time = 1 ÷ combined rate.</p>
+<p class="hi">Har worker ka rate (1/time) nikaalo, add karo, phir total time = 1 ÷ total rate.</p>
+<div class="ex">A finishes a job in 6 h, B in 12 h. Together?
+<div class="s"><b>4 h.</b> 1/6 + 1/12 = 1/4.</div></div></div>
+<div class="pat"><h4>Someone leaves midway</h4>
+<p class="en"><b>Spot it:</b> they work together for a while, then one stops. <b>Do this:</b> work done = rate × time for each phase; the phases add to 1 job.</p>
+<p class="hi">Har phase ka kaam alag nikaalo (rate × time). Sab phases milke 1 poora kaam banate hain.</p>
+<div class="ex">A takes 10 days, B 15 days. They work 4 days together, then B finishes alone. Total days?
+<div class="s"><b>9.</b> Together 1/6 per day → 4 days = 2/3. Left 1/3 at 1/15 per day = 5 days.</div></div></div>
+<div class="pat"><h4>Meeting head-on</h4>
+<p class="en"><b>Spot it:</b> two objects approach each other. <b>Do this:</b> time = gap ÷ (sum of speeds).</p>
+<p class="hi">Aamne-saamne aa rahe hon toh speeds add karo. Time = doori ÷ total speed.</p>
+<div class="ex">Two trains 300 km apart approach at 70 and 80 km/h. When do they meet?
+<div class="s"><b>2 hours.</b> 300 ÷ 150.</div></div></div>
+<div class="pat"><h4>Catch-up</h4>
+<p class="en"><b>Spot it:</b> one leaves later and chases the other. <b>Do this:</b> head start distance ÷ (speed difference).</p>
+<p class="hi">Pehle wale ki head start nikaalo, phir speed ke difference se divide karo.</p>
+<div class="ex">A leaves at 40 mph; B leaves the same place 1 hour later at 60 mph. When does B catch A?
+<div class="s"><b>2 hours after B starts.</b> Gap 40 miles, closing at 20 mph.</div></div></div>
+<div class="pat"><h4>Pipes and leaks</h4>
+<p class="en"><b>Spot it:</b> filling and emptying at once. <b>Do this:</b> filling rates are positive, draining rates negative; add.</p>
+<p class="hi">Bharne wale pipe ka rate plus, khaali karne wale ka minus. Sab add karo.</p>
+<div class="ex">A pipe fills a tank in 4 h; a leak empties it in 12 h. Time to fill?
+<div class="s"><b>6 h.</b> 1/4 − 1/12 = 1/6.</div></div></div>
+<div class="pat"><h4>Unknown distance from total time</h4>
+<p class="en"><b>Spot it:</b> two legs, total time given. <b>Do this:</b> time₁ + time₂ = total, with each time = d/speed.</p>
+<p class="hi">Dono legs ka time d/speed likho aur unka sum total time ke barabar rakho.</p>
+<div class="ex">Cycling to town at 12 mph and back at 8 mph takes 5 hours. How far is town?
+<div class="s"><b>24 miles.</b> d/12 + d/8 = 5 → 5d/24 = 5.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>Averaging the speeds; averaging the times instead of adding rates.</li>
+<li>Mixed units (minutes vs hours, km vs m). Convert before you compute.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-money">
+<h3><span class="tag">Q8</span>Interest, profit and revenue</h3>
+<p class="en">Business arithmetic: interest, markups and discounts, and revenue = price × quantity. All of it is percent multipliers again.</p>
+<p class="hi">Business wale questions: interest, markup, discount, aur revenue = price × quantity. Sab percent multipliers hi hain.</p>
+<div class="f">
+<div>simple interest = P × r × t · compound amount = P(1 + r/n)ⁿᵗ</div>
+<div>2-year CI − SI = P(r)²   (r as a decimal)</div>
+<div>profit % = (SP − CP)/CP × 100 · discount % is on the marked price</div>
+<div>revenue = price × quantity · profit = revenue − cost</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Simple vs compound</h4>
+<p class="en"><b>Spot it:</b> "compounded annually". <b>Do this:</b> multiply by (1 + r) each year.</p>
+<p class="hi">Compound mein har saal pichle saal ke amount pe interest lagta hai, toh (1 + r) se baar-baar multiply karo.</p>
+<div class="ex">$10,000 at 10% for 2 years: simple vs compound interest?
+<div class="s"><b>$2,000 vs $2,100.</b> 10,000 × 1.1² = 12,100.</div></div></div>
+<div class="pat"><h4>Compounding more than once a year</h4>
+<p class="en"><b>Spot it:</b> "compounded semi-annually/quarterly". <b>Do this:</b> divide the rate, multiply the number of periods.</p>
+<p class="hi">Half-yearly ho toh rate aadha, periods double.</p>
+<div class="ex">$5,000 at 8% a year, compounded semi-annually, for 1 year?
+<div class="s"><b>$5,408.</b> 5,000 × 1.04².</div></div></div>
+<div class="pat"><h4>CI minus SI over 2 years</h4>
+<p class="en"><b>Spot it:</b> "difference between compound and simple interest". <b>Do this:</b> the difference is interest on the first year's interest: P·r².</p>
+<p class="hi">2 saal mein CI aur SI ka farak = pehle saal ke interest pe lagne wala interest = P × r².</p>
+<div class="ex">P = $5,000, r = 10%, 2 years. CI − SI?
+<div class="s"><b>$50.</b> 5,000 × 0.01.</div></div></div>
+<div class="pat"><h4>Markup then discount</h4>
+<p class="en"><b>Spot it:</b> marked above cost, then a discount. <b>Do this:</b> multiply the multipliers against cost.</p>
+<p class="hi">Cost pe markup multiplier aur discount multiplier dono multiply karo.</p>
+<div class="ex">Marked 40% above cost, sold at 25% off. Profit?
+<div class="s"><b>5%.</b> 1.4 × 0.75 = 1.05.</div></div></div>
+<div class="pat"><h4>Price and quantity both change</h4>
+<p class="en"><b>Spot it:</b> price changes and sales volume changes. <b>Do this:</b> revenue multiplier = price multiplier × quantity multiplier.</p>
+<p class="hi">Price aur quantity dono badlein toh dono ke multipliers multiply karo, revenue ka change mil jaayega.</p>
+<div class="ex">Price up 25%, units sold down 20%. Revenue?
+<div class="s"><b>Unchanged.</b> 1.25 × 0.8 = 1.</div></div></div>
+<div class="pat"><h4>Successive discounts</h4>
+<p class="en"><b>Spot it:</b> "an additional 10% off the sale price". <b>Do this:</b> multiply; never add.</p>
+<p class="hi">20% ke baad 10% aur discount = 28% total, 30% nahi.</p>
+<div class="ex">20% off, then 10% off the reduced price. Total discount?
+<div class="s"><b>28%.</b> 0.8 × 0.9 = 0.72.</div></div></div>
+</div>
+</div>
+
+<div class="topic" id="q-stats">
+<h3><span class="tag">Q9</span>Statistics</h3>
+<p class="en">Think in sums, not averages: sum = mean × count. Median and range need sorted order. Standard deviation is tested only conceptually: it measures how spread out values are from the mean.</p>
+<p class="hi">Average ki jagah sum mein socho: sum = mean × count. Median aur range ke liye numbers sort karo. SD ka sirf concept aata hai: values mean se kitni door phaili hain.</p>
+<div class="f">
+<div>sum = mean × n · weighted mean = Σ(wᵢ·xᵢ)/Σwᵢ</div>
+<div>evenly spaced set: mean = median = (first + last)/2</div>
+<div>adding k to every value: mean +k, SD unchanged · multiplying by k: mean ×k, SD ×|k|</div>
+<div>adding a value equal to the mean lowers SD; adding one far from the mean raises it</div>
+<div>new mean after adding x to n values = old mean + (x − old mean)/(n + 1)</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Sum trick</h4>
+<p class="en"><b>Spot it:</b> a value removed or added and the mean changes. <b>Do this:</b> compare total sums.</p>
+<p class="hi">Purana sum aur naya sum nikaalo; farak hi hata hua number hai.</p>
+<div class="ex">5 numbers average 20. One is removed and the average becomes 18. Removed number?
+<div class="s"><b>28.</b> 100 − 4 × 18 = 28.</div></div></div>
+<div class="pat"><h4>Weighted average</h4>
+<p class="en"><b>Spot it:</b> two groups of different sizes. <b>Do this:</b> total of both groups ÷ total count. The answer sits closer to the bigger group's mean.</p>
+<p class="hi">Do groups ka combined average simple average nahi hota. Total marks ÷ total students. Answer bade group ke average ke paas hoga.</p>
+<div class="ex">30 students average 60; 20 students average 80. Combined?
+<div class="s"><b>68.</b> (1,800 + 1,600)/50.</div></div></div>
+<div class="pat"><h4>Max/min one value under constraints</h4>
+<p class="en"><b>Spot it:</b> "greatest possible value of the largest number". <b>Do this:</b> make every other value as small as the rules allow.</p>
+<p class="hi">Ek number ko maximum karna ho toh baaki sab numbers ko jitna ho sake chhota rakho, rules ke andar.</p>
+<div class="ex">5 distinct positive integers have mean 10 and median 12. Largest possible value?
+<div class="s"><b>22.</b> Sum 50. Smallest choices: 1, 2, 12, 13, x → x = 50 − 28 = 22.</div></div></div>
+<div class="pat"><h4>Standard deviation by reasoning</h4>
+<p class="en"><b>Spot it:</b> "which set has the greater SD" or "which change lowers SD". <b>Do this:</b> compare distances from the mean; no formula needed.</p>
+<p class="hi">SD ke liye formula mat lagao. Dekho values mean se kitni door hain. Zyada phaili hain toh SD zyada.</p>
+<div class="ex">Compare SD of {1, 2, 3, 4, 5} and {10, 20, 30, 40, 50}.
+<div class="s"><b>The second is 10 times the first.</b> Every value is multiplied by 10.</div></div></div>
+<div class="pat"><h4>Effect of a new value on the mean</h4>
+<p class="en"><b>Spot it:</b> one value joins a set. <b>Do this:</b> the excess over the old mean gets shared among all n + 1 values.</p>
+<p class="hi">Naya number purane average se jitna zyada hai, woh extra sab n+1 numbers mein baraabar baant do.</p>
+<div class="ex">10 values average 50. Add 61. New average?
+<div class="s"><b>51.</b> Excess 11 shared by 11 values.</div></div></div>
+<div class="pat"><h4>Median with unknowns</h4>
+<p class="en"><b>Spot it:</b> a set with x where mean = median, or x's position is unknown. <b>Do this:</b> place x (the question usually tells you its side), write the median, set up mean = median.</p>
+<p class="hi">x set mein kahan aayega yeh decide karo, median likho, phir mean = median wali equation lagao.</p>
+<div class="ex">{2, 5, 9, 11, x}, x &gt; 11, and mean = median. Find x.
+<div class="s"><b>18.</b> Median 9, so sum = 45 → x = 45 − 27.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>Finding the median without sorting; with an even count, the median is the average of the two middle values.</li>
+<li>Assuming SD changes when you add the same constant to every value. It doesn't.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-count">
+<h3><span class="tag">Q10</span>Counting: permutations and combinations</h3>
+<p class="en">First decide whether order matters. If it does (codes, rankings, seating), use slots or permutations. If it doesn't (teams, committees, handshakes), use combinations. When "at least" appears, count the opposite and subtract.</p>
+<p class="hi">Sabse pehle socho: order matter karta hai ya nahi? Code, ranking, seating mein order matter karta hai (permutation/slots). Team, committee mein nahi (combination). "At least" dikhe toh ulta count karke total se minus karo.</p>
+<div class="f">
+<div>n! ways to arrange n distinct items · nPr = n!/(n − r)! · nCr = n!/(r!(n − r)!)</div>
+<div>arrangements with repeats: n!/(a!·b!·…) · around a circle: (n − 1)!</div>
+<div>"at least one" = total − none · identical items into k groups: (n+k−1)C(k−1)</div>
+<div>C(n,2) = n(n−1)/2 = handshakes, pairs, games in a round robin</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Slot method</h4>
+<p class="en"><b>Spot it:</b> codes, numbers, ordered selections with restrictions. <b>Do this:</b> draw a slot for each position, fill the most restricted slot first, multiply.</p>
+<p class="hi">Har position ke liye ek dabba banao. Jis dabbe pe sabse zyada restriction hai, use pehle bharo. Phir sab multiply.</p>
+<div class="ex">4-digit codes with no repeated digit and a non-zero first digit?
+<div class="s"><b>4,536.</b> 9 × 9 × 8 × 7.</div></div></div>
+<div class="pat"><h4>Choose from two groups</h4>
+<p class="en"><b>Spot it:</b> committee with a set number from each group. <b>Do this:</b> choose from each group separately and multiply.</p>
+<p class="hi">Har group se alag choose karo (nCr), phir multiply karo.</p>
+<div class="ex">Pick 3 of 5 men and 2 of 4 women.
+<div class="s"><b>60.</b> C(5,3) × C(4,2) = 10 × 6.</div></div></div>
+<div class="pat"><h4>Repeated letters</h4>
+<p class="en"><b>Spot it:</b> "arrangements of the letters of a word". <b>Do this:</b> n! divided by the factorial of each repeat count.</p>
+<p class="hi">Word ke letters arrange karne ho toh n! ko har repeat hone wale letter ki count ke factorial se divide karo.</p>
+<div class="ex">Arrangements of LEVEL?
+<div class="s"><b>30.</b> 5!/(2!·2!) = 120/4.</div></div></div>
+<div class="pat"><h4>Together or apart</h4>
+<p class="en"><b>Spot it:</b> two people must sit together, or must not. <b>Do this:</b> together → glue them into one unit (and arrange inside); apart → total − together.</p>
+<p class="hi">Saath baithna ho toh dono ko ek unit maan lo (andar 2! tareeke). Alag baithna ho toh total minus saath wale.</p>
+<div class="ex">6 people in a row, A and B together? Apart?
+<div class="s"><b>240 and 480.</b> 5! × 2 = 240; 720 − 240.</div></div></div>
+<div class="pat"><h4>At least one</h4>
+<p class="en"><b>Spot it:</b> "at least one woman". <b>Do this:</b> all committees minus committees with none.</p>
+<p class="hi">"At least one" ke liye total committees mein se woh hatao jinme ek bhi nahi hai.</p>
+<div class="ex">Committee of 4 from 6 men and 4 women with at least one woman?
+<div class="s"><b>195.</b> C(10,4) − C(6,4) = 210 − 15.</div></div></div>
+<div class="pat"><h4>Circular seating</h4>
+<p class="en"><b>Spot it:</b> round table. <b>Do this:</b> fix one person, arrange the rest: (n − 1)!.</p>
+<p class="hi">Gol table pe ek insaan ko fix kar do, baaki (n − 1)! tareeke se baithenge.</p>
+<div class="ex">6 people around a round table?
+<div class="s"><b>120.</b> 5!.</div></div></div>
+<div class="pat"><h4>Identical items into groups</h4>
+<p class="en"><b>Spot it:</b> identical candies or units shared out, zero allowed. <b>Do this:</b> stars and bars, (n + k − 1)C(k − 1).</p>
+<p class="hi">Ek jaisi cheezein k logon mein baantni hon (zero allowed), toh stars and bars: (n + k − 1)C(k − 1).</p>
+<div class="ex">10 identical candies to 3 children?
+<div class="s"><b>66.</b> C(12, 2).</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>Using permutations for teams (order doesn't matter) or combinations for rankings (order matters).</li>
+<li>Double-counting "at least one" by picking one woman first and then any 3 others.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-prob">
+<h3><span class="tag">Q11</span>Probability</h3>
+<p class="en">Probability = favourable outcomes ÷ total outcomes. "And" (independent events) multiplies; "or" (mutually exclusive) adds. "At least one" is almost always 1 − P(none).</p>
+<p class="hi">Probability = favourable ÷ total. "AND" pe multiply, "OR" pe add (agar dono saath na ho sakein). "At least one" ke liye 1 − P(ek bhi nahi).</p>
+<div class="f">
+<div>P(not A) = 1 − P(A) · independent: P(A and B) = P(A)·P(B)</div>
+<div>P(A or B) = P(A) + P(B) − P(A and B)</div>
+<div>exactly k heads in n fair tosses = C(n,k)/2ⁿ</div>
+<div>without replacement: the denominator shrinks after each draw</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>At least one</h4>
+<p class="en"><b>Spot it:</b> "at least one". <b>Do this:</b> 1 − P(none).</p>
+<p class="hi">"Kam se kam ek" = 1 − "ek bhi nahi".</p>
+<div class="ex">3 coin tosses, at least one head?
+<div class="s"><b>7/8.</b> 1 − (1/2)³.</div></div></div>
+<div class="pat"><h4>Drawing without replacement</h4>
+<p class="en"><b>Spot it:</b> "two drawn at random". <b>Do this:</b> multiply step by step, reducing counts each time.</p>
+<p class="hi">Ek nikaalne ke baad bag mein ek kam ho jaata hai. Step by step multiply karo.</p>
+<div class="ex">5 red, 3 blue. Draw 2. P(both red)?
+<div class="s"><b>5/14.</b> 5/8 × 4/7 = 20/56.</div></div></div>
+<div class="pat"><h4>Exactly k successes</h4>
+<p class="en"><b>Spot it:</b> "exactly 2 heads in 4 tosses". <b>Do this:</b> count the arrangements, C(n,k), times the probability of one arrangement.</p>
+<p class="hi">Exactly k ke liye C(n,k) tareeke hote hain, har tareeke ki probability se multiply karo.</p>
+<div class="ex">Exactly 2 heads in 4 tosses?
+<div class="s"><b>3/8.</b> C(4,2)/16 = 6/16.</div></div></div>
+<div class="pat"><h4>Counting-based probability</h4>
+<p class="en"><b>Spot it:</b> choosing a group at random. <b>Do this:</b> favourable groups ÷ all groups, using combinations for both.</p>
+<p class="hi">Favourable groups (nCr) ÷ total groups (nCr).</p>
+<div class="ex">Pick 2 from 4 men and 3 women. P(both women)?
+<div class="s"><b>1/7.</b> C(3,2)/C(7,2) = 3/21.</div></div></div>
+<div class="pat"><h4>Overlapping events</h4>
+<p class="en"><b>Spot it:</b> "A or B" when both can happen. <b>Do this:</b> add, then subtract the overlap once.</p>
+<p class="hi">A ya B dono ek saath ho sakte hon, toh overlap ek baar minus karo.</p>
+<div class="ex">P(A) = 0.5, P(B) = 0.4, P(both) = 0.2. P(A or B)?
+<div class="s"><b>0.7.</b> 0.5 + 0.4 − 0.2.</div></div></div>
+<div class="pat"><h4>Two dice</h4>
+<p class="en"><b>Spot it:</b> sums of two dice. <b>Do this:</b> 36 outcomes; list the pairs.</p>
+<p class="hi">Do dice ke 36 outcomes hote hain. Jo sum chahiye, uske pairs gino.</p>
+<div class="ex">P(sum = 7)?
+<div class="s"><b>1/6.</b> 6 pairs out of 36.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>Treating dependent draws as independent (keeping the same denominator).</li>
+<li>Forgetting that "one red and one blue" can happen in two orders.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="q-sets">
+<h3><span class="tag">Q12</span>Overlapping sets</h3>
+<p class="en">Two attributes that overlap use a Venn diagram or, more reliably, a 2 × 2 grid (the double matrix). Three overlapping groups use the three-set formula.</p>
+<p class="hi">Do overlapping groups ho toh Venn diagram ya 2 × 2 table banao. Table zyada reliable hai. Teen groups ho toh three-set formula.</p>
+<div class="f">
+<div>two sets: total = A + B − both + neither</div>
+<div>three sets: total = A + B + C − (exactly two) − 2(all three) + neither</div>
+<div>double matrix: rows = attribute 1 yes/no, columns = attribute 2 yes/no, every row and column adds up</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Two-set Venn</h4>
+<p class="en"><b>Spot it:</b> "both" and "neither". <b>Do this:</b> plug into the two-set formula.</p>
+<p class="hi">Do sets ka formula lagao: total = A + B − dono + koi nahi.</p>
+<div class="ex">50 students: 30 French, 25 Spanish, 10 both. Neither?
+<div class="s"><b>5.</b> 50 − (30 + 25 − 10).</div></div></div>
+<div class="pat"><h4>Double matrix with percents</h4>
+<p class="en"><b>Spot it:</b> two yes/no attributes with percentages of subgroups. <b>Do this:</b> fill a 2 × 2 table using 100 as the total.</p>
+<p class="hi">Total 100 maan ke 2 × 2 table bharo. Har row aur column ka sum match karna chahiye.</p>
+<div class="ex">60% of staff are women. 40% of women and 50% of men are managers. What % are managers?
+<div class="s"><b>44%.</b> 0.6 × 0.4 + 0.4 × 0.5 = 0.24 + 0.20.</div></div></div>
+<div class="pat"><h4>Three sets</h4>
+<p class="en"><b>Spot it:</b> three groups, "exactly two", "all three". <b>Do this:</b> people in exactly two were counted twice (subtract once); people in all three were counted three times (subtract twice).</p>
+<p class="hi">Teen sets mein jo do mein hain unhe ek baar minus karo, jo teeno mein hain unhe do baar.</p>
+<div class="ex">A = 50, B = 40, C = 30; exactly two = 12; all three = 4. How many are in at least one?
+<div class="s"><b>100.</b> 120 − 12 − 2 × 4.</div></div></div>
+<div class="pat"><h4>Max and min overlap</h4>
+<p class="en"><b>Spot it:</b> "greatest/least possible number in both". <b>Do this:</b> max overlap = the smaller group; min overlap = A + B − total (or 0 if negative).</p>
+<p class="hi">Maximum overlap = chhota group. Minimum overlap = A + B − total (negative aaye toh 0).</p>
+<div class="ex">70% like tea, 60% like coffee. Range for "both"?
+<div class="s"><b>30% to 60%.</b> Min 70 + 60 − 100; max 60.</div></div></div>
+</div>
+</div>
+
+<div class="topic" id="q-sheet">
+<h3><span class="tag">Q13</span>One-page Quant revision</h3>
+<p class="en">Read this the night before a mock. If any line needs thinking, go back to its topic.</p>
+<p class="hi">Mock se ek raat pehle yeh padho. Koi line samajh na aaye toh us topic pe wapas jao.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Topic</th><th>First move</th><th>Classic trap</th></tr></thead>
+<tbody>
+<tr><td>Number properties</td><td>Prime-factorise; test small cases</td><td>0 is even; 1 isn't prime; negatives exist</td></tr>
+<tr><td>Percents</td><td>Convert to multipliers; use 100</td><td>Adding successive percents; wrong base</td></tr>
+<tr><td>Ratios and mixtures</td><td>Write as ak, bk; track the pure component</td><td>Treating a ratio as actual counts</td></tr>
+<tr><td>Exponents</td><td>Same prime base; factor out the smallest power</td><td>x² = 16 has two roots</td></tr>
+<tr><td>Algebra</td><td>Combine equations to get the asked expression</td><td>Dividing by a variable; flipping inequalities</td></tr>
+<tr><td>Functions and sequences</td><td>Inside-out substitution; first, last, count</td><td>Missing the +1 in inclusive counts</td></tr>
+<tr><td>Rates and work</td><td>Add rates, not times</td><td>Simple average of speeds</td></tr>
+<tr><td>Interest and profit</td><td>Multiply the multipliers</td><td>Adding successive discounts</td></tr>
+<tr><td>Statistics</td><td>Think in sums; sort for the median</td><td>SD changing when a constant is added</td></tr>
+<tr><td>Counting</td><td>Does order matter? Slots or nCr</td><td>Double-counting "at least one"</td></tr>
+<tr><td>Probability</td><td>1 − P(none); shrink the denominator</td><td>Forgetting the two orders of a mixed pair</td></tr>
+<tr><td>Overlapping sets</td><td>2 × 2 table on a total of 100</td><td>Not subtracting "all three" twice</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="part v" id="verbal">
+<h2 style="color:var(--v)">Verbal Reasoning</h2>
+<p class="lead">23 questions in 45 minutes: Critical Reasoning (short arguments, one question each) and Reading Comprehension (passages with 3–4 questions). Both reward the same skill: knowing exactly what the text says, and what it doesn't.</p>
+<p class="hi">Verbal mein 23 questions, 45 minute: Critical Reasoning (chhote arguments) aur Reading Comprehension (passages). Dono mein ek hi skill chahiye: text exactly kya keh raha hai aur kya nahi keh raha, yeh pakadna.</p>
+
+<div class="topic" id="v-basics">
+<h3><span class="tag">V0</span>Critical Reasoning: how arguments are built</h3>
+<p class="en">Every CR argument has a <b>conclusion</b> (the claim the author wants you to accept) and <b>premises</b> (the reasons given). The gap between them is the <b>assumption</b>: something the author needs but never says. Most CR questions are about that gap: find it, fill it (strengthen), attack it (weaken), or name it (flaw).</p>
+<p class="hi">Har argument mein ek conclusion hota hai (author kya manwana chahta hai) aur premises (uske reasons). Dono ke beech jo unsaid cheez hai, woh assumption hai. Zyadatar CR questions isi gap ke baare mein hain: gap dhundo, bharo (strengthen), todo (weaken), ya naam do (flaw).</p>
+<div class="cols">
+<div class="tw"><table>
+<thead><tr><th>Signal words</th><th>Usually introduces</th></tr></thead>
+<tbody>
+<tr><td>therefore, thus, so, hence, clearly, consequently, it follows that</td><td>Conclusion</td></tr>
+<tr><td>because, since, given that, for, as shown by</td><td>Premise</td></tr>
+<tr><td>but, however, yet, although, despite</td><td>A turn: often the author's real point follows</td></tr>
+<tr><td>some argue, it is widely believed, critics claim</td><td>A view the author may reject</td></tr>
+</tbody></table></div>
+<div>
+<h4 style="font-size:18px;margin:6px 0 8px">The 4-step method</h4>
+<ol class="tight en">
+<li><b>Read the question stem first</b> and name the type (assumption, weaken, inference…).</li>
+<li><b>Find the conclusion</b> and say it in your own words in five or six words.</li>
+<li><b>Pre-think</b>: what gap or answer are you looking for?</li>
+<li><b>Eliminate</b> against that pre-think; between two survivors, pick the one tied to the exact conclusion.</li>
+</ol>
+<div class="hi">Pehle question stem padho aur type pehchano. Phir conclusion dhundo aur apne shabdon mein bolo. Options dekhne se pehle socho ki answer kaisa hona chahiye. Phir options eliminate karo. Do bachein toh woh chuno jo exactly conclusion se juda ho.</div>
+</div>
+</div>
+<div class="trap"><h4>Wrong-answer families (they repeat in every CR type)</h4><ul>
+<li><b>Out of scope:</b> a related topic, but not this argument's conclusion.</li>
+<li><b>Opposite:</b> strengthens when asked to weaken, or the reverse.</li>
+<li><b>Too extreme:</b> "all", "never", "the only", "most effective".</li>
+<li><b>Restates a premise:</b> true, but adds nothing.</li>
+<li><b>Shell game:</b> about a slightly different conclusion (cost vs profit, number vs rate).</li>
+</ul></div>
+</div>
+
+<div class="topic" id="v-patterns">
+<h3><span class="tag">V1</span>The six argument patterns</h3>
+<p class="en">Arguments on the GMAT come in a small number of shapes. Recognise the shape and you already know its weak spot, which is where strengthen, weaken, assumption and evaluate answers live.</p>
+<p class="hi">GMAT ke arguments kuch fixed shapes mein aate hain. Shape pehchan lo toh uski kamzori turant pata chal jaati hai, aur wahi answer hota hai.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Pattern</th><th>Looks like</th><th>Hidden assumption</th><th>Weaken by</th><th>Strengthen by</th></tr></thead>
+<tbody>
+<tr><td><b>Causal</b></td><td>X and Y happen together, or Y follows X, so X causes Y</td><td>No other cause; not reverse cause; not coincidence</td><td>Another cause; Y caused X; Y without X</td><td>Rule out other causes; no X, no Y</td></tr>
+<tr><td><b>Plan</b></td><td>Do X to achieve goal Y</td><td>X is doable, works, and has no side effect that defeats Y</td><td>An obstacle; a side effect that cancels the gain</td><td>Remove an obstacle; it worked in a comparable case</td></tr>
+<tr><td><b>Prediction</b></td><td>The past trend will continue</td><td>Conditions stay the same</td><td>A relevant condition is changing</td><td>Conditions are stable</td></tr>
+<tr><td><b>Sample</b></td><td>A survey or group shows something about everyone</td><td>The sample is representative and honest</td><td>Self-selected or biased sample</td><td>Random, representative sample</td></tr>
+<tr><td><b>Numbers vs rates</b></td><td>A percent rose, so the count rose (or reverse)</td><td>The base stayed the same</td><td>The base changed</td><td>The base was constant</td></tr>
+<tr><td><b>Analogy</b></td><td>It worked for A, so it will work for B</td><td>A and B are alike in the ways that matter</td><td>A relevant difference</td><td>A relevant similarity</td></tr>
+</tbody></table></div>
+<div class="hi">Causal argument sabse common hai: "X ke baad Y hua, toh X ne Y kiya". Isko todne ke teen tareeke: koi aur cause, ulta cause (Y ne X kiya), ya bas coincidence. Plan wale argument mein dekho: kya plan chal sakta hai, aur koi side effect toh nahi jo goal hi bigaad de. Numbers vs percent mein hamesha base check karo.</div>
+</div>
+
+<div class="topic" id="v-assume">
+<h3><span class="tag">V2</span>Assumption</h3>
+<p class="en"><b>Stems:</b> "The argument depends on / relies on / requires which assumption?" The right answer is something the argument <i>needs</i>. Test each choice with the <mark>negation test</mark>: negate it; if the argument falls apart, that's your answer. Correct answers are usually modest ("at least some", "not all").</p>
+<p class="hi">Assumption woh cheez hai jiske bina argument gir jaaye. Negation test lagao: option ka ulta karo; agar argument toot jaaye toh wahi answer hai. Sahi answer aksar halka hota hai, jaise "kuch", "sab nahi". "Sabse effective" jaise strong options aksar galat hote hain.</p>
+<div class="ex"><b>Argument.</b> Sales of the Delta phone fell after the company stopped its TV advertising. So restarting the TV ads will bring sales back up.<br><b>Pre-think:</b> causal pattern. The author assumes nothing else caused the drop.
+<div class="s"><b>Right answer looks like:</b> "The fall in sales was not mainly due to some other change at the same time, such as a rival's new model." Negate it (a rival's launch did cause the drop) and the plan to restart ads no longer follows.<br><b>Trap:</b> "TV is the most effective form of advertising for phones." Too strong; the argument doesn't need "most".</div></div>
+</div>
+
+<div class="topic" id="v-strengthen">
+<h3><span class="tag">V3</span>Strengthen</h3>
+<p class="en"><b>Stems:</b> "Which most strengthens / supports / provides the best reason to believe…?" The answer doesn't have to prove the conclusion; it just has to make it more likely, usually by closing the gap or ruling out an alternative explanation. Any new information in the choices may be accepted as true.</p>
+<p class="hi">Strengthen ka answer conclusion ko prove nahi karta, bas thoda zyada believable banata hai. Aksar gap bharta hai ya koi doosra explanation hata deta hai. Options mein nayi information ho toh use sach maan lo.</p>
+<div class="ex"><b>Argument.</b> The city installed speed cameras on Ring Road, and accidents there fell 30% the next year. The council concludes that the cameras reduced accidents.
+<div class="s"><b>Right answer looks like:</b> "On similar city roads without cameras, accident numbers did not change that year." This rules out a city-wide cause like weather or less traffic.<br><b>Trap:</b> "Many drivers dislike speed cameras." Irrelevant to whether they reduced accidents.</div></div>
+</div>
+
+<div class="topic" id="v-weaken">
+<h3><span class="tag">V4</span>Weaken</h3>
+<p class="en"><b>Stems:</b> "Which most seriously weakens / undermines / casts doubt on…?" Attack the assumption: show another cause, reverse causation, a biased sample, or an obstacle to the plan. You don't need to destroy the argument, just make the conclusion less likely.</p>
+<p class="hi">Weaken mein assumption pe attack karo: koi aur cause dikhao, cause ulta dikhao, sample biased dikhao, ya plan mein rukawat. Argument ko poora todna zaroori nahi, bas conclusion kam believable ho jaaye.</p>
+<div class="ex"><b>Argument.</b> Students who use the paid StudyPro app score higher on exams than students who don't. So the app improves exam scores.
+<div class="s"><b>Right answer looks like:</b> "Students who buy StudyPro were already scoring higher than average before they started using it." This shows selection, not cause: strong students choose the app.<br><b>Trap:</b> "StudyPro is more expensive than other apps." True maybe, but price says nothing about whether it raises scores.</div></div>
+</div>
+
+<div class="topic" id="v-evaluate">
+<h3><span class="tag">V5</span>Evaluate</h3>
+<p class="en"><b>Stems:</b> "Which would be most useful to know / to determine in evaluating the argument?" Use the <mark>two-answer test</mark>: imagine a "yes" and a "no" answer to the choice. The right choice is one where one answer strengthens the argument and the other weakens it.</p>
+<p class="hi">Evaluate mein har option ko ek question ki tarah socho. Uska "haan" wala jawab argument ko strong kare aur "na" wala weak kare, toh wahi sahi answer hai. Agar dono jawab se kuch fark na pade, toh option galat hai.</p>
+<div class="ex"><b>Argument.</b> A company plans to move its call centre to a city where wages are 30% lower, to reduce costs.
+<div class="s"><b>Right answer looks like:</b> "Whether hiring, training and staff-turnover costs in the new city would exceed the wage savings." Yes → the plan fails; no → the plan works.<br><b>Trap:</b> "Whether the new city has a pleasant climate." Either answer leaves the cost argument unchanged.</div></div>
+</div>
+
+<div class="topic" id="v-infer">
+<h3><span class="tag">V6</span>Inference (must be true / most strongly supported)</h3>
+<p class="en"><b>Stems:</b> "If the statements above are true, which must also be true?", "…most strongly supported?", "…can properly be inferred?" There is no conclusion to attack. The right answer follows from the facts, often by combining two of them. Prefer modest, specific answers; reject anything that needs outside information.</p>
+<p class="hi">Yahan argument nahi, sirf facts hain. Sahi answer un facts se zaroor nikalna chahiye, aksar do facts ko jodke. Bahar ki knowledge mat lagao. Halke, specific options sahi hote hain; extreme ya naye claims galat.</p>
+<div class="ex"><b>Facts.</b> Every suite in the Hotel Marina has a sea view. No room on the hotel's first floor has a sea view.
+<div class="s"><b>Must be true:</b> "No suite is on the first floor." (A first-floor suite would need a sea view, which no first-floor room has.)<br><b>Trap:</b> "Every room with a sea view is a suite." Reverses the first fact; not supported.</div></div>
+</div>
+
+<div class="topic" id="v-paradox">
+<h3><span class="tag">V7</span>Explain the discrepancy (paradox)</h3>
+<p class="en"><b>Stems:</b> "Which most helps to explain / resolve the apparent discrepancy?" Two facts seem to clash. Don't dispute either; find the new fact that lets both be true at once. The answer usually involves a difference between the two situations or a change in some other factor.</p>
+<p class="hi">Do facts aapas mein takraate lagte hain. Kisi fact ko galat mat bolo; aisi nayi baat dhundo jisse dono ek saath sach ho sakein.</p>
+<div class="ex"><b>Facts.</b> Riverside Hospital added 20 doctors last year, yet the average waiting time for patients went up.
+<div class="s"><b>Right answer looks like:</b> "Last year the hospital in the neighbouring town closed, and most of its patients now come to Riverside." More doctors, but even more patients.<br><b>Trap:</b> "The new doctors are highly qualified." This makes the rise in waiting times even more puzzling.</div></div>
+</div>
+
+<div class="topic" id="v-boldface">
+<h3><span class="tag">V8</span>Boldface and role questions</h3>
+<p class="en"><b>Stems:</b> "In the argument, the two portions in boldface play which roles?" Ignore the answer choices at first. Find the author's main conclusion, then label each bold part as: main conclusion, intermediate conclusion, evidence for the author, evidence against, or a position the author rejects. Then match your labels.</p>
+<p class="hi">Pehle options mat dekho. Author ka main conclusion dhundo. Phir har bold part ko label karo: main conclusion, support wala evidence, opposite side ka evidence, ya woh view jise author reject karta hai. Phir option se match karo.</p>
+<div class="ex"><b>Argument.</b> Some economists argue that <b>raising the minimum wage will increase unemployment among young workers</b>. This concern is overstated. <b>In the three states that raised their minimum wage last year, youth employment actually rose</b>, and firms there reported lower staff turnover.
+<div class="s"><b>Labels:</b> Main conclusion = "This concern is overstated." First bold = the position the author argues against. Second bold = evidence supporting the author's conclusion.<br><b>Trap choice:</b> "The first is the argument's conclusion." The author rejects it.</div></div>
+</div>
+
+<div class="topic" id="v-flaw">
+<h3><span class="tag">V9</span>Flaw</h3>
+<p class="en"><b>Stems:</b> "The reasoning is flawed because it…", "…is most vulnerable to the criticism that it…" Find the gap, then match it to abstract wording. Common names: mistaking correlation for causation, reversing a condition, generalising from an unrepresentative sample, confusing number with percentage, assuming that what is true of the whole is true of each part.</p>
+<p class="hi">Flaw mein gap dhundo aur use abstract shabdon mein pehchano. Common flaws: correlation ko causation samajhna, condition ulti kar dena, chhote/biased sample se generalise karna, number aur percent mein confuse hona.</p>
+<div class="ex"><b>Argument.</b> Every member of the debate club is a confident speaker. Riya is a confident speaker, so Riya must be in the debate club.
+<div class="s"><b>Flaw:</b> it treats a condition that members satisfy (being a confident speaker) as if it guaranteed membership. It reverses "all members are confident" into "all confident people are members".<br><b>Trap:</b> "It fails to define 'confident'." A quibble, not the logical gap.</div></div>
+</div>
+
+<div class="topic" id="v-complete">
+<h3><span class="tag">V10</span>Complete the argument</h3>
+<p class="en"><b>Stem:</b> "Which most logically completes the passage?" Look at the word before the blank. After "because" or "since", you need a premise that supports the sentence before it. After "therefore", you need the conclusion the premises lead to. The answer must fit the argument's direction, which the last sentence usually sets.</p>
+<p class="hi">Blank se pehle ka word dekho. "Because/since" ke baad aisa reason chahiye jo pichli line ko support kare. "Therefore" ke baad conclusion chahiye. Argument ki direction last line se pata chalti hai.</p>
+<div class="ex"><b>Passage.</b> Many fear that the self-checkout machines Retail Co is installing will cost its cashiers their jobs. These fears are probably exaggerated, however, since ______.
+<div class="s"><b>Right answer looks like:</b> "the machines need staff to supervise them and help customers, and Retail Co plans to retrain its cashiers for these roles." It supports "fears are exaggerated".<br><b>Trap:</b> "self-checkout machines are popular with younger shoppers." It doesn't address jobs.</div></div>
+</div>
+
+<div class="topic" id="v-rc">
+<h3><span class="tag">V11</span>Reading Comprehension: reading for structure</h3>
+<p class="en">You won't remember details, and you don't need to. Read for the <b>map</b>: what the passage is about, why it was written, and what each paragraph does. Details stay on screen; go back to them when a question asks. Spend about 2.5–3.5 minutes on the first read of a passage, then about 1 minute per question.</p>
+<p class="hi">Har detail yaad rakhne ki zaroorat nahi. Passage ka map banao: topic kya hai, author ne kyun likha, har paragraph kya kar raha hai. Details screen pe hain, question aane pe wapas dekh lo. Pehli reading mein 2.5–3.5 minute, phir har question pe lagbhag 1 minute.</p>
+<div class="cols">
+<div>
+<h4 style="font-size:18px;margin:6px 0">Build the passage map</h4>
+<ul class="tight">
+<li><b>Topic:</b> the broad subject.</li>
+<li><b>Scope:</b> the specific angle on it.</li>
+<li><b>Purpose:</b> a verb: argue, explain, compare, challenge, describe.</li>
+<li><b>Paragraph roles:</b> one line each ("P1 old view; P2 evidence against; P3 complication").</li>
+<li><b>Author's view:</b> neutral, or for/against what?</li>
+</ul>
+<div class="hi">Map mein paanch cheezein: topic, scope, purpose (ek verb), har paragraph ka role ek line mein, aur author ki apni rai. Contrast words (however, yet, but) pe dhyan do: passage wahin mudta hai.</div>
+</div>
+<div class="ex"><b>Mini passage.</b> City planners have long promoted rooftop beehives as a way to help struggling bee populations. The hives are cheap, visible and popular with residents.<br><br>Recent surveys suggest the effect may be the opposite. In several European cities, the honeybees from new hives competed with wild bees for the same limited flowers, and wild bee numbers fell where hive density was highest. The researchers argue that planting flowers would do more for wild bees than adding hives.
+<div class="s"><b>Map.</b> Topic: urban beekeeping. Scope: whether rooftop hives help bee populations. Purpose: challenge a popular belief. P1 = the popular view; P2 = evidence against it plus an alternative. Author: sides with the researchers.</div></div>
+</div>
+</div>
+
+<div class="topic" id="v-rcq">
+<h3><span class="tag">V12</span>Reading Comprehension question types</h3>
+<p class="en">Six question types cover almost every RC question. The right answer is always supported by the text, usually in different words from the passage; wrong answers often reuse the passage's exact words with a twist.</p>
+<p class="hi">RC ke lagbhag saare questions in 6 types mein aate hain. Sahi answer passage se support hota hai, lekin alag shabdon mein. Galat answers aksar passage ke hi words use karte hain, thoda twist karke.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Type</th><th>Stem looks like</th><th>How to answer</th><th>Typical trap</th></tr></thead>
+<tbody>
+<tr><td><b>Main idea / purpose</b></td><td>"primary purpose", "main point"</td><td>Match your map's purpose verb and scope</td><td>Too narrow (one paragraph) or too broad</td></tr>
+<tr><td><b>Detail</b></td><td>"according to the passage", "the passage states"</td><td>Go back to the line; paraphrase it</td><td>Right words, wrong relationship</td></tr>
+<tr><td><b>Inference</b></td><td>"suggests", "implies", "most likely agree"</td><td>One small step beyond the text, no further</td><td>Extreme or outside-knowledge claims</td></tr>
+<tr><td><b>Function</b></td><td>"in order to", "primarily serves to"</td><td>Ask why that sentence is there; check what comes before and after</td><td>Describes what it says, not why</td></tr>
+<tr><td><b>Tone / attitude</b></td><td>"author's attitude toward"</td><td>Usually moderate: "qualified support", "measured scepticism"</td><td>Strong emotions: "outrage", "unreserved praise"</td></tr>
+<tr><td><b>Application / CR-style</b></td><td>"most analogous", "would most weaken the researchers' claim"</td><td>Treat it like a CR question built on the passage</td><td>Matches the topic, not the logic</td></tr>
+</tbody></table></div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>Answering from memory instead of going back to the passage.</li>
+<li>Choosing an answer that is true in real life but not stated or implied in the passage.</li>
+<li>"Half right": the first half matches, the second half distorts.</li>
+</ul></div>
+</div>
+</section>
+
+<style>
+.demo{border:1.5px solid var(--d);border-radius:14px;padding:16px;margin:12px 0 20px;background:var(--bg)}
+.demo h4{font-size:19px;color:var(--d);margin-bottom:8px}
+.demo .note{font-size:14px;color:var(--mute);margin:0 0 10px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.res{margin-top:10px;font-weight:600;min-height:1.6em}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.tf{width:100%}
+.tf td,.tf th{vertical-align:middle}
+.tf td.c,.tf th.c{text-align:center;width:72px}
+.tf input{width:20px;height:20px;accent-color:var(--d)}
+.srt th button{all:unset;cursor:pointer;font-weight:700;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+.srt th button:focus-visible{outline:3px solid var(--hl)}
+.srt th button::after{content:"↕";color:var(--mute);font-weight:400}
+.gi{display:grid;gap:6px;margin:6px 0 14px;max-width:560px}
+.gi .r{display:grid;grid-template-columns:3em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14.5px}
+.gi .b{height:22px;background:var(--d);border-radius:0 4px 4px 0}
+.gi .v{text-align:right;font-variant-numeric:tabular-nums}
+select{font:16px Inter,sans-serif;min-height:40px;padding:0 8px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.blank{line-height:2.4}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px 8px 0 0;border:1.5px solid var(--line);border-bottom:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ds);border-color:var(--d);color:var(--d)}
+.tabp{border:1.5px solid var(--line);border-radius:0 10px 10px 10px;padding:12px 14px;margin-bottom:12px;background:var(--panel)}
+.dsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:start}
+.dsg fieldset{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.dsg fieldset:disabled{opacity:.45}
+.dsg legend{font-weight:700;padding:0 4px}
+.dsg label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
+.dsg input{width:18px;height:18px;accent-color:var(--d)}
+.dsout{display:flex;gap:14px;align-items:center;border-radius:10px;background:var(--ds);padding:12px 14px}
+.dsout b{font:800 44px "Schibsted Grotesk",sans-serif;color:var(--d);line-height:1}
+.choices5{counter-reset:none;padding-left:0;list-style:none;margin:8px 0 14px}
+.choices5 li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px;padding:4px 0;border-bottom:1px solid var(--line)}
+.choices5 li b{color:var(--d)}
+</style>
+<section class="part d" id="di">
+<h2 style="color:var(--d)">Data Insights</h2>
+<p class="lead">20 questions in 45 minutes, with an on-screen calculator. Five formats mix Quant and Verbal logic with real-world data. Multi-part answers score only if every part is right, so accuracy beats speed on the big items.</p>
+<p class="hi">Data Insights mein 20 questions, 45 minute, aur calculator milta hai. Paanch formats hain jo Quant aur Verbal dono ka logic mix karte hain. Multi-part questions mein har part sahi hona chahiye, warna poora galat.</p>
+
+<div class="topic" id="di-intro">
+<h3><span class="tag">D0</span>How Data Insights works</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Format</th><th>What you see</th><th>What you answer</th><th>Typical time</th></tr></thead>
+<tbody>
+<tr><td><b>Data Sufficiency</b></td><td>A question and two statements</td><td>One of five fixed choices (A–E) about whether the data is enough</td><td>About 1.5–2 min</td></tr>
+<tr><td><b>Table Analysis</b></td><td>A sortable table</td><td>Three true/false or yes/no statements</td><td>About 2.5 min</td></tr>
+<tr><td><b>Graphics Interpretation</b></td><td>A chart or diagram</td><td>Two drop-down blanks in sentences</td><td>About 2 min</td></tr>
+<tr><td><b>Two-Part Analysis</b></td><td>A scenario, maths or verbal</td><td>One choice in each of two columns</td><td>About 2.5 min</td></tr>
+<tr><td><b>Multi-Source Reasoning</b></td><td>Two or three tabs of text, tables or charts</td><td>Multiple choice, or three yes/no statements</td><td>About 2.5–3 min per question</td></tr>
+</tbody></table></div>
+<p class="en">Two habits matter most. Use the calculator only for real arithmetic, since typing is slow; estimate when the choices are far apart. And read the labels, units and footnotes before any number: most DI errors come from misreading what is being measured.</p>
+<p class="hi">Calculator sirf asli calculation ke liye use karo, typing mein time jaata hai. Options door-door hon toh estimate karo. Koi bhi number padhne se pehle labels, units aur footnotes padho, kyunki DI ki zyadatar galtiyan misreading se hoti hain.</p>
+</div>
+
+<div class="topic" id="di-ds">
+<h3><span class="tag">D1</span>Data Sufficiency</h3>
+<p class="en">You don't solve the problem; you decide whether each statement gives enough information to answer it. The five choices never change, so memorise them and use the <mark>AD / BCE</mark> split: if statement (1) alone is sufficient, the answer is A or D; if not, it is B, C or E.</p>
+<p class="hi">DS mein problem solve nahi karni, sirf decide karna hai ki statements se answer nikal sakta hai ya nahi. Paanch options hamesha same hote hain. Agar (1) akela sufficient hai toh answer A ya D; nahi hai toh B, C ya E.</p>
+<ol class="choices5">
+<li><b>A</b><span>Statement (1) ALONE is sufficient, but (2) alone is not.</span></li>
+<li><b>B</b><span>Statement (2) ALONE is sufficient, but (1) alone is not.</span></li>
+<li><b>C</b><span>BOTH together are sufficient, but NEITHER alone is.</span></li>
+<li><b>D</b><span>EACH statement ALONE is sufficient.</span></li>
+<li><b>E</b><span>The statements TOGETHER are NOT sufficient.</span></li>
+</ol>
+<div class="demo" id="dsdemo">
+<h4>DS answer finder</h4>
+<p class="note">Judge each statement on its own first, then together only if neither works. Set your verdicts and the letter updates.</p>
+<div class="dsg">
+<fieldset><legend>(1) alone</legend>
+<label><input type="radio" name="ds1" id="ds1y" value="y">Sufficient</label>
+<label><input type="radio" name="ds1" id="ds1n" value="n" checked>Not sufficient</label></fieldset>
+<fieldset><legend>(2) alone</legend>
+<label><input type="radio" name="ds2" id="ds2y" value="y">Sufficient</label>
+<label><input type="radio" name="ds2" id="ds2n" value="n" checked>Not sufficient</label></fieldset>
+<fieldset id="dsboth"><legend>Together</legend>
+<label><input type="radio" name="ds3" id="ds3y" value="y" checked>Sufficient</label>
+<label><input type="radio" name="ds3" id="ds3n" value="n">Not sufficient</label></fieldset>
+<div class="dsout"><b id="dsl">C</b><span id="dst">Neither alone works, together they do.</span></div>
+</div>
+</div>
+<div class="pats">
+<div class="pat"><h4>Value questions need one value</h4>
+<p class="en"><b>Spot it:</b> "What is x?" <b>Do this:</b> sufficient only if exactly one value is possible.</p>
+<p class="hi">"x kya hai?" type mein sirf ek hi value aani chahiye. Do values aa gayi toh not sufficient.</p>
+<div class="ex">What is x? (1) x² = 9 (2) x &gt; 0
+<div class="s"><b>C.</b> (1) gives ±3; (2) gives any positive; together x = 3.</div></div></div>
+<div class="pat"><h4>Yes/No: a sure "No" is sufficient</h4>
+<p class="en"><b>Spot it:</b> "Is …?" <b>Do this:</b> sufficient if the answer is always yes or always no. "Sometimes" is insufficient.</p>
+<p class="hi">Yes/No question mein pakka "No" bhi sufficient hai. Insufficient tab hai jab kabhi yes, kabhi no aaye.</p>
+<div class="ex">Is integer n divisible by 6? (1) n is odd (2) n is divisible by 3
+<div class="s"><b>A.</b> (1): an odd number is never divisible by 6, a definite No. (2): 3 no, 6 yes.</div></div></div>
+<div class="pat"><h4>Rephrase before you read the statements</h4>
+<p class="en"><b>Spot it:</b> messy questions. <b>Do this:</b> simplify the question first; often it asks for less than it seems.</p>
+<p class="hi">Pehle question ko simple karo. Aksar woh jitna lagta hai usse kam maangta hai.</p>
+<div class="ex">What is the average of x and y? (1) x + y = 10 (2) x − y = 2
+<div class="s"><b>A.</b> The question is really "what is x + y?" (1) answers it directly. Choosing C here is the classic trap.</div></div></div>
+<div class="pat"><h4>Count equations, but check they differ</h4>
+<p class="en"><b>Spot it:</b> linear equations. <b>Do this:</b> two different linear equations fix two unknowns. Multiples of the same equation count as one.</p>
+<p class="hi">Do alag linear equations se do unknowns nikal jaate hain. Lekin ek equation ka multiple naya equation nahi hai.</p>
+<div class="ex">What is x? (1) 2x + 3y = 12 (2) 4x + 6y = 24
+<div class="s"><b>E.</b> (2) is (1) doubled, so there is still only one equation.</div></div></div>
+<div class="pat"><h4>Hidden integer constraints</h4>
+<p class="en"><b>Spot it:</b> people, items, coins: counts must be whole and non-negative. <b>Do this:</b> list the integer solutions; one equation can be enough.</p>
+<p class="hi">Logon ya cheezon ki ginti hamesha whole number hoti hai. Isse ek equation bhi kaafi ho sakti hai. Saare integer solutions list karo.</p>
+<div class="ex">Pens cost $3, notebooks $5. How many notebooks? (1) Total spent was exactly $22. (2) 6 items were bought.
+<div class="s"><b>A.</b> 3p + 5q = 22 has only q = 2, p = 4 in whole numbers. (2) alone allows many splits.</div></div></div>
+<div class="pat"><h4>Prove insufficiency with two cases</h4>
+<p class="en"><b>Spot it:</b> inequalities and signs. <b>Do this:</b> find one case giving yes and one giving no. Try negatives, zero, fractions.</p>
+<p class="hi">Insufficient prove karne ke liye do numbers dhundo: ek se Yes aaye, ek se No. Negative, zero aur fraction zaroor try karo.</p>
+<div class="ex">Is x &gt; y? (1) x² &gt; y² (2) x &gt; 0
+<div class="s"><b>C.</b> (1): x = 3, y = 1 yes; x = −3, y = 1 no. Together: x positive and |x| &gt; |y|, so x &gt; |y| ≥ y.</div></div></div>
+<div class="pat"><h4>Keep the statements separate</h4>
+<p class="en"><b>Spot it:</b> statement (1) made you learn something. <b>Do this:</b> when judging (2) alone, forget (1) completely. The two statements never contradict each other.</p>
+<p class="hi">(2) ko judge karte waqt (1) ki information bhool jao. Dono statements kabhi ek doosre ke against nahi hote.</p>
+<div class="ex">Is n even? (1) n² + n is even (2) n² − 4 is divisible by 4 (n an integer)
+<div class="s"><b>B.</b> (1) is true for every integer, so it tells you nothing. (2): if n is odd, n² − 4 is odd; so n must be even.</div></div></div>
+</div>
+<div class="trap"><h4>Traps</h4><ul>
+<li>The C-trap: combining looks natural, but one statement alone already answers the question.</li>
+<li>Answering "what is x" when the question asks for x + y, or the reverse.</li>
+<li>Assuming variables are integers or positive when the question doesn't say so.</li>
+</ul></div>
+</div>
+
+<div class="topic" id="di-ta">
+<h3><span class="tag">D2</span>Table Analysis</h3>
+<p class="en">You get a table you can sort by any column, and three statements to mark true or false (or yes/no). Read each statement, decide which column answers it, sort by that column, then check. For medians, sort and count to the middle; for "more than half", count rows.</p>
+<p class="hi">Table ko kisi bhi column se sort kar sakte ho. Har statement ke liye socho kaunsa column chahiye, us column se sort karo, phir check karo. Median ke liye sort karke beech wala dekho.</p>
+<div class="demo">
+<h4>Try it: online electronics stores, 2026</h4>
+<p class="note">Sample data. Click any column heading to sort.</p>
+<div class="tw"><table class="srt" id="tatbl">
+<thead><tr><th><button type="button" data-k="0">Store</button></th><th><button type="button" data-k="1">Region</button></th><th class="n"><button type="button" data-k="2">Orders (thousands)</button></th><th class="n"><button type="button" data-k="3">Avg order ($)</button></th><th class="n"><button type="button" data-k="4">Return rate (%)</button></th></tr></thead>
+<tbody></tbody></table></div>
+<table class="tf" id="tatf"><thead><tr><th class="c">True</th><th class="c">False</th><th>Statement</th></tr></thead><tbody>
+<tr><td class="c"><input type="radio" name="ta1" id="ta1t" value="t" aria-label="Statement 1 true"></td><td class="c"><input type="radio" name="ta1" id="ta1f" value="f" aria-label="Statement 1 false"></td><td>The store with the most orders also has the lowest return rate.</td></tr>
+<tr><td class="c"><input type="radio" name="ta2" id="ta2t" value="t" aria-label="Statement 2 true"></td><td class="c"><input type="radio" name="ta2" id="ta2f" value="f" aria-label="Statement 2 false"></td><td>More than half of the stores have an average order value above $120.</td></tr>
+<tr><td class="c"><input type="radio" name="ta3" id="ta3t" value="t" aria-label="Statement 3 true"></td><td class="c"><input type="radio" name="ta3" id="ta3f" value="f" aria-label="Statement 3 false"></td><td>The median number of orders is greater than 40 thousand.</td></tr>
+</tbody></table>
+<p style="margin-top:12px"><button type="button" class="btn" id="tachk">Check answers</button></p>
+<div class="res" id="tares" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="topic" id="di-gi">
+<h3><span class="tag">D3</span>Graphics Interpretation</h3>
+<p class="en">A chart plus two sentences with drop-down blanks. Before choosing, read the title, axes, units and scale. Watch the difference between absolute change and percentage change, and between "greater than" and "times as large".</p>
+<p class="hi">Chart ka title, axes, units aur scale pehle padho. Absolute change aur percent change ka farak dhyan rakho. "50% zyada" aur "1.5 guna" ek hi baat hai, lekin "1.5 guna zyada" alag hai.</p>
+<div class="demo">
+<h4>Try it: monthly active users of an app (thousands)</h4>
+<p class="note">Sample data.</p>
+<div class="gi" id="gichart"></div>
+<p class="blank">The greatest <b>percentage</b> increase from one month to the next occurred from
+<select id="gi1" aria-label="Blank 1"><option value="">select…</option><option value="a">Jan to Feb</option><option value="b">Feb to Mar</option><option value="c">Mar to Apr</option><option value="d">May to Jun</option></select>.</p>
+<p class="blank">June's users were approximately
+<select id="gi2" aria-label="Blank 2"><option value="">select…</option><option value="a">50%</option><option value="b">75%</option><option value="c">110%</option><option value="d">210%</option></select> greater than January's.</p>
+<p><button type="button" class="btn" id="gichk">Check answers</button></p>
+<div class="res" id="gires" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="topic" id="di-tpa">
+<h3><span class="tag">D4</span>Two-Part Analysis</h3>
+<p class="en">One question, two columns, a shared list of options; pick one option per column. It can be algebra (two unknowns), or verbal (for example one choice that strengthens and one that weakens). Solve the more constrained column first, and remember the same option can be right for both columns.</p>
+<p class="hi">Ek question, do columns, options common. Har column mein ek option chuno. Maths wala bhi ho sakta hai, verbal wala bhi (jaise ek strengthen, ek weaken). Jo column zyada restricted hai, pehle use solve karo. Ek hi option dono columns mein sahi ho sakta hai.</p>
+<div class="demo">
+<h4>Try it</h4>
+<p>A shop sells notebooks at $5 each and pens at $2 each. Meera bought 11 items and spent exactly $31. Select the number of notebooks she bought and the number of pens she bought.</p>
+<table class="tf" id="tptbl"><thead><tr><th class="c">Notebooks</th><th class="c">Pens</th><th>Number</th></tr></thead><tbody></tbody></table>
+<p style="margin-top:12px"><button type="button" class="btn" id="tpchk">Check answers</button></p>
+<div class="res" id="tpres" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="topic" id="di-msr">
+<h3><span class="tag">D5</span>Multi-Source Reasoning</h3>
+<p class="en">Two or three tabs (emails, tables, memos, charts) and several questions on the same set. Skim every tab first and note in a few words what each holds, especially conditions and exceptions in the text tabs. Then go question by question: decide which tabs it needs, and check each requirement against each tab.</p>
+<p class="hi">Do-teen tabs hote hain (email, table, memo). Pehle har tab jaldi se dekho aur note karo usme kya hai, khaaskar conditions aur exceptions. Phir har question ke liye socho kaunse tabs chahiye. Aksar ek chhoti si exception doosre tab mein chhupi hoti hai.</p>
+<div class="demo">
+<h4>Try it: choosing a delivery vendor</h4>
+<p class="note">Sample scenario.</p>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="mt1" aria-selected="true" data-p="mp1">Email</button>
+<button type="button" role="tab" id="mt2" aria-selected="false" data-p="mp2">Quotes</button>
+<button type="button" role="tab" id="mt3" aria-selected="false" data-p="mp3">Finance memo</button>
+</div>
+<div class="tabp" id="mp1" role="tabpanel"><b>From the head of operations:</b> We need a delivery vendor for 1,200 deliveries a month starting in March. The vendor must deliver at least 95% of orders on time over the past 12 months; we can't accept the penalty clause that applies below that. Total monthly cost must not exceed $9,000.</div>
+<div class="tabp" id="mp2" role="tabpanel" hidden><div class="tw" style="margin:0"><table><thead><tr><th>Vendor</th><th class="n">Price per delivery</th><th class="n">Monthly fixed fee</th><th class="n">On time, last 12 months</th></tr></thead><tbody>
+<tr><td>Swift</td><td class="n">$6.50</td><td class="n">$1,200</td><td class="n">96%</td></tr>
+<tr><td>Arrow</td><td class="n">$5.75</td><td class="n">$2,400</td><td class="n">93%</td></tr>
+<tr><td>Crest</td><td class="n">$7.00</td><td class="n">$0</td><td class="n">97%</td></tr>
+</tbody></table></div></div>
+<div class="tabp" id="mp3" role="tabpanel" hidden><b>Finance note:</b> Crest's quoted price per delivery rises by 10% in any month in which volume exceeds 1,000 deliveries. The other vendors' prices are fixed regardless of volume.</div>
+<p>For each vendor, does it meet <b>all</b> of the operations head's requirements?</p>
+<table class="tf"><thead><tr><th class="c">Yes</th><th class="c">No</th><th>Vendor</th></tr></thead><tbody>
+<tr><td class="c"><input type="radio" name="ms1" id="ms1y" value="y" aria-label="Swift yes"></td><td class="c"><input type="radio" name="ms1" id="ms1n" value="n" aria-label="Swift no"></td><td>Swift</td></tr>
+<tr><td class="c"><input type="radio" name="ms2" id="ms2y" value="y" aria-label="Arrow yes"></td><td class="c"><input type="radio" name="ms2" id="ms2n" value="n" aria-label="Arrow no"></td><td>Arrow</td></tr>
+<tr><td class="c"><input type="radio" name="ms3" id="ms3y" value="y" aria-label="Crest yes"></td><td class="c"><input type="radio" name="ms3" id="ms3n" value="n" aria-label="Crest no"></td><td>Crest</td></tr>
+</tbody></table>
+<p style="margin-top:12px"><button type="button" class="btn" id="mschk">Check answers</button></p>
+<div class="res" id="msres" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+.pbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14.5px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.score{display:flex;gap:16px;font-size:14.5px;align-items:center;flex-wrap:wrap}
+.score b{font:800 22px "Schibsted Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.meter{width:120px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);width:0}
+.pq{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;background:var(--bg)}
+.pq .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;color:var(--mute);margin-bottom:8px}
+.pq .meta .no{font:700 15px "Schibsted Grotesk",sans-serif;color:var(--ink)}
+.pq .meta .sx{font-weight:700;padding:2px 8px;border-radius:6px}
+.sx.q{background:var(--qs);color:var(--q)}.sx.v{background:var(--vs);color:var(--v)}.sx.d{background:var(--ds);color:var(--d)}
+.pq .qt{margin-bottom:10px;max-width:78ch}
+.pq .qt table{margin:8px 0;max-width:560px}
+.opts{display:grid;gap:6px;margin-bottom:6px}
+.opt{display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px;align-items:start;text-align:left;font:15.5px/1.45 Inter,sans-serif;padding:9px 12px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt b{font-family:"Schibsted Grotesk",sans-serif}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.pq .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pq .sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.pq .sol .verdict{font-weight:700;margin-bottom:6px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.passage{border:1.5px solid var(--v);border-radius:14px;padding:16px;margin:0 0 14px;background:var(--vs)}
+.passage h4{font-size:18px;color:var(--v);margin-bottom:8px}
+.passage p{max-width:78ch}
+.empty{color:var(--mute);padding:20px 0}
+footer{border-top:1.5px solid var(--line);margin-top:40px;padding-top:20px;font-size:14.5px;color:var(--mute)}
+footer a{color:var(--ink)}
+</style>
+<section class="part" id="practice">
+<h2>Practice bank</h2>
+<p class="lead">Exam-style questions across every topic above, each with a full solution in English and Hinglish. Pick an answer to see the solution; your answers are remembered in this browser. All questions, passages and data on this page are original practice material, not official GMAT questions, so use the Official Guide for real ones.</p>
+<p class="hi">Har topic ke exam-style questions, poore solution ke saath. Option pe click karo, solution khul jaayega. Aapke answers isi browser mein save rehte hain. Yeh sab original practice questions hain, official GMAT ke nahi; asli questions ke liye Official Guide use karo.</p>
+<div class="pbar">
+<div class="chips" role="group" aria-label="Filter by section">
+<button type="button" class="chip" id="f-all" data-f="all" aria-pressed="true">All</button>
+<button type="button" class="chip" id="f-q" data-f="q" aria-pressed="false">Quant</button>
+<button type="button" class="chip" id="f-v" data-f="v" aria-pressed="false">Verbal</button>
+<button type="button" class="chip" id="f-d" data-f="d" aria-pressed="false">Data Insights</button>
+<button type="button" class="chip" id="f-un" aria-pressed="false">Unanswered only</button>
+</div>
+<div class="score" aria-live="polite">
+<span>Answered <b id="sc-a">0</b> / <span id="sc-t">0</span></span>
+<span>Correct <b id="sc-c">0</b></span>
+<span class="meter" aria-hidden="true"><i id="sc-m"></i></span>
+<button type="button" class="chip" id="sc-reset">Reset</button>
+</div>
+</div>
+<div id="plist"></div>
+</section>
+
+<footer>
+<p><b>Sources for exam facts:</b> exam structure, timing, breaks and the three-edit rule from <a href="https://www.mba.com/exams/gmat-exam/about/exam-structure">mba.com (GMAC)</a>; score scale and the ≈555 average from <a href="https://magoosh.com/gmat/average-gmat-scores/">Magoosh's average GMAT scores page</a>; top-school GMAT Focus averages (Wharton 676, Stanford 689, Columbia 690) from <a href="https://poetsandquants.com/2026/09/03/the-old-gmat-is-fading-away-heres-what-top-mba-scores-look-like-now-at-50-top-u-s-programs/">Poets&amp;Quants, September 2026</a>. Check each school's current class profile before you set a final target.</p>
+</footer>
+</main>
+</div>
+
+<script>
+{
+const TBL='<table><thead><tr><th>Region</th><th class="n">2025</th><th class="n">2026</th></tr></thead><tbody><tr><td>North</td><td class="n">40</td><td class="n">46</td></tr><tr><td>South</td><td class="n">55</td><td class="n">58</td></tr><tr><td>East</td><td class="n">30</td><td class="n">36</td></tr><tr><td>West</td><td class="n">62</td><td class="n">60</td></tr><tr><td>Central</td><td class="n">25</td><td class="n">28</td></tr></tbody></table>';
+const DSO=['Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.','Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.','BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.','EACH statement ALONE is sufficient.','Statements (1) and (2) TOGETHER are NOT sufficient.'];
+const P=[
+{id:'q1',s:'q',t:'Number properties',d:'Easy',q:'How many positive factors does 180 have?',o:['12','15','16','18','20'],a:3,en:'180 = 2² · 3² · 5. Add 1 to each exponent and multiply: (2+1)(2+1)(1+1) = 18.',hi:'Prime factors: 2² · 3² · 5. Har power mein 1 jodo aur multiply karo: 3 × 3 × 2 = 18.'},
+{id:'q2',s:'q',t:'Number properties',d:'Medium',q:'When the positive integer n is divided by 6, the remainder is 4. What is the remainder when 2n is divided by 3?',o:['0','1','2','4','Cannot be determined'],a:2,en:'n = 6k + 4, so 2n = 12k + 8. 12k is divisible by 3, and 8 leaves remainder 2. Quick check: n = 4 gives 2n = 8, remainder 2.',hi:'Sabse chhota n = 4 le lo. 2n = 8, aur 8 ko 3 se divide karne pe remainder 2. General form 12k + 8 se bhi yahi aata hai.'},
+{id:'q3',s:'q',t:'Number properties',d:'Medium',q:'What is the units digit of 3⁴⁷ × 7²²?',o:['1','3','7','9','0'],a:1,en:'3 cycles 3, 9, 7, 1: 47 leaves remainder 3 when divided by 4, so 3⁴⁷ ends in 7. 7 cycles 7, 9, 3, 1: 22 leaves remainder 2, so 7²² ends in 9. 7 × 9 = 63, units digit 3.',hi:'3 ka cycle 3, 9, 7, 1 hai; 47 ÷ 4 ka remainder 3, toh digit 7. 7 ka cycle 7, 9, 3, 1; 22 ÷ 4 ka remainder 2, toh digit 9. 7 × 9 = 63, answer 3.'},
+{id:'q4',s:'q',t:'Number properties',d:'Medium',q:'How many zeros are at the end of 125! (125 factorial)?',o:['25','30','31','33','35'],a:2,en:'Count factors of 5: ⌊125/5⌋ + ⌊125/25⌋ + ⌊125/125⌋ = 25 + 5 + 1 = 31.',hi:'Zeros 5 ke factors se bante hain. 125/5 = 25, 125/25 = 5, 125/125 = 1. Total 31.'},
+{id:'q5',s:'q',t:'Number properties',d:'Hard',q:'If n is a positive integer and n² is divisible by 72, what is the largest positive integer that must divide n?',o:['6','12','24','36','72'],a:1,en:'72 = 2³ · 3². In n², every prime has an even exponent, so n² has at least 2⁴ and 3²; n therefore has at least 2² and 3¹, so 12 divides n. n = 12 works (144 = 2 × 72), so nothing larger is guaranteed.',hi:'72 = 2³ · 3². n² mein powers even hoti hain, toh n² mein kam se kam 2⁴ aur 3² hoga. Matlab n mein 2² aur 3. Toh 12 hamesha divide karega. n = 12 khud kaam karta hai, isliye 24 ya 36 guaranteed nahi.'},
+{id:'q6',s:'q',t:'Number properties',d:'Medium',q:'If x and y are integers and xy + x is odd, which of the following must be true?',o:['x is odd and y is even','x is even','y is odd','x + y is even','x and y are both odd'],a:0,en:'xy + x = x(y + 1). A product is odd only if both factors are odd, so x is odd and y + 1 is odd, which means y is even.',hi:'xy + x = x(y + 1). Product odd tabhi jab dono odd hon. x odd, aur y + 1 odd matlab y even.'},
+{id:'q7',s:'q',t:'Fractions and percents',d:'Easy',q:'The price of a phone is increased by 20% and the new price is then decreased by 25%. What is the net change from the original price?',o:['No change','5% decrease','5% increase','10% increase','10% decrease'],a:4,en:'1.2 × 0.75 = 0.90, so the final price is 90% of the original: a 10% decrease.',hi:'Multipliers multiply karo: 1.2 × 0.75 = 0.9. Matlab 10% kam.'},
+{id:'q8',s:'q',t:'Fractions and percents',d:'Medium',q:'After a 15% discount, a jacket costs $340. What was its price before the discount?',o:['$289','$374','$391','$395','$400'],a:4,en:'Price after discount = 0.85 × original, so original = 340 ÷ 0.85 = 400. Adding 15% of 340 (giving $391) is the trap.',hi:'Original × 0.85 = 340, toh original = 340 ÷ 0.85 = 400. 340 mein 15% jodna (391) galat tareeka hai.'},
+{id:'q9',s:'q',t:'Fractions and percents',d:'Medium',q:'Which of the following fractions is equal to a terminating decimal?',o:['9/24','1/6','7/45','11/30','5/12'],a:0,en:'Reduce first: 9/24 = 3/8, and 8 = 2³, so it terminates (0.375). The others keep a factor of 3 in the denominator after reducing.',hi:'Pehle simplify karo: 9/24 = 3/8. Denominator sirf 2 ki power hai, toh terminate hoga. Baaki sab mein 3 bacha rehta hai.'},
+{id:'q10',s:'q',t:'Fractions and percents',d:'Hard',q:'x is 25% greater than y, and y is 20% less than z. x is what percent of z?',o:['96%','100%','105%','120%','125%'],a:1,en:'Let z = 100. Then y = 80 and x = 1.25 × 80 = 100, so x is 100% of z.',hi:'z = 100 maan lo. y = 80, x = 80 × 1.25 = 100. Toh x, z ka 100% hai.'},
+{id:'q11',s:'q',t:'Ratios and mixtures',d:'Easy',q:'If a : b = 2 : 3 and b : c = 4 : 5, what is a : c?',o:['2 : 5','8 : 15','3 : 5','6 : 5','4 : 9'],a:1,en:'Make b the same: a : b = 8 : 12 and b : c = 12 : 15, so a : c = 8 : 15.',hi:'b ko dono mein 12 banao: a : b = 8 : 12, b : c = 12 : 15. Toh a : c = 8 : 15.'},
+{id:'q12',s:'q',t:'Ratios and mixtures',d:'Medium',q:'A 30-litre solution is 20% acid. How many litres of pure acid must be added to make the solution 40% acid?',o:['4','5','6','8','10'],a:4,en:'Acid now = 6 L. (6 + x)/(30 + x) = 0.4 → 6 + x = 12 + 0.4x → 0.6x = 6 → x = 10.',hi:'Abhi acid 6 litre hai. (6 + x)/(30 + x) = 0.4 se x = 10 aata hai.'},
+{id:'q13',s:'q',t:'Ratios and mixtures',d:'Medium',q:'In a club the ratio of boys to girls is 5 : 3. After 8 boys leave, the ratio becomes 1 : 1. How many members did the club have originally?',o:['24','32','40','48','64'],a:1,en:'Boys 5k, girls 3k. 5k − 8 = 3k → k = 4, so there were 20 boys and 12 girls: 32.',hi:'Boys 5k, girls 3k. 5k − 8 = 3k se k = 4. Total 8k = 32.'},
+{id:'q14',s:'q',t:'Exponents and roots',d:'Easy',q:'If 9ˣ = 27ˣ⁻², what is x?',o:['3','4','6','8','12'],a:2,en:'Write both as powers of 3: 3²ˣ = 3³ˣ⁻⁶, so 2x = 3x − 6 and x = 6.',hi:'Dono ko 3 ki power mein likho: 2x = 3x − 6, toh x = 6.'},
+{id:'q15',s:'q',t:'Exponents and roots',d:'Medium',q:'(2³⁰ + 2³⁰ + 2³⁰ + 2³⁰) ÷ 4¹⁴ = ?',o:['2','4','8','16','32'],a:3,en:'The numerator is 4 · 2³⁰ = 2³². The denominator is 4¹⁴ = 2²⁸. 2³² ÷ 2²⁸ = 2⁴ = 16.',hi:'Upar 4 × 2³⁰ = 2³². Neeche 4¹⁴ = 2²⁸. Divide karo: 2⁴ = 16.'},
+{id:'q16',s:'q',t:'Exponents and roots',d:'Medium',q:'If 0 &lt; x &lt; 1, which of the following is the least?',o:['x²','√x','x','1/x','(x + 1)/2'],a:0,en:'Test x = 1/4: x² = 1/16, √x = 1/2, x = 1/4, 1/x = 4, (x + 1)/2 = 5/8. The least is x².',hi:'x = 1/4 rakh ke dekho: x² = 1/16 sabse chhota. 0 aur 1 ke beech square karne se number chhota hota hai.'},
+{id:'q17',s:'q',t:'Algebra',d:'Easy',q:'If 3x + 2y = 19 and x + 2y = 9, what is x + y?',o:['7','8','9','10','12'],a:0,en:'Subtract the equations: 2x = 10, so x = 5. Then 2y = 4, y = 2, and x + y = 7.',hi:'Dono equations subtract karo: 2x = 10, x = 5. Phir y = 2. x + y = 7.'},
+{id:'q18',s:'q',t:'Algebra',d:'Medium',q:'If x + 1/x = 5, what is x² + 1/x²?',o:['21','23','25','27','10'],a:1,en:'Square both sides: x² + 2 + 1/x² = 25, so x² + 1/x² = 23.',hi:'Dono side square karo: x² + 2 + 1/x² = 25. Toh answer 23.'},
+{id:'q19',s:'q',t:'Algebra',d:'Medium',q:'How many integer values of x satisfy |x − 4| &lt; 3?',o:['5','6','7','8','9'],a:0,en:'|x − 4| &lt; 3 means 1 &lt; x &lt; 7, so x = 2, 3, 4, 5, 6: five values.',hi:'|x − 4| &lt; 3 ka matlab 1 &lt; x &lt; 7. Integers: 2, 3, 4, 5, 6, yaani 5.'},
+{id:'q20',s:'q',t:'Algebra',d:'Hard',q:'What is the sum of all integers x that satisfy x² − 7x + 10 &lt; 0?',o:['5','7','9','12','14'],a:1,en:'(x − 2)(x − 5) &lt; 0 means 2 &lt; x &lt; 5. The integers are 3 and 4, which sum to 7.',hi:'Factor: (x − 2)(x − 5) &lt; 0, toh x 2 aur 5 ke beech. Integers 3 aur 4, sum 7.'},
+{id:'q21',s:'q',t:'Algebra',d:'Hard',q:'If −2 ≤ a ≤ 3 and −4 ≤ b ≤ 1, what is the greatest possible value of ab?',o:['4','6','8','12','16'],a:2,en:'Test the corners: (−2)(−4) = 8, (−2)(1) = −2, (3)(−4) = −12, (3)(1) = 3. The greatest is 8.',hi:'Corners try karo. Do negatives ka product positive: (−2)(−4) = 8 sabse bada.'},
+{id:'q22',s:'q',t:'Functions and sequences',d:'Medium',q:'For all numbers a and b, a ⊛ b = a² − 2b. What is (3 ⊛ 2) ⊛ 1?',o:['17','19','21','23','25'],a:3,en:'3 ⊛ 2 = 9 − 4 = 5. Then 5 ⊛ 1 = 25 − 2 = 23.',hi:'Pehle bracket: 3 ⊛ 2 = 9 − 4 = 5. Phir 5 ⊛ 1 = 25 − 2 = 23.'},
+{id:'q23',s:'q',t:'Functions and sequences',d:'Medium',q:'What is the sum of all multiples of 6 between 100 and 200?',o:['2,250','2,400','2,450','2,550','2,700'],a:3,en:'First 102, last 198. Count = (198 − 102)/6 + 1 = 17. Sum = 17 × (102 + 198)/2 = 17 × 150 = 2,550.',hi:'Pehla 102, aakhri 198. Terms = 96/6 + 1 = 17. Sum = 17 × 150 = 2,550.'},
+{id:'q24',s:'q',t:'Functions and sequences',d:'Hard',q:'A sequence has a₁ = 2 and aₙ = 3aₙ₋₁ − 2 for n ≥ 2. What is a₅?',o:['82','160','162','244','246'],a:0,en:'2 → 3(2) − 2 = 4 → 3(4) − 2 = 10 → 3(10) − 2 = 28 → 3(28) − 2 = 82.',hi:'Ek-ek term likho: 2, 4, 10, 28, 82.'},
+{id:'q25',s:'q',t:'Rates and work',d:'Easy',q:'A car travels 120 miles at 40 mph and returns the same 120 miles at 60 mph. What is its average speed for the round trip?',o:['45 mph','48 mph','50 mph','52 mph','55 mph'],a:1,en:'Time = 3 h + 2 h = 5 h for 240 miles: 48 mph. Or 2ab/(a + b) = 2·40·60/100 = 48.',hi:'Time 3 + 2 = 5 ghante, distance 240. Average = 48. Simple average 50 trap hai.'},
+{id:'q26',s:'q',t:'Rates and work',d:'Medium',q:'Pipe A fills a tank in 6 hours and pipe B in 9 hours. Drain C empties the full tank in 18 hours. If all three are opened together on an empty tank, how long does it take to fill?',o:['2.5 hours','3 hours','3.6 hours','4 hours','4.5 hours'],a:4,en:'1/6 + 1/9 − 1/18 = 3/18 + 2/18 − 1/18 = 4/18 = 2/9 of the tank per hour, so 9/2 = 4.5 hours. 3.6 hours is what you get if you forget the drain.',hi:'Rates: 1/6 + 1/9 − 1/18 = 2/9 per ghanta. Time = 9/2 = 4.5 ghante.'},
+{id:'q27',s:'q',t:'Rates and work',d:'Hard',q:'Two runners start together from the same point on a 400-metre circular track and run in the same direction at 5 m/s and 3 m/s. After how many seconds does the faster runner first lap the slower one?',o:['50','80','100','200','400'],a:3,en:'The faster runner gains 2 m every second and must gain a full lap of 400 m: 400 ÷ 2 = 200 seconds. (50 s would be the answer if they ran in opposite directions.)',hi:'Same direction mein relative speed 5 − 3 = 2 m/s. Ek poora chakkar (400 m) gain karna hai: 200 second.'},
+{id:'q28',s:'q',t:'Interest and profit',d:'Medium',q:'$8,000 is invested at 10% annual interest, compounded annually. How much interest is earned in 3 years?',o:['$2,400','$2,520','$2,600','$2,648','$10,648'],a:3,en:'8,000 × 1.1³ = 8,000 × 1.331 = 10,648, so the interest is $2,648. Simple interest would be $2,400.',hi:'8,000 × 1.331 = 10,648. Interest = 2,648. Simple interest (2,400) trap hai.'},
+{id:'q29',s:'q',t:'Interest and profit',d:'Medium',q:'A shop marks its goods 50% above cost and then sells them at a 20% discount on the marked price. What is the profit as a percent of cost?',o:['20%','25%','28%','30%','70%'],a:0,en:'1.5 × 0.8 = 1.2 times cost, so the profit is 20%.',hi:'Cost 100 maano. Marked 150, 20% off ke baad 120. Profit 20%.'},
+{id:'q30',s:'q',t:'Statistics',d:'Easy',q:'The average of 6 numbers is 15. When one number is removed, the average of the rest is 14. What number was removed?',o:['16','18','20','21','24'],a:2,en:'Sum before = 90; sum after = 5 × 14 = 70; removed = 20.',hi:'Pehle sum 90, baad mein 70. Hata hua number 20.'},
+{id:'q31',s:'q',t:'Statistics',d:'Medium',q:'The set {2, 5, 9, 11, x} has x &gt; 11, and its mean equals its median. What is x?',o:['14','16','18','20','22'],a:2,en:'With x &gt; 11 the median is 9, so the sum must be 5 × 9 = 45. x = 45 − 27 = 18.',hi:'x &gt; 11 hai toh median 9. Mean bhi 9, toh sum 45. x = 45 − 27 = 18.'},
+{id:'q32',s:'q',t:'Statistics',d:'Hard',q:'Which change to the set {4, 6, 8, 10, 12} would decrease its standard deviation?',o:['Add the number 8 to the set','Add 2 to every number','Multiply every number by 2','Remove the number 8','Add the numbers 4 and 12 to the set'],a:0,en:'The mean is 8. Adding 8 adds a value with zero distance from the mean, so the spread per value falls. Adding 2 to all changes nothing; doubling doubles the SD; removing 8 removes the zero-distance value (SD rises); 4 and 12 sit 4 away from the mean, more than the current SD of about 2.8, so SD rises.',hi:'Mean 8 hai. 8 add karne se ek aisi value judti hai jo mean pe hi hai, toh spread kam hota hai. Sab mein 2 jodne se SD same; double karne se double; 8 hatane se SD badhta hai; 4 aur 12 mean se door hain, SD badhega.'},
+{id:'q33',s:'q',t:'Statistics',d:'Medium',q:'In a group, 40 men have an average weight of 70 kg and 60 women have an average weight of 55 kg. What is the average weight of the whole group?',o:['60 kg','61 kg','62 kg','62.5 kg','63 kg'],a:1,en:'(40 × 70 + 60 × 55) ÷ 100 = (2,800 + 3,300) ÷ 100 = 61.',hi:'Total weight 2,800 + 3,300 = 6,100, log 100. Average 61. Simple average 62.5 trap hai.'},
+{id:'q34',s:'q',t:'Counting',d:'Easy',q:'In how many ways can 5 different books be arranged on a shelf if two particular books must be next to each other?',o:['24','48','60','96','120'],a:1,en:'Glue the two books into one unit: 4 units arrange in 4! = 24 ways, and the pair can be ordered 2 ways: 48.',hi:'Dono books ko ek unit maano: 4! = 24. Andar 2 tareeke. Total 48.'},
+{id:'q35',s:'q',t:'Counting',d:'Medium',q:'A committee of 3 is chosen from 6 men and 4 women. How many committees include at least one woman?',o:['100','104','110','116','120'],a:0,en:'All committees C(10,3) = 120, minus all-men committees C(6,3) = 20: 100.',hi:'Total 120 committees, sirf men wali 20. At least one woman = 100.'},
+{id:'q36',s:'q',t:'Counting',d:'Medium',q:'How many distinct arrangements of the letters in BANANA are there?',o:['60','120','180','360','720'],a:0,en:'6 letters with A three times and N twice: 6! ÷ (3! · 2!) = 720 ÷ 12 = 60.',hi:'6 letters, A teen baar, N do baar. 720 ÷ (6 × 2) = 60.'},
+{id:'q37',s:'q',t:'Probability',d:'Easy',q:'Two fair dice are rolled. What is the probability that the sum is 8?',o:['1/6','5/36','1/9','7/36','1/12'],a:1,en:'Pairs: (2,6), (3,5), (4,4), (5,3), (6,2): 5 of 36 outcomes.',hi:'Sum 8 ke pairs: 5. Total 36. Answer 5/36.'},
+{id:'q38',s:'q',t:'Probability',d:'Medium',q:'A bag has 4 red and 6 blue marbles. Two are drawn at random without replacement. What is the probability that one is red and one is blue?',o:['4/15','2/5','12/25','1/2','8/15'],a:4,en:'Favourable pairs 4 × 6 = 24; all pairs C(10,2) = 45. 24/45 = 8/15. (Step by step: 2 × (4/10 × 6/9) = 8/15, counting both orders.)',hi:'Ek red, ek blue: 4 × 6 = 24 pairs. Total pairs 45. 24/45 = 8/15. Step-by-step karo toh dono orders gino.'},
+{id:'q39',s:'q',t:'Probability',d:'Hard',q:'A fair coin is tossed 4 times. What is the probability of getting at least 2 heads?',o:['5/16','3/8','1/2','11/16','3/4'],a:3,en:'1 − P(0 or 1 head) = 1 − (1 + 4)/16 = 11/16.',hi:'Ulta socho: 0 ya 1 head ke 1 + 4 = 5 tareeke. 1 − 5/16 = 11/16.'},
+{id:'q40',s:'q',t:'Overlapping sets',d:'Easy',q:'Of 80 employees, 45 know Excel, 35 know Python, and 15 know both. How many know neither?',o:['5','10','15','20','25'],a:2,en:'At least one = 45 + 35 − 15 = 65, so neither = 80 − 65 = 15.',hi:'Kam se kam ek: 45 + 35 − 15 = 65. Koi nahi: 80 − 65 = 15.'},
+{id:'q41',s:'q',t:'Overlapping sets',d:'Medium',q:'At a school, 70% of students are day scholars and the rest are boarders. 30% of day scholars and 60% of boarders play hockey. Approximately what percent of the hockey players are boarders?',o:['18%','39%','46%','54%','60%'],a:2,en:'Out of 100 students: day-scholar players 70 × 0.3 = 21, boarder players 30 × 0.6 = 18, total 39. 18/39 ≈ 46%.',hi:'100 students maano. Hockey: 21 day scholars + 18 boarders = 39. Boarders ka share 18/39 ≈ 46%. 18% trap hai.'},
+{id:'q42',s:'q',t:'Overlapping sets',d:'Hard',q:'In a survey of 200 people, 120 like tea and 90 like coffee. What is the greatest possible number of people who like neither?',o:['10','50','70','80','110'],a:3,en:'Neither is greatest when the overlap is greatest: all 90 coffee lovers also like tea, so 120 like at least one, and 200 − 120 = 80 like neither.',hi:'"Neither" maximum tab hoga jab overlap maximum ho: saare 90 coffee wale tea bhi pasand karein. Tab 120 log kam se kam ek pasand karte hain, 80 kuch nahi.'},
+
+{id:'v1',s:'v',t:'CR: Assumption',d:'Medium',q:'Riverton\'s city council plans to reduce traffic congestion downtown by raising downtown parking fees by 50 percent. Since higher fees will discourage people from driving downtown, the council concludes, the plan will reduce congestion.<br><br>The council\'s argument depends on which of the following assumptions?',o:['Public transport in Riverton is cheaper than downtown parking.','The extra revenue from parking fees will be spent on improving public transport.','Raising parking fees is the most effective way to reduce congestion downtown.','A significant share of downtown congestion comes from drivers who park in the spaces whose fees will rise.','Downtown businesses will not lose customers because of the higher fees.'],a:3,en:'A plan argument. Negate D: if congestion comes mainly from through-traffic and deliveries, discouraging parkers barely matters and the plan fails. C is too strong ("most effective" is not needed). A, B and E are outside the congestion conclusion.',hi:'Negation test: agar congestion zyada through-traffic ya delivery trucks se hai, toh parking fees badhane se fark nahi padega. Isliye D zaroori hai. C mein "most effective" bahut strong hai.'},
+{id:'v2',s:'v',t:'CR: Strengthen',d:'Medium',q:'A study found that employees at firms offering flexible working hours report higher job satisfaction than employees at firms that do not. The researchers concluded that offering flexible hours increases job satisfaction.<br><br>Which of the following, if true, most strengthens the researchers\' conclusion?',o:['At firms that introduced flexible hours during the study, reported satisfaction rose after the change, while pay and other policies stayed the same.','Firms that offer flexible hours tend to pay higher salaries than other firms.','Many employees say they would like to have flexible hours.','Job satisfaction is difficult to measure accurately.','Some firms without flexible hours have very satisfied employees.'],a:0,en:'A causal claim drawn from a correlation. A shows a before-and-after change in the same firms with everything else held constant, ruling out "different kinds of firms" as the cause. B weakens (pay is an alternative cause). C is about wishes; D and E weaken or are irrelevant.',hi:'Correlation se causation wala argument. A mein wahi firms, change se pehle aur baad, baaki sab same: toh cause flexible hours hi lagta hai. B ulta weaken karta hai.'},
+{id:'v3',s:'v',t:'CR: Weaken',d:'Easy',q:'Sales of Brand Z\'s sports drink rose 30 percent in the quarter after Brand Z began sponsoring a popular football league. Clearly, the sponsorship caused the increase.<br><br>Which of the following, if true, most seriously weakens the argument?',o:['Brand Z plans to renew the sponsorship next year.','The football league\'s television audience grew during the quarter.','Brand Z\'s competitors spend more on advertising than Brand Z does.','Some consumers who buy Brand Z do not watch football.','Because of an unusually hot summer, sales of sports drinks from all brands, including those with no sponsorship deals, rose by about 30 percent that quarter.'],a:4,en:'E gives an alternative cause that explains the whole rise: every brand grew about 30% without any sponsorship. B slightly strengthens; A and C are irrelevant; D is too weak.',hi:'E doosra cause deta hai: garmi ki wajah se sab brands 30% badhe, bina sponsorship ke. Toh sponsorship ka credit nahi banta.'},
+{id:'v4',s:'v',t:'CR: Evaluate',d:'Medium',q:'To save money, the town council will close the public library on weekday evenings. The council argues that because few residents use the library in the evenings, the closure will save money without substantially reducing library use.<br><br>Which of the following would be most useful to know in evaluating the council\'s argument?',o:['How many books the library owns','Whether other towns have closed their libraries in the evenings','Whether most residents who now use the library in the evenings would be able to visit during the remaining opening hours','Whether the library has recently bought new computers','Whether the library\'s building is more than fifty years old'],a:2,en:'Two-answer test on C: if evening users can come at other times, use is preserved (strengthens); if they cannot, use falls (weakens). The other choices affect neither savings nor use.',hi:'C ka "haan" jawab argument ko strong karta hai (log din mein aa jaayenge), "na" weak karta hai (usage girega). Baaki options se koi fark nahi.'},
+{id:'v5',s:'v',t:'CR: Inference',d:'Hard',q:'Every employee at Kestrel Corp who received a bonus last year exceeded his or her sales target. Some employees in Kestrel\'s Northern division received bonuses last year. No employee in the Northern division exceeded his or her sales target by more than 10 percent.<br><br>If the statements above are true, which of the following must also be true?',o:['Every Northern division employee who exceeded the sales target received a bonus.','Some employees who received a bonus exceeded their sales target by no more than 10 percent.','No employee outside the Northern division received a bonus.','Most Kestrel employees exceeded their sales targets.','Employees who exceeded their targets by more than 10 percent did not receive bonuses.'],a:1,en:'Combine the facts: some Northern employees got bonuses; every bonus-receiver exceeded the target; no Northern employee exceeded it by more than 10%. So those Northern bonus-receivers exceeded it by no more than 10%. A reverses the first statement; C, D and E go beyond the facts.',hi:'Teeno facts jodo: Northern ke kuch logon ko bonus mila, bonus walon ne target cross kiya, aur Northern mein koi 10% se zyada cross nahi kar paaya. Toh kuch bonus walon ne sirf 10% tak cross kiya. A pehle fact ko ulta karta hai.'},
+{id:'v6',s:'v',t:'CR: Paradox',d:'Easy',q:'Over the past five years, the number of reported bicycle thefts in Lakeview has fallen by 40 percent. Yet insurers paid out more money for bicycle theft claims in Lakeview last year than they did five years ago.<br><br>Which of the following, if true, most helps to explain the apparent discrepancy?',o:['Lakeview\'s population has grown over the past five years.','The police have increased patrols in areas where bicycles are often stolen.','Some bicycle thefts in Lakeview are never reported.','Over the five years, expensive electric bicycles have become common in Lakeview and now account for most thefts.','Insurance premiums for bicycles in Lakeview have fallen.'],a:3,en:'Fewer thefts but larger payouts fits if each stolen bike is worth much more, which D says. B explains only the fall in thefts; A would raise thefts; C and E don\'t link the two facts.',hi:'Chori kam lekin payout zyada: yeh tabhi jab har chori hui cycle mehngi ho. D yahi kehta hai.'},
+{id:'v7',s:'v',t:'CR: Boldface',d:'Hard',q:'Analysts predict that Corvo Airlines\' profits will fall this year <b>because fuel prices are expected to rise sharply</b>. This prediction is probably wrong, however. Last year Corvo signed long-term contracts that fix the price it pays for fuel for the next three years. <b>Corvo\'s fuel costs are therefore unlikely to change this year.</b><br><br>In the argument, the two portions in boldface play which of the following roles?',o:['The first is the argument\'s main conclusion; the second is evidence for that conclusion.','The first is evidence for a prediction that the argument disputes; the second is a conclusion drawn in support of the argument\'s main conclusion.','The first is evidence supporting the argument\'s main conclusion; the second is that conclusion.','The first is a prediction that the argument accepts; the second is an objection to that prediction.','Both are evidence offered in support of a position that the argument rejects.'],a:1,en:'Main conclusion: "This prediction is probably wrong." The first bold is the analysts\' reason for the prediction the author rejects. The second bold is an intermediate conclusion, drawn from the fuel contracts, that supports the main conclusion.',hi:'Main conclusion: "prediction galat hai". Pehla bold analysts ka reason hai, jis prediction ko author reject karta hai. Doosra bold contracts se nikla chhota conclusion hai jo main conclusion ko support karta hai.'},
+{id:'v8',s:'v',t:'CR: Flaw',d:'Medium',q:'Every successful startup founder I have interviewed wakes up before 6 a.m. So waking up early is the key to building a successful startup.<br><br>The reasoning above is most vulnerable to the criticism that it',o:['draws a conclusion from a sample of successful founders only, so it cannot show whether waking early distinguishes successful founders from unsuccessful ones','assumes that all startups operate in the same industry','fails to define what makes a startup successful','treats a condition that is sufficient for success as one that is necessary','attacks the character of people who wake up late'],a:0,en:'Survivorship bias: without the unsuccessful founders, who may also wake early, nothing links early rising to success. C is a quibble; D misdescribes the logic; B and E are not in the argument.',hi:'Sirf successful logon ka sample. Ho sakta hai fail hone wale founders bhi jaldi uthte hon. Comparison ke bina "key" nahi bol sakte.'},
+{id:'v9',s:'v',t:'CR: Complete the argument',d:'Medium',q:'Many dentists recommend electric toothbrushes over manual ones. Yet in a recent study, people who switched to electric toothbrushes did not have fewer cavities one year later than people who kept using manual toothbrushes. This finding does not necessarily show that electric toothbrushes are no better, however, since ______.',o:['electric toothbrushes are more expensive than manual ones','many dentists use electric toothbrushes themselves','some participants had used electric toothbrushes before the study began','manual toothbrushes are easier to carry when travelling','cavities usually take more than a year to become detectable, so many cavities found during the study had begun forming before participants switched'],a:4,en:'The blank must explain why the study can\'t prove "no better". E does: a one-year study misses the effect because the cavities it found began earlier. A, B and D are irrelevant; C barely touches the result.',hi:'Blank ko batana hai ki study kaafi kyun nahi hai. E kehta hai cavity dikhne mein ek saal se zyada lagta hai, toh jo cavities mili woh switch se pehle shuru ho chuki thi.'},
+{id:'v10',s:'v',t:'CR: Weaken',d:'Hard',q:'Over the past decade, the number of car accidents in Moreland involving drivers over 70 rose by 25 percent, while the number involving drivers aged 30 to 50 rose by only 5 percent. Therefore, drivers over 70 in Moreland have become more dangerous, relative to middle-aged drivers, than they were a decade ago.<br><br>Which of the following, if true, most seriously weakens the argument?',o:['Drivers over 70 do most of their driving in daylight.','Accidents involving drivers aged 30 to 50 are usually more severe.','The number of licensed drivers over 70 in Moreland rose by 60 percent during the decade, while the number aged 30 to 50 was roughly unchanged.','Moreland improved many of its roads during the decade.','Some drivers over 70 stopped driving voluntarily during the decade.'],a:2,en:'Numbers versus rates. If over-70 drivers grew 60% while their accidents grew only 25%, their accidents per driver fell, while middle-aged drivers\' rate rose slightly. C reverses the conclusion.',hi:'Accidents badhe, lekin over-70 drivers 60% badhe. Matlab per-driver accident rate ghata. Number vs rate ka classic trap.'},
+{id:'rcp',s:'v',kind:'passage',title:'Passage for questions 53–57',body:'<p>For decades, economists assumed that workers who failed to save for retirement had weighed present consumption against future security and simply preferred the former. Under this view, low participation in voluntary employer savings plans reflected genuine preferences, and policies that pushed workers to save risked overriding informed choices.</p><p>A series of studies beginning in the late 1990s challenged this assumption. When some firms changed their plans so that new employees were enrolled automatically unless they opted out, participation among new hires rose dramatically, in some cases from under half to nearly all. The financial incentives were unchanged; only the default had shifted. If workers\' original choices had reflected settled preferences, a mere change in which option required filling in a form should have made little difference.</p><p>Behavioural economists interpreted these results as evidence of inertia: many workers intend to save but postpone the decision indefinitely, so whatever option requires no action tends to prevail. Yet the same studies revealed a less celebrated finding. Automatically enrolled workers overwhelmingly stayed at the default contribution rate, which firms typically set low, often 3 percent of salary. Some of these workers, left to choose for themselves, would have enrolled at higher rates. For them, automatic enrollment may actually have reduced long-term savings.</p><p>This finding refines the case for automatic enrollment more than it undermines it. Policymakers have since experimented with defaults that rise gradually over time, increasing contributions each year unless the worker objects. Such designs try to harness inertia rather than merely exploit it, recognising that a default is never neutral: whatever it is set to, many people will accept it.</p>'},
+{id:'v11',s:'v',t:'RC: Main idea',d:'Medium',q:'The primary purpose of the passage is to',o:['argue that economists\' traditional view of retirement saving was correct','describe evidence that challenged an assumption about saving behaviour and discuss a complication that the evidence revealed','criticise employers for setting low default contribution rates','compare retirement savings policies in different countries','explain why workers prefer present consumption to future security'],a:1,en:'P1 gives the old assumption, P2 the evidence against it, P3 the complication (low defaults), P4 the policy refinement. B covers all of it. C is one detail; A and E contradict the passage; D is never discussed.',hi:'P1 purana assumption, P2 uske khilaf evidence, P3 complication, P4 solution. B poora structure cover karta hai. C sirf ek detail hai.'},
+{id:'v12',s:'v',t:'RC: Detail',d:'Easy',q:'According to the passage, the results of the automatic-enrollment studies challenged the traditional view because',o:['financial incentives for saving increased substantially at the firms studied','workers told surveyors that they wanted to save more','firms began matching their employees\' contributions','participation changed greatly even though only the default option, not the incentives, had changed','workers who opted out of the plans saved privately instead'],a:3,en:'Paragraph 2: "The financial incentives were unchanged; only the default had shifted." If preferences were settled, the default shouldn\'t have mattered. A directly contradicts the text; B, C and E are not mentioned.',hi:'Paragraph 2 mein likha hai: incentives same the, sirf default badla. Phir bhi participation bahut badh gaya. A toh passage ke ulta hai.'},
+{id:'v13',s:'v',t:'RC: Inference',d:'Medium',q:'It can be inferred from the passage that automatic enrollment reduced the long-term savings of some workers because those workers',o:['would otherwise have chosen a contribution rate above the default but stayed at the default instead','opted out of their employers\' plans immediately','were enrolled at a contribution rate higher than they could afford','changed employers frequently','did not realise that they had been enrolled'],a:0,en:'Paragraph 3: workers stayed at the low default, and some would have enrolled at higher rates on their own. That is A. Nothing supports B through E.',hi:'Paragraph 3: log low default pe hi ruk gaye, jabki khud choose karte toh zyada rate lete. Yahi A hai.'},
+{id:'v14',s:'v',t:'RC: Function',d:'Medium',q:'The author mentions defaults that "rise gradually over time" (paragraph 4) primarily in order to',o:['show that automatic enrollment has been abandoned by most employers','argue that inertia can be eliminated from savings decisions','give an example of a policy design that responds to the limitation described in the third paragraph','provide evidence that workers prefer higher contribution rates','suggest that defaults should be set at zero'],a:2,en:'Paragraph 3 raises a problem (low defaults lock some workers into saving less); paragraph 4 offers rising defaults as the fix. B contradicts "harness inertia"; A, D and E are unsupported.',hi:'Paragraph 3 mein problem (low default), paragraph 4 mein uska solution (dheere badhta default). Function question mein "kyun likha" pucha jaata hai.'},
+{id:'v15',s:'v',t:'RC: Tone',d:'Easy',q:'The author\'s attitude toward automatic enrollment is best described as',o:['unqualified enthusiasm','dismissive scepticism','strong opposition','detached indifference','support tempered by awareness of its limitations'],a:4,en:'The author says the low-default finding "refines the case… more than it undermines it": support with a recognised limitation. GMAT tone answers are usually moderate like this.',hi:'Author support karta hai lekin kamiyaan bhi maanta hai ("refines more than undermines"). GMAT mein tone answer aksar aisa hi balanced hota hai.'},
+
+{id:'d1',s:'d',t:'Data Sufficiency',d:'Easy',q:'What is the value of x?<br>(1) 3x + 5 = 20<br>(2) x² = 25',o:DSO,a:0,en:'(1) gives x = 5: sufficient. (2) gives x = 5 or −5: not sufficient. Answer A.',hi:'(1) se x = 5, ek value. (2) se ±5, do values. Answer A.'},
+{id:'d2',s:'d',t:'Data Sufficiency',d:'Easy',q:'Is x &gt; 0?<br>(1) x² &gt; 0<br>(2) x³ &gt; 0',o:DSO,a:1,en:'(1) only says x ≠ 0; x could be 2 or −2. (2): a cube keeps the sign, so x &gt; 0. Answer B.',hi:'(1) sirf batata hai x zero nahi hai. (2) cube sign rakhta hai, toh x positive. Answer B.'},
+{id:'d3',s:'d',t:'Data Sufficiency',d:'Medium',q:'What is the value of x + y?<br>(1) 2x + 2y = 14<br>(2) x² − y² = 7 and x − y = 1',o:DSO,a:3,en:'(1): x + y = 7, sufficient. (2): x² − y² = (x + y)(x − y), so (x + y)(1) = 7, sufficient. Answer D.',hi:'(1) se seedha x + y = 7. (2) mein x² − y² = (x + y)(x − y) = 7, aur x − y = 1, toh x + y = 7. Dono akele kaafi: D.'},
+{id:'d4',s:'d',t:'Data Sufficiency',d:'Hard',q:'A fruit stall sold apples at $2 each and mangoes at $7 each and took in exactly $45. How many mangoes were sold?<br>(1) More apples than mangoes were sold.<br>(2) At least 3 mangoes were sold.',o:DSO,a:2,en:'Whole-number solutions of 2a + 7m = 45: (m, a) = (1, 19), (3, 12), (5, 5). (1) excludes (5, 5) but leaves m = 1 or 3. (2) leaves m = 3 or 5. Together only m = 3. Answer C.',hi:'Integer solutions: m = 1, 3, 5 (a = 19, 12, 5). (1) se m = 1 ya 3. (2) se m = 3 ya 5. Dono milake sirf 3. Answer C.'},
+{id:'d5',s:'d',t:'Data Sufficiency',d:'Hard',q:'Is the positive integer k a prime number?<br>(1) k² has exactly 3 positive factors.<br>(2) k is odd.',o:DSO,a:0,en:'A number has exactly 3 factors only if it is the square of a prime, so k² = p² and k = p is prime: (1) sufficient. (2): 3 is prime, 9 is not. Answer A.',hi:'Exactly 3 factors sirf prime ke square ke hote hain (1, p, p²). Toh k prime hai. (2) mein 3 prime, 9 nahi. Answer A.'},
+{id:'d6',s:'d',t:'Data Sufficiency',d:'Medium',q:'Is xy &lt; 0?<br>(1) x/y &lt; 0<br>(2) x + y = 0',o:DSO,a:0,en:'(1): a negative quotient means opposite signs (both non-zero), so xy &lt; 0: sufficient. (2): x = y = 0 gives no; x = 2, y = −2 gives yes. Answer A.',hi:'(1) x/y negative matlab signs opposite, toh xy bhi negative. (2) mein 0 aur 0 bhi ho sakte hain. Answer A.'},
+{id:'d7',s:'d',t:'Data Sufficiency',d:'Hard',q:'What is the median of a set of five different integers?<br>(1) The mean of the five integers is 10.<br>(2) The largest integer is 14 and the smallest is 6.',o:DSO,a:4,en:'Together: the sum is 50, so the middle three different integers between 6 and 14 sum to 30. (9, 10, 11) gives median 10; (8, 9, 13) gives median 9. Not sufficient. Answer E.',hi:'Dono milake beech ke teen numbers ka sum 30. (9, 10, 11) se median 10, (8, 9, 13) se median 9. Ek answer nahi, toh E.'},
+{id:'d8',s:'d',t:'Data Sufficiency',d:'Medium',q:'By what percent did a store\'s revenue from shirts change from March to April?<br>(1) The number of shirts sold rose 20%.<br>(2) The average price per shirt fell 10%.',o:DSO,a:2,en:'Revenue = price × quantity. Alone, each gives only one factor. Together: 1.2 × 0.9 = 1.08, an 8% increase. Answer C.',hi:'Revenue = price × quantity. Dono chahiye: 1.2 × 0.9 = 1.08, yaani 8% badha. Answer C.'},
+{id:'d9',s:'d',t:'Data Sufficiency',d:'Medium',q:'What is the remainder when the positive integer n is divided by 6?<br>(1) When n is divided by 3, the remainder is 2.<br>(2) n is even.',o:DSO,a:2,en:'(1): n could be 2 or 5 (remainders 2 and 5 by 6). (2): many remainders. Together, n leaves 2 by 3 and is even: 2, 8, 14 … all leave remainder 2 by 6. Answer C.',hi:'(1) se n = 2, 5, 8, 11… remainder 2 ya 5. Even bhi ho toh sirf 2, 8, 14…, sab ka remainder 2. Answer C.'},
+{id:'d10',s:'d',t:'Data Sufficiency',d:'Hard',q:'If x ≠ 0, is x &lt; 0?<br>(1) x³ &gt; x<br>(2) x / |x| = −1',o:DSO,a:1,en:'(1): x³ − x &gt; 0 means x(x − 1)(x + 1) &gt; 0, so x &gt; 1 or −1 &lt; x &lt; 0: both answers possible. (2): x/|x| is −1 exactly when x is negative: sufficient. Answer B.',hi:'(1) se x &gt; 1 ya −1 &lt; x &lt; 0, dono ho sakte hain. (2) x/|x| = −1 sirf negative x ke liye. Answer B.'},
+{id:'d11',s:'d',t:'Data Sufficiency',d:'Medium',q:'In a class of 40 students, how many study both French and Spanish?<br>(1) 25 study French and 20 study Spanish.<br>(2) At least 5 students study neither language.',o:DSO,a:4,en:'Together: both = 25 + 20 − (40 − neither) = 5 + neither, and neither can be any value from 5 up. Not unique. Answer E.',hi:'Both = 5 + neither. Neither kam se kam 5 hai, exact nahi pata. Toh both bhi fix nahi. Answer E.'},
+{id:'d12',s:'d',t:'Data Sufficiency',d:'Easy',q:'What is the value of the integer x?<br>(1) 2x − 1 = 7<br>(2) x² = 16 and x &gt; 0',o:DSO,a:3,en:'(1): x = 4. (2): x = 4 (the positive root). Each alone works. Answer D.',hi:'(1) se x = 4. (2) se bhi x = 4. Dono akele kaafi: D.'},
+{id:'d13',s:'d',t:'Table Analysis',d:'Medium',q:'Sales by region ($ million):'+TBL+'For how many regions did sales grow by more than 10% from 2025 to 2026?',o:['1','2','3','4','5'],a:2,en:'North +15%, South +5.5%, East +20%, West −3.2%, Central +12%. Three regions exceed 10%.',hi:'Har region ka % change: North 15%, South 5.5%, East 20%, West −3%, Central 12%. Teen regions 10% se upar.'},
+{id:'d14',s:'d',t:'Table Analysis',d:'Medium',q:'Sales by region ($ million):'+TBL+'By approximately what percent did total sales grow from 2025 to 2026?',o:['5%','7.5%','10%','12.5%','15%'],a:1,en:'Total 2025 = 212; total 2026 = 228. 16/212 ≈ 7.5%. Averaging the five regional percentages would give a different, wrong number.',hi:'2025 total 212, 2026 total 228. Badhaav 16/212 ≈ 7.5%. Regions ke percent ka simple average lena galat hai.'},
+{id:'d15',s:'d',t:'Graphics Interpretation',d:'Medium',q:'Monthly subscribers (thousands): Jan 100, Feb 130, Mar 160, Apr 200, May 240. Between which consecutive months was the percentage increase in subscribers greatest?',o:['Jan to Feb','Feb to Mar','Mar to Apr','Apr to May','Mar to Apr and Apr to May (tie)'],a:0,en:'Jan→Feb 30%, Feb→Mar 23%, Mar→Apr 25%, Apr→May 20%. The largest absolute jumps (40) are later, but the largest percentage jump is Jan to Feb.',hi:'Percent change: 30%, 23%, 25%, 20%. Sabse bada absolute badhaav (40) baad mein hai, lekin percent mein Jan se Feb sabse zyada.'}
+];
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* language */
+function setLang(l){if(!['both','en','hi'].includes(l))l='both';document.body.dataset.lang=l;$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));store.set('gmat-lang',l)}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+setLang(store.get('gmat-lang','both'));
+
+/* exam map squares */
+function sq(id,n,filled){document.getElementById(id).innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<filled?'':'alt')+'"></i>').join('')}
+sq('sq-q',21,21);sq('sq-v',23,10);sq('sq-d',20,7);
+
+/* sidebar */
+const parts=[['overview','Overview'],['quant','Quant'],['verbal','Verbal'],['di','Data Insights']];
+let nav='';
+parts.forEach(([id,name])=>{const sec=document.getElementById(id);nav+='<h4>'+name+'</h4>';sec.querySelectorAll('.topic').forEach(t=>{const h=t.querySelector('h3');const tag=h.querySelector('.tag').textContent;const title=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();nav+='<a href="#'+t.id+'" data-t="'+t.id+'"><span class="c">'+tag+'</span><span class="t">'+title+'</span></a>'})});
+nav+='<h4>Practice</h4><a href="#practice"><span class="c">P</span><span class="t">Practice bank</span></a>';
+$('#side').innerHTML=nav;
+
+/* mark done */
+const done=new Set(store.get('gmat-done',[]));
+$$('.topic').forEach(t=>{const b=document.createElement('button');b.type='button';b.className='dn';b.id='dn-'+t.id;const upd=()=>{const on=done.has(t.id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Done':'Mark done';const a=document.querySelector('#side a[data-t="'+t.id+'"]');if(a)a.classList.toggle('done',on)};b.addEventListener('click',()=>{done.has(t.id)?done.delete(t.id):done.add(t.id);store.set('gmat-done',[...done]);upd()});t.querySelector('h3').appendChild(b);upd()});
+
+/* DS finder */
+function dsUpd(){const a=$('#ds1y').checked,b=$('#ds2y').checked,c=$('#ds3y').checked;let L,T;
+if(a&&b){L='D';T='Each statement alone is enough.'}else if(a){L='A';T='(1) alone works; (2) alone does not.'}else if(b){L='B';T='(2) alone works; (1) alone does not.'}else if(c){L='C';T='Neither alone works, together they do.'}else{L='E';T='Even together they are not enough.'}
+$('#dsboth').disabled=a||b;$('#dsl').textContent=L;$('#dst').textContent=(a||b)?T+' (No need to judge them together.)':T}
+$$('#dsdemo input').forEach(i=>i.addEventListener('change',dsUpd));dsUpd();
+
+/* check helper for multi-part demos */
+function check(names,ans,resSel,explain){let all=true,miss=false;names.forEach((n,i)=>{const v=document.querySelector('input[name="'+n+'"]:checked');if(!v)miss=true;else if(v.value!==ans[i])all=false});const r=$(resSel);if(miss){r.className='res';r.textContent='Answer every part first.';return}r.className='res '+(all?'ok':'bad');r.textContent=(all?'All correct. ':'Not quite. On the exam one wrong part makes the whole question wrong. ')+explain}
+
+/* Table Analysis */
+const TA=[['Alpha','North',52,118,6.1],['Bolt','West',38,142,4.8],['Cobalt','South',61,97,7.4],['Dynamo','East',44,125,3.9],['Ember','North',29,168,5.2],['Flux','West',47,131,8.0],['Gamma','South',35,109,4.4],['Helix','East',41,150,6.7]];
+let taKey=-1,taDir=1;
+function taDraw(){$('#tatbl tbody').innerHTML=TA.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="n">'+r[2]+'</td><td class="n">'+r[3]+'</td><td class="n">'+r[4].toFixed(1)+'</td></tr>').join('')}
+$$('#tatbl th button').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;taDir=(taKey===k)?-taDir:1;taKey=k;TA.sort((x,y)=>(x[k]>y[k]?1:x[k]<y[k]?-1:0)*taDir);taDraw()}));
+taDraw();
+$('#tachk').addEventListener('click',()=>check(['ta1','ta2','ta3'],['f','t','t'],'#tares','Statement 1 is false: Cobalt has the most orders (61k) but Dynamo has the lowest return rate (3.9%). Statement 2 is true: Bolt, Dynamo, Ember, Flux and Helix, 5 of 8, are above $120. Statement 3 is true: sorted orders 29, 35, 38, 41, 44, 47, 52, 61 give a median of (41 + 44) ÷ 2 = 42.5 thousand.'));
+
+/* Graphics Interpretation */
+const GI=[['Jan',120],['Feb',150],['Mar',165],['Apr',198],['May',210],['Jun',252]];
+const giMax=Math.max(...GI.map(g=>g[1]));
+$('#gichart').innerHTML=GI.map(g=>'<div class="r"><span>'+g[0]+'</span><span class="b" style="width:'+(g[1]/giMax*100).toFixed(1)+'%"></span><span class="v">'+g[1]+'</span></div>').join('');
+$('#gichk').addEventListener('click',()=>{const a=$('#gi1').value,b=$('#gi2').value,r=$('#gires');if(!a||!b){r.className='res';r.textContent='Fill both blanks first.';return}const ok=a==='a'&&b==='c';r.className='res '+(ok?'ok':'bad');r.textContent=(ok?'Both correct. ':'Not quite. ')+'Jan to Feb is +25% (30 on 120); Mar to Apr and May to Jun are +20%; Feb to Mar is +10%. May to Jun has the biggest jump in users (+42), which is the trap. June vs January: 252 ÷ 120 = 2.1, so June is 110% greater; 210% greater would mean 3.1 times as many.'});
+
+/* Two-Part */
+$('#tptbl tbody').innerHTML=[2,3,5,6,8,9].map(v=>'<tr><td class="c"><input type="radio" name="tpn" id="tpn'+v+'" value="'+v+'" aria-label="Notebooks '+v+'"></td><td class="c"><input type="radio" name="tpp" id="tpp'+v+'" value="'+v+'" aria-label="Pens '+v+'"></td><td>'+v+'</td></tr>').join('');
+$('#tpchk').addEventListener('click',()=>check(['tpn','tpp'],['3','8'],'#tpres','n + p = 11 and 5n + 2p = 31. Put p = 11 − n: 5n + 22 − 2n = 31, so n = 3 and p = 8. Check: 15 + 16 = 31.'));
+
+/* Multi-Source */
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',String(on));document.getElementById(x.dataset.p).hidden=!on})}));
+$('#mschk').addEventListener('click',()=>check(['ms1','ms2','ms3'],['y','n','n'],'#msres','Swift: 1,200 × $6.50 + $1,200 = $9,000, exactly at the limit, and 96% on time: yes. Arrow: 93% on time fails, and its cost of $9,300 is over budget: no. Crest: the finance memo raises its price to $7.70 above 1,000 deliveries, so 1,200 × $7.70 = $9,240, over budget: no. You only catch Crest by reading the third tab.'));
+
+/* Practice bank */
+const L='ABCDE';
+const ans=store.get('gmat-ans',{});
+const save=()=>store.set('gmat-ans',ans);
+let filt='all',unOnly=false,qn=0;
+P.forEach(p=>{if(p.kind!=='passage'){qn++;p.n=qn}});
+const secName={q:'Quant',v:'Verbal',d:'Data Insights'};
+const isRC=id=>/^v1[1-5]$/.test(id);
+function card(p){
+if(p.kind==='passage')return '<div class="passage" id="pq-'+p.id+'"><h4>'+p.title+'</h4>'+p.body+'</div>';
+const a=ans[p.id],done=a!==undefined;
+const opts=p.o.map((o,i)=>{let c='opt';if(done){if(i===p.a)c+=' right';else if(i===a)c+=' wrong'}return '<button type="button" class="'+c+'" data-q="'+p.id+'" data-i="'+i+'" id="o-'+p.id+'-'+i+'"'+(done?' aria-disabled="true"':'')+'><b>'+L[i]+'</b><span>'+o+'</span></button>'}).join('');
+let sol='';
+if(done){const v=a==='r'?'<div class="verdict">The answer is '+L[p.a]+'.</div>':(a===p.a?'<div class="verdict ok">Correct.</div>':'<div class="verdict bad">Not quite. The answer is '+L[p.a]+'.</div>');sol='<div class="sol">'+v+'<p class="en">'+p.en+'</p><p class="hi">'+p.hi+'</p></div>'}
+return '<div class="pq" id="pq-'+p.id+'"><div class="meta"><span class="no">'+p.n+'</span><span class="sx '+p.s+'">'+secName[p.s]+'</span><span>'+p.t+'</span><span>'+p.d+'</span></div><div class="qt">'+p.q+'</div><div class="opts">'+opts+'</div>'+(done?'':'<div class="act"><button type="button" class="chip" data-show="'+p.id+'" id="sh-'+p.id+'">Show answer</button></div>')+sol+'</div>'}
+function score(){const qs=P.filter(p=>p.kind!=='passage'&&(filt==='all'||p.s===filt));const an=qs.filter(p=>ans[p.id]!==undefined).length;const c=qs.filter(p=>ans[p.id]===p.a).length;$('#sc-a').textContent=an;$('#sc-t').textContent=qs.length;$('#sc-c').textContent=c;$('#sc-m').style.width=(qs.length?c/qs.length*100:0)+'%'}
+function render(){const rcOpen=P.some(p=>isRC(p.id)&&ans[p.id]===undefined);const list=P.filter(p=>(filt==='all'||p.s===filt)&&(!unOnly||(p.kind==='passage'?rcOpen:ans[p.id]===undefined)));$('#plist').innerHTML=list.length?list.map(card).join(''):'<p class="empty">Nothing left in this view. Switch the filter, or reset to practise again.</p>';score()}
+function redraw(id){const p=P.find(x=>x.id===id);const el=document.getElementById('pq-'+id);if(el)el.outerHTML=card(p);score()}
+$('#plist').addEventListener('click',e=>{const o=e.target.closest('.opt'),s=e.target.closest('[data-show]');if(o){const id=o.dataset.q;if(ans[id]!==undefined)return;ans[id]=+o.dataset.i;save();redraw(id)}else if(s){ans[s.dataset.show]='r';save();redraw(s.dataset.show)}});
+$$('.chips .chip[data-f]').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;$$('.chips .chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+$('#f-un').addEventListener('click',e=>{unOnly=!unOnly;e.currentTarget.setAttribute('aria-pressed',String(unOnly));render()});
+let rs=0,rt;
+$('#sc-reset').addEventListener('click',e=>{const b=e.currentTarget;if(!rs){rs=1;b.textContent='Tap again to reset';rt=setTimeout(()=>{rs=0;b.textContent='Reset'},3000);return}clearTimeout(rt);rs=0;b.textContent='Reset';P.filter(p=>filt==='all'||p.s===filt).forEach(p=>delete ans[p.id]);save();render()});
+render();
+
+}
+</script>
+</body>
+</html>
